@@ -79,6 +79,17 @@ class FrontierV5BoardTests(unittest.TestCase):
         self.assertRegex(self.page, r'<a href="leaderboard(-v5)?\.html" class="active">Leaderboard</a>')
         self.assertEqual(len(re.findall(r"<h1>", self.page)), 1)
 
+    def test_frontier_v4_board_is_archived_and_reachable(self):
+        v4 = (ROOT / "leaderboard.html").read_text()
+        self.assertIn("Archived 2026-12-02 when the Frontier v5 board launched; Frontier v4 runs only on request.", v4)
+        self.assertIn('<a href="leaderboard-v5.html">See the Frontier v5 leaderboard', v4)
+        self.assertIn('<a href="leaderboard.html">Frontier v4 leaderboard</a> was archived on 2026-12-02', self.page)
+        for page in ROOT.rglob("*.html"):
+            if ".git" in page.parts or page.is_relative_to(ROOT / "build-offs" / "play"):
+                continue
+            for nav in re.findall(r'<nav class="(?:nav|fnav)"[^>]*>(.*?)</nav>', page.read_text(), re.S):
+                self.assertNotRegex(nav, r'href="(\.\./|/)?leaderboard\.html"', page)  # the entry point is the Frontier v5 board
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -871,6 +871,13 @@ section[id] { scroll-margin-top: 90px; }
 .lb-upcoming p { font-size: 17px; line-height: 1.6; max-width: 80ch; margin: 0; }
 .lb-upcoming a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Leaderboard: the archived Frontier v4 board's dated notice */
+.lb-archived { margin: 26px 0 0; padding: 16px 22px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper-2); }
+.lb-archived b { font-family: var(--display); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--ember); display: block; }
+.lb-archived p { font-size: 16.5px; line-height: 1.55; margin-top: 4px; }
+.lb-archived a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 720px) { .lb-archived { padding: 14px 16px; } .lb-archived a { white-space: normal; } }
+
 /* visually hidden text for assistive technology */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 

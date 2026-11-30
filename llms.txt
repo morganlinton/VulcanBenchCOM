@@ -4,7 +4,11 @@
 > across reasoning effort, total score, runtime, tokens and estimated API cost.
 
 VulcanBench is run by Morgan Linton, Cofounder and CTO of Bold Metrics.
-The current VulcanBench Frontier v4 suite uses 23 behavioral-reconstruction tasks:
+The current suite is VulcanBench Frontier v5: twelve pinned open-source repositories
+(six languages by two sizes), 30 minutes each, three runs per model, scored as units
+done out of 257 by held-out checks (see the Frontier v5 leaderboard below). Its board
+launched on 2026-12-02, when the Frontier v4 board was archived; Frontier v4 runs only
+on request. The Frontier v4 suite uses 23 behavioral-reconstruction tasks:
 Python replacements for opaque C-built binaries. From September 2026 its
 combined score weights are 50% functional correctness, 8.5% lint and
 complexity, 8.5% security and 33% Code quality. Time, tokens and
