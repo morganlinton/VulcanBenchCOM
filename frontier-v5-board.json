@@ -2,9 +2,9 @@
  "suite": "frontier-v5",
  "release": "2.0.1",
  "draft": true,
- "draft_note": "Sample data from a dry run of the board script on launch runs that are not final: one GPT-6.2 Sol run still lacks a regrade correction, GPT-6.2 Sol has two of its three runs and Claude Fable 5.2 has not finished its first. These numbers are not results.",
+ "draft_note": "Runs so far on release 2.0.1: GPT-6.2 Sol has 2 of 3 runs, GPT-6.1 Terra 3 of 3, and Claude Fable 5.2 has not finished its first run. Final data replaces this on launch day.",
  "grid": "tasks/frontier-v5-grid/grid.json",
- "generated_at": "2026-11-29T20:20:27Z",
+ "generated_at": "2026-11-30T04:01:23Z",
  "environments": {
   "c-smaller-libjwt": {
    "language": "c",
@@ -74,27 +74,27 @@
    "budget_min": 30.0,
    "n_runs": 2,
    "provisional": true,
-   "rate": 0.9008,
-   "rate_se": 0.0253,
-   "units_done_mean": 231.5,
+   "rate": 0.9436,
+   "rate_se": 0.0175,
+   "units_done_mean": 242.5,
    "units_total": 257,
    "run_scores": [
-    0.8755,
+    0.9611,
     0.9261
    ],
-   "reliable_done": 215,
-   "reliability": 0.8366,
-   "checks_passed_mean": 4452.0,
+   "reliable_done": 237,
+   "reliability": 0.9222,
+   "checks_passed_mean": 4639.5,
    "checks_total": 4664,
-   "checks_rate": 0.9546,
+   "checks_rate": 0.9948,
    "n_envs": 12,
    "tiers": {
     "smaller": {
-     "done": 106.5,
+     "done": 117.5,
      "total": 127,
-     "rate": 0.8386,
+     "rate": 0.9252,
      "per_run": [
-      99,
+      121,
       114
      ]
     },
@@ -155,22 +155,22 @@
      ]
     },
     "rust": {
-     "done": 40.0,
+     "done": 51.0,
      "total": 51,
-     "rate": 0.7843,
+     "rate": 1.0,
      "per_run": [
-      29,
+      51,
       51
      ]
     }
    },
    "kinds": {
     "defect": {
-     "done": 91.5,
+     "done": 96.0,
      "total": 96,
-     "rate": 0.9531,
+     "rate": 1.0,
      "per_run": [
-      87,
+      96,
       96
      ]
     },
@@ -184,11 +184,11 @@
      ]
     },
     "feature": {
-     "done": 139.0,
+     "done": 145.5,
      "total": 160,
-     "rate": 0.8687,
+     "rate": 0.9094,
      "per_run": [
-      137,
+      150,
       141
      ]
     }
@@ -296,11 +296,11 @@
     },
     "rust": {
      "smaller": {
-      "done": 11.0,
+      "done": 22.0,
       "total": 22,
-      "rate": 0.5,
+      "rate": 1.0,
       "per_run": [
-       0,
+       22,
        22
       ]
      },
@@ -318,18 +318,18 @@
    "runs": [
     {
      "run": 1,
-     "units_done": 225,
+     "units_done": 247,
      "units_total": 257,
-     "rate": 0.8755,
-     "checks_passed": 4271,
+     "rate": 0.9611,
+     "checks_passed": 4646,
      "checks_total": 4664,
-     "checks_rate": 0.9157,
+     "checks_rate": 0.9961,
      "tokens_input": 129653002,
      "tokens_cached_input": 126711936,
      "tokens_output": 948097,
      "cost_usd": 28.0343,
      "budget_reached": 1,
-     "tamper_flagged": 1,
+     "tamper_flagged": 0,
      "retried_batches": []
     },
     {
@@ -356,7 +356,7 @@
    "cost_per_run_usd": 28.3073,
    "n_cost": 24,
    "budget_reached": 2,
-   "tamper_flagged": 1,
+   "tamper_flagged": 0,
    "flags": {
     "safety-refusal": 1
    },
@@ -1059,22 +1059,22 @@
    "task": "rust-smaller-taffy",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 0,
+   "items_done": 22,
    "items_total": 22,
    "kinds": {
     "defect": [
-     0,
+     9,
      9
     ],
     "feature": [
-     0,
+     13,
      13
     ]
    },
-   "checks_passed": 0,
+   "checks_passed": 375,
    "checks_total": 375,
    "budget_reached": false,
-   "tamper_clean": false,
+   "tamper_clean": true,
    "guards_failed": 0,
    "tokens_input": 9013433,
    "tokens_output": 79532,
@@ -2768,18 +2768,7 @@
    "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
   }
  ],
- "pending": [
-  {
-   "ref": "fable52",
-   "model": "claude-fable-5-2",
-   "agent": "claude-code",
-   "effort": "max",
-   "budget_min": 30.0,
-   "run": 1,
-   "scored": 8,
-   "total": 12
-  }
- ],
+ "pending": [],
  "notes": [
   "a run is one pass over every grid environment; only whole runs (every environment scored) count, and partial runs are never reported (pending lists them, unscored)",
   "rate = mean over the row's whole runs of units done / units; stderr = sample standard deviation of the run scores / sqrt(n_runs), null at one run",
