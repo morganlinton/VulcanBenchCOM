@@ -68,7 +68,10 @@ class FrontierV5BoardTests(unittest.TestCase):
             self.assertIn(needle, text)
         for env in board.CEILING:
             self.assertIn(f'<span class="mono">{env}</span>', self.page)
-        self.assertIn('href="methodology.html"', self.page)
+        self.assertIn('href="methodology.html#frontier-v5"', self.page)  # the board's Methodology link lands on the v5 section
+        method = (ROOT / "methodology.html").read_text()
+        self.assertIn('<section id="frontier-v5">', method)
+        self.assertIn('id="frontier-v4-method"', method)  # Frontier v4's method stays on the page, marked archived
         self.assertIn('<script src="leaderboard-v5.js?v=', self.page)
 
     def test_page_writing(self):

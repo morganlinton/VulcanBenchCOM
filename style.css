@@ -730,6 +730,13 @@ section[id] { scroll-margin-top: 90px; }
 .methodology-page .prose ul { list-style: none; margin: 16px 0 20px; padding: 0; }
 .methodology-page .prose li { position: relative; margin-top: 10px; padding-left: 20px; font-size: 18px; line-height: 1.55; }
 .methodology-page .prose li::before { content: ""; position: absolute; left: 0; top: 0.67em; width: 6px; height: 6px; background: var(--ember); border-radius: 50%; }
+.method-toc-suites .mt-group { break-inside: avoid; }
+.method-toc-suites .mt-head { font-family: var(--display); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; color: var(--ink); padding: 2px 0 6px; }
+.methodology-page .method-grid { max-width: 860px; margin: 22px auto 0; }
+.methodology-page .method-grid p { line-height: 1.7; }
+.methodology-page .method-grid p b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.methodology-page .method-hash { word-break: break-all; }
+.methodology-page .method-archived { max-width: 860px; margin: 18px auto 0; scroll-margin-top: 90px; }
 
 @media (max-width: 720px) {
   /* nav drops to its own full-width row below the brand */
@@ -757,6 +764,9 @@ section[id] { scroll-margin-top: 90px; }
   .method-step { grid-template-columns: 40px 1fr; gap: 12px; }
   .tier-grid { grid-template-columns: 1fr; }
   .method-toc { columns: 1; padding: 16px 20px; }
+  .method-toc-suites .mt-group + .mt-group { margin-top: 14px; }
+  /* the phone masthead wraps to three rows, so anchored sections land below it */
+  .methodology-page section[id], .methodology-page .method-archived { scroll-margin-top: 150px; }
   .mw-row { grid-template-columns: 108px 1fr 40px; gap: 10px; }
   .mw-label { font-size: 15px; }
 }

@@ -34,7 +34,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `leaderboard-v5.html`, `leaderboard-v5.js`, `frontier-v5-board.json`: the Frontier v5 board (release 2.0.1: twelve environments, 30 minutes each, three runs per model, units done out of 257), rendered in the browser from the JSON; see "Frontier v5 board" below
 - `eval-suite-builder.html`: the eval suite builder waitlist (build an eval suite from your own repository); signups go through `api/waitlist.js` to the project's Vercel Blob store, see "Waitlist" below
 - `build-offs.css`, `build-off-vote.js`: page-scoped styles for build-off pages and the script behind the reader vote box
-- `methodology.html`: how VulcanBench measures (decontamination, grading, metrics, sandbox, effort, economics)
+- `methodology.html`: how VulcanBench measures, by suite: the Frontier v5 method first (`#frontier-v5`, sections V1 to V8: the grid and its units, runs, scoring, integrity, the ceiling, the release 2.0.1 lock, cost, admission; the v5 board's Methodology links land there), then the archived Frontier v4 method (`#frontier-v4-method`, sections 01 to 08: decontamination, grading, metrics, sandbox, effort, economics)
 - `404.html`: styled not-found page
 - `style.css`: shared stylesheet (serif journal look with an ember accent)
 - `site.js`: homepage terminal animation + scroll reveals

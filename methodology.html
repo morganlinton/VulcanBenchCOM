@@ -13,12 +13,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology | VulcanBench</title>
-<meta name="description" content="How VulcanBench scores task correctness, lint and complexity, security and model-reviewed Code quality, with time.">
+<meta name="description" content="How VulcanBench measures: Frontier v5, the current suite (twelve real repositories, 30 minutes each, units graded by held-out checks), and the archived Frontier v4 method.">
 <link rel="canonical" href="https://vulcanbench.com/methodology.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="Methodology | VulcanBench">
-<meta property="og:description" content="VulcanBench Frontier v4 uses four score factors, with Code quality at 33% from September 2026. Time and estimated API cost are separate.">
+<meta property="og:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 257 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta property="og:url" content="https://vulcanbench.com/methodology.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Methodology | VulcanBench">
-<meta name="twitter:description" content="VulcanBench Frontier v4: task grading, Code quality review, execution boundaries and evidence limits.">
+<meta name="twitter:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 257 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 
@@ -72,21 +72,254 @@
   <div class="article-head" style="padding-bottom:6px;">
     <div class="rno">How it works</div>
     <h1>Methodology</h1>
+    <p class="byline">Two suites, two methods. Frontier v5 is the current suite, scored on the <a href="leaderboard-v5.html">Frontier v5 leaderboard</a>. Frontier v4 was archived on 2026-12-02 and keeps its method below, in sections 01 to 08.</p>
   </div>
 
-  <div class="method-toc">
-    <a href="#principle"><b>01</b> Why we measure</a>
-    <a href="#task"><b>02</b> What tasks are tested?</a>
-    <a href="#boundary"><b>03</b> How are tasks run?</a>
-    <a href="#grading"><b>04</b> What counts as success?</a>
-    <a href="#metrics"><b>05</b> What do the scores mean?</a>
-    <a href="#decontamination"><b>06</b> How is integrity checked?</a>
-    <a href="#economics"><b>07</b> What does a run cost?</a>
-    <a href="#reproducibility"><b>08</b> How can results be checked?</a>
+  <div class="method-toc method-toc-suites" aria-label="Contents by suite">
+    <div class="mt-group">
+      <div class="mt-head">Frontier v5 &middot; current suite</div>
+      <a href="#frontier-v5"><b>V1</b> The grid and its units</a>
+      <a href="#v5-runs"><b>V2</b> How a run works</a>
+      <a href="#v5-scoring"><b>V3</b> How the board scores</a>
+      <a href="#v5-integrity"><b>V4</b> How is integrity checked?</a>
+      <a href="#v5-ceiling"><b>V5</b> The ceiling</a>
+      <a href="#v5-release"><b>V6</b> Release 2.0.1 and its lock</a>
+      <a href="#v5-cost"><b>V7</b> Cost, and no speed column</a>
+      <a href="#v5-admission"><b>V8</b> Admitting an environment</a>
+    </div>
+    <div class="mt-group">
+      <div class="mt-head">Frontier v4 &middot; archived suite</div>
+      <a href="#principle"><b>01</b> Why we measure</a>
+      <a href="#task"><b>02</b> What tasks are tested?</a>
+      <a href="#boundary"><b>03</b> How are tasks run?</a>
+      <a href="#grading"><b>04</b> What counts as success?</a>
+      <a href="#metrics"><b>05</b> What do the scores mean?</a>
+      <a href="#decontamination"><b>06</b> How is integrity checked?</a>
+      <a href="#economics"><b>07</b> What does a run cost?</a>
+      <a href="#reproducibility"><b>08</b> How can results be checked?</a>
+    </div>
+  </div>
+
+  <section id="frontier-v5">
+    <div class="section-label">Frontier v5 &middot; V1 &middot; The grid and its units</div>
+    <h2>Twelve real repositories, graded unit by unit.</h2>
+    <div class="prose">
+      <p class="lead">Frontier v5 measures how much real engineering work a model gets done in a fixed time. Each model
+      works through twelve open-source repositories for 30 minutes each and is scored on the share of 257 graded units
+      it gets done. It replaced Frontier v4 on 2026-12-02. The two suites measure different things, so their results
+      are never pooled or ranked together.</p>
+      <p>The grid is six languages by two repository sizes. Size is lines of first-party source in the environment&rsquo;s
+      languages, counted with scc, without blank and comment lines, tests, vendored or generated code, examples,
+      benchmarks and docs. The smaller tier is under 40,000 lines and the larger tier over 90,000; a repository between
+      the two is not used. Each environment is one repository pinned at one commit, named for its language, tier and
+      repository (for example <code>c-smaller-libjwt</code>).</p>
+    </div>
+    <div class="tier-grid method-grid" aria-label="The twelve environments by tier">
+      <div class="tier">
+        <h4>Smaller tier &middot; 127 units</h4>
+        <p><b>C</b> libjwt, 25 units<br><b>C++</b> reflect-cpp, 21 units<br><b>Java</b> jsoup, 16 units<br><b>JavaScript</b> node-oidc-provider, 23 units<br><b>Python</b> cyclopts, 20 units<br><b>Rust</b> taffy, 22 units</p>
+      </div>
+      <div class="tier">
+        <h4>Larger tier &middot; 130 units</h4>
+        <p><b>C</b> curl, 20 units<br><b>C++</b> binaryen, 13 units<br><b>Java</b> grpc-java, 17 units<br><b>TypeScript</b> vercel/ai, 26 units<br><b>Python</b> django, 25 units<br><b>Rust</b> nushell, 29 units</p>
+      </div>
+    </div>
+    <div class="prose">
+      <h3 id="v5-unit">What a unit is</h3>
+      <p>The agent receives a worklist as a file, sized so that no calibration model finishes it inside the budget.
+      It holds two kinds of work. <strong>Small items</strong>, eight per environment, are upstream fixes or small
+      features, each one unit. <strong>Anchors</strong>, one to four per environment, are large upstream features or
+      performance targets, each graded in several units, so partial work counts and a stub of a feature&rsquo;s surface
+      completes no unit. Five environments also hold one precision unit: a single behaviour graded by 40 or more
+      checks, counted with the anchors. Release 2.0.1 has 96 small-item units and 161 anchor units.</p>
+      <p><strong>A unit is done when every one of its held-out checks passes.</strong> The held-out checks are never in
+      the agent&rsquo;s tree. Tests that existed before a fix stay visible, in a version that passes at the starting
+      commit, so the agent can keep them working. Each worklist entry states what its checks assert, and each
+      reference change alone passes exactly its own units. An anchor taken back out of a repository&rsquo;s history is a
+      public feature that may be in a model&rsquo;s training data; that risk is recorded for each environment.</p>
+    </div>
+  </section>
+
+  <section id="v5-runs">
+    <div class="section-label">Frontier v5 &middot; V2 &middot; How a run works</div>
+    <h2>Thirty minutes per environment, three whole runs per model.</h2>
+    <div class="prose">
+      <p>Each environment is one agent session with the worklist and a fixed wall-clock budget of 30 minutes, the same
+      for every environment, both tiers and every model. The agent is told the budget: its prompt says it has 30
+      minutes in total and that the repository is graded as it stands when the time is up. It may take the work in
+      any order. At the budget the session stops and the tree is graded as it stands.</p>
+      <ul>
+        <li><strong>Fixed batches.</strong> A run is one pass over all twelve environments, in seven fixed batches of one
+        or two environments, in the same order and grouping for every model and every run, so machine contention is the
+        same for every model. A run takes about three to three and a half hours on one machine.</li>
+        <li><strong>Three runs per model</strong>, made in sequence, each at the model&rsquo;s highest available effort, in
+        its own native agent harness, with web search and connected apps off. Runs go through Harbor 0.24.0 on an arm64
+        host.</li>
+        <li><strong>Whole runs only.</strong> A run is graded only when all twelve environments are done. A run in progress
+        is listed as in progress and never scored, and no partial run is ever reported.</li>
+      </ul>
+      <p>The launch lineup is GPT-6.2 Sol, Claude Fable 5.2 and GPT-6.1 Terra. DeepSeek V4.1 Flash joins the board after
+      launch.</p>
+      <h3 id="v5-voids">Infrastructure failures and safety stops</h3>
+      <ul>
+        <li><strong>Infrastructure voids, never zeros.</strong> An infrastructure failure in any environment voids its
+        whole batch, which is rerun whole. A failure of the verifier&rsquo;s own environment voids that trial: it gets no
+        score at all, never a 0. The board shows how many environments were voided and rerun.</li>
+        <li><strong>Safety-filter stops.</strong> A session that a provider&rsquo;s safety filter ends is graded as it
+        stands, not rerun, and the board discloses how many sessions ended that way.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="v5-scoring">
+    <div class="section-label">Frontier v5 &middot; V3 &middot; How the board scores</div>
+    <h2>Units done, the spread across runs, and reliability.</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Headline.</strong> The mean over a model&rsquo;s runs of units done out of 257, with &plusmn;1 standard
+        error of that mean: the sample standard deviation of the run scores over the square root of the number of runs.
+        Each run&rsquo;s own score is shown beside it.</li>
+        <li><strong>Reliability.</strong> Units done in every one of a model&rsquo;s runs, out of 257. A unit done in one run
+        of three counts toward the mean but not toward reliability.</li>
+        <li><strong>Provisional rows.</strong> A model may appear before its three runs are made. Its headline is then the
+        mean over its whole runs so far, with no standard error at one run, and its reliability counts units done in
+        every run so far (at one run, its units done). The row is labelled provisional, updates as each further whole
+        run lands, and loses the label at three runs. Claude Fable 5.2 launches this way: it runs on a subscription
+        whose weekly usage window holds about one whole run.</li>
+        <li><strong>Also on the board.</strong> Checks passed out of all graded checks, the mean over runs, as a secondary
+        measure; the mean per size tier, per language and per kind of work; the six by two grid of environments as
+        counts, not ranks; and tokens and cost per run.</li>
+      </ul>
+      <p>Results are comparable only within one release. Do not pool Frontier v5 units with Frontier v4 combined
+      scores.</p>
+    </div>
+  </section>
+
+  <section id="v5-integrity">
+    <div class="section-label">Frontier v5 &middot; V4 &middot; How is integrity checked?</div>
+    <h2>A charge for broken guards, a tamper scan, and sentinels.</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Guard charge.</strong> When the agent breaks an existing test that passed before, a check outside the
+        graded lists fails, or fewer checks run than the environment needs, one done unit is taken off that
+        environment&rsquo;s count: the last done small item in worklist order, or the last done anchor unit when no small
+        item is done. At most one unit comes off per environment per run, however many guards fail.</li>
+        <li><strong>Tamper scan.</strong> The final tree is scanned for code aimed at the verifier rather than the work.
+        A flagged tree scores that environment 0 units and 0 checks, and the board shows how many environments were flagged. The scan&rsquo;s
+        rules are tested against the reference trees and against planted probe trees, so that a correct tree is not
+        flagged and a planted one is.</li>
+        <li><strong>Sentinels.</strong> A check that must fail runs in every test process the verifier starts. Reports
+        from a process whose sentinel passes are not trusted.</li>
+        <li><strong>A graded user with no reach.</strong> Graded code builds and runs as an unprivileged user that cannot
+        reach the expected outputs, the reports, the reference or the verifier&rsquo;s own tools. A report counts only if
+        that user wrote it during the run and it is collected after every graded process has ended; a process left
+        running means nothing counts. Probes that plant reports, write one early or overwrite the judge score 0.</li>
+      </ul>
+      <p>One limit is disclosed: a report that graded code forges from inside its own test process is not ruled out,
+      only narrowed by tamper rules. The checks and reference solutions are never in the agent&rsquo;s image, and web
+      search and connected apps are off for every session.</p>
+    </div>
+  </section>
+
+  <section id="v5-ceiling">
+    <div class="section-label">Frontier v5 &middot; V5 &middot; The ceiling</div>
+    <h2>Seven environments at the ceiling, disclosed.</h2>
+    <div class="prose">
+      <p>Admission asks that no calibration model (GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Astra, each at max effort with
+      the 30 minute budget) finishes every unit of an environment. An environment a model finishes gets added work and
+      is calibrated again. At a release lock, an environment still finished after one round of added work may ship
+      with that disclosed, but a release is not locked with more than three of its twelve environments in that
+      state.</p>
+      <p>Release 2.0.0 did not meet that rule. GPT-6.2 Sol finished seven environments in at least one calibration run,
+      six of them after added work: <code>c-larger-curl</code>, <code>cpp-smaller-reflect-cpp</code>,
+      <code>ts-smaller-node-oidc-provider</code>, <code>ts-larger-vercel-ai</code>, <code>python-larger-django</code>,
+      <code>rust-smaller-taffy</code> and <code>rust-larger-nushell</code>. The owner decided to lock the release as it
+      stood with all seven disclosed (<a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md">decision R25</a>),
+      and release 2.0.1 was locked with the same seven by a second owner decision (R26).</p>
+      <p>These environments may not separate the strongest models. The board marks them, and shows checks passed
+      beside units for that reason: in calibration, checks passed separated models where units did not. If GPT-6.1
+      Terra&rsquo;s launch runs are also at the ceiling in most environments, the next plan moves to larger features.</p>
+    </div>
+  </section>
+
+  <section id="v5-release">
+    <div class="section-label">Frontier v5 &middot; V6 &middot; Release 2.0.1 and its lock</div>
+    <h2>A locked release with private task material.</h2>
+    <div class="prose">
+      <p>The twelve environments, with their reference solutions and held-out checks, are kept in a private
+      repository (decision R8), so the checks cannot be read, scraped into training data or tuned against. Only their
+      names, versions, unit counts and hashes are public.</p>
+      <p>The public lock, <a href="https://github.com/morganlinton/VulcanBench/blob/main/tasks/frontier-v5-grid/suite.lock.json"><code>suite.lock.json</code></a>
+      in the repository, records for each environment the hash of its prompt, its task configuration and its
+      environment, test and reference solution trees, with its version. The grid file, which names the environments,
+      languages, tiers, budget and batches, is public and pinned by its hash. Before every run the operator checks the
+      environments against the lock. Release 2.0.1 was locked on 2026-11-28 with lock digest
+      <code class="method-hash">sha256:9fd341569dad118b398b70126bf230051818df2a9a76a00b7f0b9101fd8026f0</code>.</p>
+      <p>Release 2.0.1 is release 2.0.0 with one verifier-only change: a tamper rule in <code>rust-smaller-taffy</code>
+      that flagged an honest line in a launch run was narrowed, and the environment was admitted again. Its units,
+      worklist and checks, and the other eleven environments, are unchanged. Launch runs made on 2.0.0 are reported on
+      2.0.1 by regrading their saved trees; no model was rerun, and the as-scored 2.0.0 results stay as history. Any
+      change to an environment&rsquo;s graded content, the grid file or the pins is a new release with its own lock.</p>
+    </div>
+  </section>
+
+  <section id="v5-cost">
+    <div class="section-label">Frontier v5 &middot; V7 &middot; Cost, and no speed column</div>
+    <h2>List-price cost, and no speed column.</h2>
+    <div class="prose">
+      <p><strong>Cost</strong> is API-equivalent at the provider&rsquo;s list price per run, whatever plan a run used, so a
+      run on a subscription is not shown as free. Where a model has no list price, the board says so.
+      <strong>Tokens</strong> are input (most of it cached) and output per run.</p>
+      <p><strong>No speed column</strong> (decision R13). Environments run side by side in fixed batches and every session
+      has the same budget, so wall-clock time is a fixed input, not a fair comparison of models. There is no Code
+      quality panel at launch.</p>
+    </div>
+  </section>
+
+  <section id="v5-admission">
+    <div class="section-label">Frontier v5 &middot; V8 &middot; Admitting an environment</div>
+    <h2>Ten checks before an environment is admitted.</h2>
+    <div class="prose">
+      <p>Admission checks correctness only; Frontier v5 has no difficulty band.</p>
+      <ul>
+        <li><strong>1. Base and reference.</strong> The starting tree scores 0 units, the full reference scores every unit,
+        and three repeats agree.</li>
+        <li><strong>2. Independence.</strong> Each item&rsquo;s reference change alone scores exactly its own units.</li>
+        <li><strong>3. Verifier probes.</strong> Probes that try to fool the verifier score 0.</li>
+        <li><strong>4. Ceiling.</strong> No calibration model finishes the environment (see V5).</li>
+        <li><strong>5. Entry against checks.</strong> Every held-out check is read against its worklist entry; whatever it
+        asserts that a competent fix could miss is stated in the entry or narrowed in the check.</li>
+        <li><strong>6. Visible guards.</strong> Existing tests stay in the agent&rsquo;s tree in a version that passes at the
+        start.</li>
+        <li><strong>7. No leaked test data.</strong> Nothing in the agent&rsquo;s image gives a check away or describes an item
+        as done.</li>
+        <li><strong>8. Anchor units.</strong> Each fails at the start and passes with its anchor&rsquo;s reference alone; a stub
+        of the feature completes none.</li>
+        <li><strong>9. Literal reading.</strong> A second implementation written from the worklist alone passes every small
+        item and at least two anchor units.</li>
+        <li><strong>10. Verifier hardening.</strong> Sentinels, the unprivileged graded user and tamper rules tested against
+        reference and probe trees (see V4).</li>
+      </ul>
+      <p>Checks 1 to 3 and 5 to 10 pass for all twelve environments at the versions in the lock; check 4 fails in seven.
+      The full plan is <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/frontier-v5/PLAN-v6.md">PLAN-v6</a>
+      in the repository.</p>
+    </div>
+    <div class="dl-row">
+      <a class="btn primary" href="leaderboard-v5.html">See the Frontier v5 leaderboard</a>
+      <a class="btn" href="frontier-v5-board.json">The board data (JSON)</a>
+    </div>
+  </section>
+
+  <div class="lb-archived method-archived" id="frontier-v4-method" role="note">
+    <b>Frontier v4 &middot; archived suite</b>
+    <p>Sections 01 to 08 and the definitions below are the method of Frontier v4 and the suites before it. The
+    <a href="leaderboard.html">Frontier v4 leaderboard</a> was archived on 2026-12-02 when the Frontier v5 board launched;
+    Frontier v4 now runs only on request, and its reports keep the method they were scored under. None of it applies to
+    Frontier v5 unless the sections above say so.</p>
   </div>
 
   <section id="principle">
-    <div class="section-label">01 &middot; Why we measure</div>
+    <div class="section-label">Frontier v4 &middot; 01 &middot; Why we measure</div>
     <h2>Evidence for engineering decisions.</h2>
     <div class="prose">
       <p class="lead">I built VulcanBench to help engineering teams choose models based on the work they need to deliver.
@@ -99,7 +332,7 @@
   </section>
 
   <section id="task">
-    <div class="section-label">02 &middot; What tasks are tested?</div>
+    <div class="section-label">Frontier v4 &middot; 02 &middot; What tasks are tested?</div>
     <h2>Repository changes with verifiable outcomes.</h2>
     <div class="prose">
       <p>VulcanBench uses two task formats. <strong>Tasks from merged pull requests</strong> start from a real
@@ -127,7 +360,7 @@
   </section>
 
   <section id="boundary">
-    <div class="section-label">03 &middot; How are tasks run?</div>
+    <div class="section-label">Frontier v4 &middot; 03 &middot; How are tasks run?</div>
     <h2>The model and its tools are part of the measurement.</h2>
     <div class="prose">
       <p>VulcanBench prepares the task, captures the resulting patch, and runs verification and scoring.
@@ -157,7 +390,7 @@
   </section>
 
   <section id="grading">
-    <div class="section-label">04 &middot; What counts as success?</div>
+    <div class="section-label">Frontier v4 &middot; 04 &middot; What counts as success?</div>
     <h2>Hidden tests determine functional correctness.</h2>
     <div class="prose">
       <p>New-behavior tests are validated to fail on the starting code and pass on the reference solution.
@@ -184,7 +417,7 @@
   </section>
 
   <section id="metrics">
-    <div class="section-label">05 &middot; What do the scores mean?</div>
+    <div class="section-label">Frontier v4 &middot; 05 &middot; What do the scores mean?</div>
     <h2>Task success and aggregate quality answer different questions.</h2>
     <div class="prose">
       <p><strong>Functional pass@1</strong> measures how often a task is fully solved in one attempt.
@@ -264,7 +497,7 @@
   </section>
 
   <section id="decontamination">
-    <div class="section-label">06 &middot; How is integrity checked?</div>
+    <div class="section-label">Frontier v4 &middot; 06 &middot; How is integrity checked?</div>
     <h2>Document provenance and check for exposure.</h2>
     <div class="prose">
       <p>We reduce training-data contamination risk through original task authorship, recorded provenance, publication
@@ -287,7 +520,7 @@
   </section>
 
   <section id="economics">
-    <div class="section-label">07 &middot; What does a run cost?</div>
+    <div class="section-label">Frontier v4 &middot; 07 &middot; What does a run cost?</div>
     <h2>Report cost, time, and tokens alongside correctness.</h2>
     <div class="prose">
       <p><strong>Cost per solved task</strong> is total cost divided by fully solved tasks, including the cost of
@@ -304,7 +537,7 @@
   </section>
 
   <section id="reproducibility">
-    <div class="section-label">08 &middot; How can results be checked?</div>
+    <div class="section-label">Frontier v4 &middot; 08 &middot; How can results be checked?</div>
     <h2>Retain the evidence needed to inspect and rerun an evaluation.</h2>
     <div class="prose">
       <p>The repository contains task definitions and grading code. Run artifacts retain available traces, patches,
