@@ -31,6 +31,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `build-offs/01-ski-sim.html`: build-off 01, Google's Chamonix Ski Sim (linked out to Google AI Studio) beside Tahoe Ski Adventures (Claude Fable 5.2 in Claude Code), with the reader vote, how each was made and why it is not a benchmark
 - `build-offs/play/tahoe-ski-adventures/`: the playable Tahoe Ski Adventures build (first published as Fall Line; `vercel.json` redirects the old `build-offs/play/fall-line/` address), generated from the `VulcanBench/ski-simulator-llm-test` repository (see "Build-offs" below); never edit it by hand
 - `leaderboard.html`: directs readers to suite-specific results and the frozen earlier-suite archive
+- `leaderboard-v5.html`, `leaderboard-v5.js`, `frontier-v5-board.json`: the Frontier v5 board (release 2.0.1: twelve environments, 30 minutes each, three runs per model, units done out of 257), rendered in the browser from the JSON; see "Frontier v5 board" below
 - `eval-suite-builder.html`: the eval suite builder waitlist (build an eval suite from your own repository); signups go through `api/waitlist.js` to the project's Vercel Blob store, see "Waitlist" below
 - `build-offs.css`, `build-off-vote.js`: page-scoped styles for build-off pages and the script behind the reader vote box
 - `methodology.html`: how VulcanBench measures (decontamination, grading, metrics, sandbox, effort, economics)
@@ -103,6 +104,22 @@ The build must contain no forbidden dash characters (the tests scan it). `build-
 carries the license notices for what the playable builds bundle; update it when a build's dependencies change.
 `scripts/test_build_offs.py` checks that the index lists every build-off, that each page's local links resolve and
 that each playable build's files are all present. Playable builds are exempt from the masthead nav test.
+
+## Frontier v5 board
+`leaderboard-v5.html` renders `frontier-v5-board.json`, which is the `grid-board.json` that the harness repo's
+`scripts/frontier-v5/grid_board.py` writes from the launch run records, published by
+
+    python3 scripts/build_frontier_v5_board.py --from PATH/grid-board.json --note "why it is a draft"
+    python3 scripts/build_frontier_v5_board.py --from PATH/grid-board.json --final
+
+The build refuses any key the board script does not write (so no item id can reach the site), any cell outside the
+twelve grid environments and any row not graded on 257 units; it reduces the grid path to its release path and drops
+each cell's agent minutes (no speed on the board). Without `--final` the file is marked `"draft": true`: the page then
+shows a "Draft data" banner with the note and hides the share button, and the page must carry
+`<meta name="robots" content="noindex">`. With `--final`, remove that meta tag; `python3 scripts/build_frontier_v5_board.py --check`
+and `scripts/test_frontier_v5_board.py` hold the two in step. Model and harness display names live in `leaderboard-v5.js`;
+an id it does not know is shown as it is. Rerun the build as each whole run lands; partial runs stay out (`pending`
+shows only "run N in progress").
 
 ## Local preview
     python3 -m http.server 8899

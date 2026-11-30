@@ -5,7 +5,7 @@
 
 A page with uncommitted changes is dated today. Priorities: the homepage 1.0,
 the benchmarks index, methodology and Frontier v4 reports 0.9, archive reports,
-the leaderboard and reports 0.8, everything else 0.7. 404.html is never listed.
+the leaderboards and reports 0.8, everything else 0.7. 404.html is never listed.
 """
 
 import datetime
@@ -29,7 +29,7 @@ def priority(rel):
         return "1.0"
     if rel in ("benchmarks.html", "methodology.html") or rel.startswith("benchmarks/swe-v4"):
         return "0.9"
-    if rel.startswith("benchmarks/") or rel == "leaderboard.html":
+    if rel.startswith("benchmarks/") or rel in ("leaderboard.html", "leaderboard-v5.html"):
         return "0.8"
     if rel == "reports.html" or rel.startswith("reports/"):
         return "0.8"
@@ -37,7 +37,7 @@ def priority(rel):
 
 
 def order(rel):
-    groups = ("index.html", "benchmarks.html", "leaderboard.html", "methodology.html", "methodology-notes.html", "eval-suite-builder.html",
+    groups = ("index.html", "benchmarks.html", "leaderboard-v5.html", "leaderboard.html", "methodology.html", "methodology-notes.html", "eval-suite-builder.html",
               "benchmark-your-model.html", "support.html", "blog.html", "reports.html")
     if rel in groups:
         return (0, groups.index(rel), rel)
