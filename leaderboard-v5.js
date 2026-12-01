@@ -1,5 +1,6 @@
 /* VulcanBench Frontier v5 board: renders frontier-v5-board.json (the board script's grid-board.json, published by
-   scripts/build_frontier_v5_board.py). No speed column and no Code quality panel; cells are counts, never ranked. */
+   scripts/build_frontier_v5_board.py). The headline is environments fully solved (R29), units done second.
+   No speed column and no Code quality panel; cells are counts, never ranked. */
 (function () {
   "use strict";
   var app = document.getElementById("v5app");
@@ -47,6 +48,16 @@
   }
   function stat(main, sub, extra) { return '<span class="v5main"><b>' + main + "</b>" + (extra || "") + "</span>" + (sub ? '<span class="v5sub">' + sub + "</span>" : ""); }
   function share(c) { return c ? stat(pct(c.rate), count(c.done) + " of " + num(c.total)) : '<span class="v5sub">n/a</span>'; }
+  function solvedShare(c) {  // tiers and languages: environments solved beside units done
+    if (!c) return '<span class="v5sub">n/a</span>';
+    var runs = c.solved_per_run && c.solved_per_run.length > 1 ? "<br>per run " + c.solved_per_run.join(", ") : "";
+    return stat(count(c.solved), "solved" + runs, '<span class="v5of"> / ' + num(c.solved_total) + "</span>") +
+      '<span class="v5sub v5units">units ' + pct(c.rate) + "<br>" + count(c.done) + " of " + num(c.total) + "</span>";
+  }
+  function se(v) { return v === null || v === undefined ? "" : ' <span class="v5se" title="plus or minus one standard error of the mean, in points">&plusmn;' + (v * 100).toFixed(1) + "</span>"; }
+  function sortRows(rows) {  // solved share, then units done
+    return rows.slice().sort(function (a, b) { return (b.solved_rate - a.solved_rate) || (b.rate - a.rate); });
+  }
   function runsIn(r, pending) {
     return pending.filter(function (p) { return same(p, r); }).map(function (p) { return "run " + p.run + " in progress"; });
   }
@@ -55,18 +66,23 @@
   function headline(rows, pending) {
     var body = rows.map(function (r) {
       var n = r.n_runs, perRun = function (k) { return r[k] === null || r[k] === undefined ? null : r[k] / n; };
-      var se = r.rate_se === null || r.rate_se === undefined ? "" : ' <span class="v5se" title="plus or minus one standard error of the mean, in points">&plusmn;' + (r.rate_se * 100).toFixed(1) + "</span>";
       var going = runsIn(r, pending);
-      var runScores = r.run_scores.map(pct).join(", ") + (going.length ? "; " + going.join(", ") : "");
+      var runNote = going.length ? going.join(", ") : (n < RUNS_PER_MODEL ? "so far" : "whole runs");
+      var solvedSub = count(r.envs_solved_mean) + " of " + num(r.envs_total) + " environments" +
+        (n > 1 ? '</span><span class="v5sub">per run ' + r.solved_per_run.join(", ") : "");
+      var unitsSub = count(r.units_done_mean) + " of " + num(r.units_total) + (n > 1 ? '</span><span class="v5sub">per run ' + r.run_scores.map(pct).join(", ") : "");
+      var strict = stat(num(r.envs_solved_all_runs) + ' <span class="v5of">of ' + num(r.envs_total) + "</span>",
+        (n > 1 ? "solved in every run" : "solved in its one run") + (r.provisional ? " so far" : ""));
+      var unitsReliable = r.reliable_done === null ? "" : '<span class="v5sub v5units" title="units done in every run">units ' + num(r.reliable_done) + " (" + pct(r.reliability) + ")</span>";
       var cached = perRun("tokens_cached_input"), input = perRun("tokens_input");
       var tokSub = (cached !== null && input ? Math.round(100 * cached / input) + "% cached &middot; " : "") + tokens(perRun("tokens_output")) + " out";
       var costRuns = r.runs.map(function (x) { return usd(x.cost_usd); });
       return "<tr>" +
         '<td data-label="Model">' + modelCell(r, setup(r)) + "</td>" +
-        td("Units done", stat(pct(r.rate), count(r.units_done_mean) + " of " + num(r.units_total), se)) +
-        td("Runs", stat(String(n), runScores, ' <span class="v5of">of ' + RUNS_PER_MODEL + "</span>")) +
-        td("Reliability", (r.reliable_done === null ? '<span class="v5sub">n/a</span>' :
-          stat(pct(r.reliability), num(r.reliable_done) + " of " + num(r.units_total) + (r.provisional ? ", provisional" : "")))) +
+        td("Environments solved", stat(pct(r.solved_rate), solvedSub, se(r.solved_rate_se))) +
+        td("Units done", stat(pct(r.rate), unitsSub, se(r.rate_se))) +
+        td("Runs", stat(String(n), runNote, ' <span class="v5of">of ' + RUNS_PER_MODEL + "</span>")) +
+        td("Reliability", strict + unitsReliable) +
         td("Checks passed", (r.checks_passed_mean === null ? '<span class="v5sub">n/a</span>' :
           stat(pct(r.checks_rate), count(r.checks_passed_mean) + " of " + num(r.checks_total)))) +
         td("Tokens per run", stat(tokens(input) + " in", tokSub)) +
@@ -74,10 +90,12 @@
         "</tr>";
     }).join("");
     return '<div class="v5table"><table class="data v5head">' +
-      "<thead><tr><th>Model</th><th>Units done</th><th>Runs</th><th>Reliability</th><th>Checks passed</th><th>Tokens per run</th><th>Cost per run</th></tr></thead>" +
+      "<thead><tr><th>Model</th><th>Environments solved</th><th>Units done</th><th>Runs</th><th>Reliability</th><th>Checks passed</th><th>Tokens per run</th><th>Cost per run</th></tr></thead>" +
       "<tbody>" + body + "</tbody></table></div>" +
-      '<p class="v5key">Sorted by units done: the mean over a model&rsquo;s whole runs of units done out of ' + num(rows[0].units_total) + ", with &plusmn;1 standard error of that mean in points (not shown at one run) and each run&rsquo;s own score under Runs. " +
-      "Reliability: units done in every one of its runs (at one run, its units done). Checks passed: held-out checks passed out of all graded checks, the mean over runs, a secondary measure. Tokens: input (most of it cached) and output per run. Cost: API-equivalent at list price per run.</p>";
+      '<p class="v5key">Sorted by environments solved, then units done. Environments solved: an environment is solved in a run when every one of its units is done after the guard charge; ' +
+      "the headline is the mean over a model&rsquo;s whole runs of environments solved out of " + num(rows[0].envs_total) + ", with &plusmn;1 standard error of that mean in points (not shown at one run) and each run&rsquo;s count below. " +
+      "Units done: the mean share of the " + num(rows[0].units_total) + " graded units, the second measure, so partial work in an environment still shows. " +
+      "Reliability: environments solved in every one of a model&rsquo;s runs, with units done in every run below (at one run, its own counts). Checks passed: held-out checks passed out of all graded checks, the mean over runs. Tokens: input (most of it cached) and output per run. Cost: API-equivalent at list price per run.</p>";
   }
 
   function provisionalNote(rows) {
@@ -86,7 +104,7 @@
     var who = list(prov.map(function (r) { return esc(model(r.model).name) + " (" + plural(r.n_runs, "run", "runs") + ")"; }));
     return '<div class="v5note"><b>Provisional</b><p>' + who + (prov.length > 1 ? " have" : " has") + " fewer than three whole runs. " +
       "The headline is the mean of the whole runs made so far; the entry updates as each further run lands, and the label drops at three runs. " +
-      "Reliability counts units done in every run so far. No partial run is ever scored.</p></div>";
+      "Reliability counts environments solved, and units done, in every run so far. No partial run is ever scored.</p></div>";
   }
 
   function pendingNote(rows, pending) {
@@ -118,13 +136,14 @@
     var body = rows.map(function (r) {
       return r.runs.map(function (x, i) {
         return "<tr>" + (i === 0 ? '<td rowspan="' + r.runs.length + '">' + modelCell(r, "") + "</td>" : "") +
-          "<td>Run " + x.run + "</td><td>" + num(x.units_done) + " of " + num(x.units_total) + "</td><td><b>" + pct(x.rate) + "</b></td>" +
+          "<td>Run " + x.run + "</td><td><b>" + num(x.envs_solved) + '</b> <span class="v5of">of ' + num(r.envs_total) + "</span></td>" +
+          "<td>" + num(x.units_done) + " of " + num(x.units_total) + " (" + pct(x.rate) + ")</td>" +
           "<td>" + (x.checks_passed === null ? "n/a" : num(x.checks_passed) + " of " + num(x.checks_total) + " (" + pct(x.checks_rate) + ")") + "</td>" +
           "<td>" + tokens(x.tokens_input) + " / " + tokens(x.tokens_output) + "</td><td>" + usd(x.cost_usd) + "</td></tr>";
       }).join("");
     }).join("");
-    return section("runs", "Each run", "Every whole run on its own. A run is one pass over all twelve environments.") +
-      '<div class="table-scroll compact"><table class="data v5runs"><thead><tr><th>Model</th><th>Run</th><th>Units done</th><th>Score</th><th>Checks passed</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>' +
+    return section("runs", "Each run", "Every whole run on its own: environments solved out of twelve, then units done. A run is one pass over all twelve environments.") +
+      '<div class="table-scroll compact"><table class="data v5runs"><thead><tr><th>Model</th><th>Run</th><th title="Environments solved">Solved</th><th>Units done</th><th>Checks passed</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>' +
       body + "</tbody></table></div>";
   }
 
@@ -137,10 +156,10 @@
       LANGS.map(function (l) { return '<th title="' + l[1] + '">' + (l[2] || l[1]) + "</th>"; }).join("");
     var body = rows.map(function (r) {
       return "<tr><td>" + modelCell(r, "") + "</td>" +
-        TIERS.map(function (t) { return '<td class="v5tier">' + share(r.tiers[t[0]]) + "</td>"; }).join("") +
-        LANGS.map(function (l) { return "<td>" + share(r.languages[l[0]]) + "</td>"; }).join("") + "</tr>";
+        TIERS.map(function (t) { return '<td class="v5tier">' + solvedShare(r.tiers[t[0]]) + "</td>"; }).join("") +
+        LANGS.map(function (l) { return "<td>" + solvedShare(r.languages[l[0]]) + "</td>"; }).join("") + "</tr>";
     }).join("");
-    return section("tiers", "By size tier and language", "Mean units done per run, out of the units in that tier or language. Smaller repositories are under 40,000 lines, larger over 90,000. The JavaScript and TypeScript row&rsquo;s smaller repository is plain JavaScript.") +
+    return section("tiers", "By size tier and language", "Environments solved, the mean per run out of the environments in that tier (six) or language (two), with each run&rsquo;s count; below it, mean units done per run out of the units there. Smaller repositories are under 40,000 lines, larger over 90,000. The JavaScript and TypeScript row&rsquo;s smaller repository is plain JavaScript.") +
       '<div class="table-scroll"><table class="data v5split"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
@@ -168,16 +187,20 @@
           var c = (r.cells[l[0]] || {})[t[0]], env = envOf(l[0], t[0]), top = ceiling.indexOf(env) >= 0;
           if (!c) return '<td class="v5cell empty">n/a</td>';
           var shade = c.total ? (0.06 + 0.3 * (c.done / c.total)).toFixed(3) : 0;
-          return '<td class="v5cell" style="background:rgba(66,123,88,' + shade + ')" title="' + esc(env) + ": " + count(c.done) + " of " + c.total + ' units, mean per run">' +
+          var won = (r.solved_envs || {})[env] || 0, all = won === r.n_runs;
+          var said = won ? "solved in " + (all && r.n_runs > 1 ? "all " + r.n_runs + " runs" : won + " of " + plural(r.n_runs, "run", "runs")) : "not solved in any run";
+          var mark = won ? '<span class="v5solved' + (all ? " all" : "") + '">' + (all ? "&#9679;" : "&#9681;") + " solved " + (r.n_runs > 1 ? won + "/" + r.n_runs : "") + "</span>" : "";
+          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '" style="background:rgba(66,123,88,' + shade + ')" title="' + esc(env) + ": " + count(c.done) + " of " + c.total + " units, mean per run; " + said + '">' +
             '<span class="v5env">' + esc(short(env)) + (top ? ' <span class="v5ceil" title="Ceiling reached in calibration">&#9650;</span>' : "") + "</span>" +
             "<b>" + count(c.done) + '<span class="v5of"> / ' + c.total + "</span></b>" +
-            (c.per_run.length > 1 ? '<span class="v5runs">' + c.per_run.join(", ") + "</span>" : "") + "</td>";
+            (c.per_run.length > 1 ? '<span class="v5runs">' + c.per_run.join(", ") + "</span>" : "") + mark + "</td>";
         }).join("") + "</tr>";
       }).join("");
-      return '<figure class="v5map"><figcaption>' + modelCell(r, plural(r.n_runs, "run", "runs")) + "</figcaption>" +
+      return '<figure class="v5map"><figcaption>' + modelCell(r, plural(r.n_runs, "run", "runs") + " &middot; " + count(r.envs_solved_mean) + " of " + num(r.envs_total) + " solved per run") + "</figcaption>" +
         '<table><thead><tr><th></th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead><tbody>' + grid + "</tbody></table></figure>";
     }).join("");
-    return section("grid", "The grid, as counts", "Units done in each environment, the mean over a model&rsquo;s runs out of the environment&rsquo;s units, with each run&rsquo;s count below. These are counts, not ranks; shading follows the share done. &#9650; marks the seven environments where a calibration model reached the ceiling.") +
+    return section("grid", "The grid, as counts", "Units done in each environment, the mean over a model&rsquo;s runs out of the environment&rsquo;s units, with each run&rsquo;s count below. These are counts, not ranks; shading follows the share done. " +
+      "&#9679; with a heavy outline: solved in every run; &#9681;: solved in some runs, with the number of runs that solved it. &#9650; marks the seven environments where a calibration model reached the ceiling.") +
       '<div class="v5maps">' + cards + "</div>";
   }
 
@@ -188,7 +211,8 @@
   }
 
   function render(data) {
-    var rows = data.rows || [], pending = data.pending || [];
+    var rows = sortRows(data.rows || []), pending = data.pending || [];
+    data.rows = rows;
     if (data.draft) {
       var banner = document.getElementById("v5draft");
       if (banner) {

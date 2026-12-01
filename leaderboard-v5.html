@@ -13,13 +13,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Frontier v5 leaderboard | VulcanBench</title>
-<meta name="description" content="VulcanBench Frontier v5 leaderboard: each model works through twelve pinned open-source repositories for 30 minutes each, three runs per model, scored on 257 units graded by held-out checks.">
+<meta name="description" content="VulcanBench Frontier v5 leaderboard: each model works through twelve pinned open-source repositories for 30 minutes each, three runs per model, scored on how many environments it fully solves, with units done out of 257 second, graded by held-out checks.">
 <link rel="canonical" href="https://vulcanbench.com/leaderboard-v5.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="VulcanBench leaderboard: Frontier v5">
-<meta property="og:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model: units done out of 257, graded by held-out checks.">
+<meta property="og:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model: environments fully solved, then units done out of 257, graded by held-out checks.">
 <meta property="og:url" content="https://vulcanbench.com/leaderboard-v5.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VulcanBench leaderboard: Frontier v5">
-<meta name="twitter:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model: units done out of 257, graded by held-out checks.">
+<meta name="twitter:description" content="Twelve real repositories, six languages by two sizes, 30 minutes each, three runs per model: environments fully solved, then units done out of 257, graded by held-out checks.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
   <div class="article-head" style="padding-bottom:6px;">
     <div class="rno">VulcanBench Frontier v5 &middot; release 2.0.1</div>
     <h1>Leaderboard</h1>
-    <p class="byline">Each model works through twelve real repositories for 30 minutes each. The score is the share of 257 graded units it gets done.</p>
+    <p class="byline">Each model works through twelve real repositories for 30 minutes each. The score is how many of the twelve environments it fully solves; the share of 257 graded units it gets done comes second.</p>
     <div class="runmeta" id="v5meta">12 environments &middot; 257 units &middot; 30 minutes each &middot; three runs per model</div>
   </div>
 
@@ -94,10 +94,11 @@
       <li><b>Twelve environments.</b> Six languages (C, C++, Java, JavaScript and TypeScript, Python, Rust) by two repository sizes: smaller under 40,000 lines of first-party source, larger over 90,000. Each environment is one open-source repository pinned at one commit, with a worklist of upstream fixes and large upstream features for the agent to work through.</li>
       <li><b>30 minutes per environment.</b> The same fixed budget for every environment, both sizes and every model. The agent is told the budget and may take the work in any order; at the budget the session stops and the tree is graded as it stands.</li>
       <li><b>Three runs per model</b>, each at the model&rsquo;s highest available effort, in its own native agent harness, with web search and connected apps off. A run is one pass over all twelve environments, in the same fixed batches and order for every model. Only whole runs are scored.</li>
-      <li><b>257 graded units, held-out checks.</b> A unit is done when every one of its held-out checks passes. A small fix is one unit; a large feature is graded in several, so partial work counts. The checks are never in the agent&rsquo;s tree.</li>
+      <li><b>Environments fully solved.</b> The headline. An environment counts as solved in a run when every one of its units is done after the guard charge; a tamper flag means not solved. The score is the mean over a model&rsquo;s whole runs of environments solved out of twelve, with each run&rsquo;s count, and reliability is the number solved in every run. Scoring whole environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score whole tasks.</li>
+      <li><b>Units done, second.</b> 257 graded units, held-out checks. A unit is done when every one of its held-out checks passes. A small fix is one unit; a large feature is graded in several, so partial work shows here even when an environment is not solved. The checks are never in the agent&rsquo;s tree.</li>
       <li><b>Tamper scan.</b> A tree the tamper scan flags scores 0 in that environment.</li>
-      <li><b>Guard charge.</b> When the agent breaks an existing test that passed before, a check outside the graded lists fails, or fewer checks run than the environment needs, one done unit is taken off that environment&rsquo;s count: at most one per environment per run.</li>
-      <li><b>Seven environments at the ceiling.</b> A calibration model finished <span class="mono">c-larger-curl</span>, <span class="mono">cpp-smaller-reflect-cpp</span>, <span class="mono">ts-smaller-node-oidc-provider</span>, <span class="mono">ts-larger-vercel-ai</span>, <span class="mono">python-larger-django</span>, <span class="mono">rust-smaller-taffy</span> and <span class="mono">rust-larger-nushell</span> in at least one calibration run. The release was locked with this disclosed, so these environments may not separate the strongest models; checks passed is shown beside units for that reason.</li>
+      <li><b>Guard charge.</b> When the agent breaks an existing test that passed before, a check outside the graded lists fails, or fewer checks run than the environment needs, one done unit is taken off that environment&rsquo;s count: at most one per environment per run. A charged environment is not solved in that run.</li>
+      <li><b>Seven environments at the ceiling.</b> A calibration model finished <span class="mono">c-larger-curl</span>, <span class="mono">cpp-smaller-reflect-cpp</span>, <span class="mono">ts-smaller-node-oidc-provider</span>, <span class="mono">ts-larger-vercel-ai</span>, <span class="mono">python-larger-django</span>, <span class="mono">rust-smaller-taffy</span> and <span class="mono">rust-larger-nushell</span> in at least one calibration run. The release was locked with this disclosed, so these environments may be solved by more than one strong model and not separate them; units done and checks passed are shown beside the headline for that reason.</li>
       <li><b>Release 2.0.1.</b> Release 2.0.0 with one verifier-only fix: a tamper rule in <span class="mono">rust-smaller-taffy</span> that flagged an honest line was narrowed. Runs made on 2.0.0 are reported on 2.0.1 by regrading their saved trees; no model was rerun.</li>
       <li><b>What is not here.</b> No speed column: environments run side by side in fixed batches, so wall-clock time is not a fair comparison. No Code quality panel at launch. Cost is API-equivalent at list price, whatever plan a run used.</li>
     </ul>
@@ -132,6 +133,6 @@
 </footer>
 
 <script src="site.js?v=15" defer></script>
-<script src="leaderboard-v5.js?v=1" defer></script>
+<script src="leaderboard-v5.js?v=2" defer></script>
 </body>
 </html>

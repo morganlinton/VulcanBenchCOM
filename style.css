@@ -1097,6 +1097,9 @@ figure.v5map tbody th { font-family: var(--display); font-size: 11px; font-weigh
 .v5cell b { display: block; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .v5cell .v5runs { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
 .v5ceil { color: var(--ember); font-size: 9px; vertical-align: 1px; }
+.v5cell.solved.all { box-shadow: inset 0 0 0 2px rgba(42, 92, 62, 0.85); }
+.v5cell .v5solved { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500; color: #2a5c3e; white-space: nowrap; margin-top: 1px; }
+.v5units { color: var(--faint); }
 .v5about { margin-top: 44px; }
 .dl-row .btn[hidden] { display: none; }
 .v5about ul { list-style: none; margin-top: 14px; }

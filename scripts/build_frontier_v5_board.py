@@ -10,6 +10,9 @@ numbers off the site:
   reach the site;
 - every cell names one of the twelve grid environments, and every row grades
   the release's 257 units;
+- the headline fields (environments fully solved, decision R29) are present,
+  typed, in range and consistent with each run, the tiers, the languages and
+  the per-environment counts, with no standard error at one run;
 - the grid file's local path is reduced to its path inside the release;
 - each cell's agent minutes are dropped: wall-clock speed is not on the board;
 - ``draft`` is true unless ``--final`` is given, and the page shows a draft
@@ -56,12 +59,20 @@ ROW = {
     "checks_total", "checks_rate", "n_envs", "tiers", "languages", "kinds", "cells", "runs", "tokens_input",
     "tokens_cached_input", "tokens_output", "cost_total_usd", "cost_per_run_usd", "n_cost", "partial",
     "partial_runs", "excluded", "replaced", "budget_reached", "tamper_flagged", "flags",
+} | {
+    "envs_total", "envs_solved_mean", "solved_rate", "solved_rate_se", "solved_per_run", "envs_solved_all_runs",
+    "solved_envs",
 }
+# The headline (R29): an environment is solved in a run when every one of its units is done after the guard charge.
+SOLVED_ROW = ("envs_total", "envs_solved_mean", "solved_rate", "solved_rate_se", "solved_per_run",
+              "envs_solved_all_runs", "solved_envs")
 RUN = {
     "run", "units_done", "units_total", "rate", "checks_passed", "checks_total", "checks_rate", "tokens_input",
     "tokens_cached_input", "tokens_output", "cost_usd", "budget_reached", "tamper_flagged", "retried_batches",
+    "envs_solved",
 }
 COUNTS = {"done", "total", "rate", "per_run"}
+SOLVED_COUNTS = ("solved", "solved_total", "solved_per_run")  # tiers and languages only
 CELL_IN = {
     "ref", "model", "agent", "effort", "budget_min", "run", "task", "language", "tier", "items_done",
     "items_total", "kinds", "checks_passed", "checks_total", "budget_reached", "tamper_clean", "guards_failed",
@@ -84,10 +95,77 @@ def _keys(obj, allowed, where):
         raise BoardError(f"{where}: unexpected keys {sorted(extra)}")
 
 
-def _counts(obj, slots, where):
+def _counts(obj, slots, where, solved=False):
     _keys(obj, set(slots), where)
     for slot, c in obj.items():
-        _keys(c, COUNTS, f"{where}.{slot}")
+        _keys(c, COUNTS | set(SOLVED_COUNTS) if solved else COUNTS, f"{where}.{slot}")
+
+
+def _int(value, lo, hi, where):
+    if isinstance(value, bool) or not isinstance(value, int) or not lo <= value <= hi:
+        raise BoardError(f"{where}: {value!r} is not a whole number from {lo} to {hi}")
+    return value
+
+
+def _number(value, lo, hi, where):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not lo <= value <= hi:
+        raise BoardError(f"{where}: {value!r} is not a number from {lo} to {hi}")
+    return value
+
+
+def _per_run(value, n_runs, hi, where):
+    if not isinstance(value, list) or len(value) != n_runs:
+        raise BoardError(f"{where}: must list one count per run ({n_runs})")
+    return [_int(v, 0, hi, f"{where}[{i}]") for i, v in enumerate(value)]
+
+
+def _mean(values):
+    return sum(values) / len(values)
+
+
+def _solved(row, environments, where):
+    """The environments-solved headline: present, typed, in range and consistent (R29)."""
+    missing = [k for k in SOLVED_ROW if k not in row]
+    if missing:
+        raise BoardError(f"{where}: missing {missing}")
+    n, total = row["n_runs"], len(ENVIRONMENTS)
+    _int(row["envs_total"], total, total, f"{where}.envs_total")
+    per_run = _per_run(row["solved_per_run"], n, total, f"{where}.solved_per_run")
+    for j, run in enumerate(row["runs"]):
+        if _int(run.get("envs_solved"), 0, total, f"{where}.runs[{j}].envs_solved") != per_run[j]:
+            raise BoardError(f"{where}.runs[{j}]: envs_solved does not match solved_per_run")
+    mean = _number(row["envs_solved_mean"], 0, total, f"{where}.envs_solved_mean")
+    if abs(mean - _mean(per_run)) > 0.01:
+        raise BoardError(f"{where}: envs_solved_mean is not the mean of solved_per_run")
+    if abs(_number(row["solved_rate"], 0, 1, f"{where}.solved_rate") - mean / total) > 0.001:
+        raise BoardError(f"{where}: solved_rate is not envs_solved_mean / envs_total")
+    if n < 2:
+        if row["solved_rate_se"] is not None:
+            raise BoardError(f"{where}: no solved_rate_se at one run")
+    else:
+        _number(row["solved_rate_se"], 0, 1, f"{where}.solved_rate_se")
+    every = _int(row["envs_solved_all_runs"], 0, min(per_run), f"{where}.envs_solved_all_runs")
+    _keys(row["solved_envs"], set(ENVIRONMENTS), f"{where}.solved_envs")
+    runs_solved = {e: _int(v, 0, n, f"{where}.solved_envs.{e}") for e, v in row["solved_envs"].items()}
+    if sum(v == n for v in runs_solved.values()) != every:
+        raise BoardError(f"{where}: envs_solved_all_runs does not match solved_envs")
+    if sum(runs_solved.values()) != sum(per_run):
+        raise BoardError(f"{where}: solved_envs does not add up to solved_per_run")
+    for group, field in (("tiers", "tier"), ("languages", "language")):
+        sums = [0] * n
+        for slot, c in row[group].items():
+            at = f"{where}.{group}.{slot}"
+            missing = [k for k in SOLVED_COUNTS if k not in c]
+            if missing:
+                raise BoardError(f"{at}: missing {missing}")
+            size = sum(1 for env in environments.values() if env[field] == slot)
+            _int(c["solved_total"], size, size, f"{at}.solved_total")
+            counts = _per_run(c["solved_per_run"], n, size, f"{at}.solved_per_run")
+            if abs(_number(c["solved"], 0, size, f"{at}.solved") - _mean(counts)) > 0.01:
+                raise BoardError(f"{at}: solved is not the mean of solved_per_run")
+            sums = [a + b for a, b in zip(sums, counts)]
+        if sums != per_run:
+            raise BoardError(f"{where}.{group}: solved_per_run does not add up to the row's")
 
 
 def _strings(value, where):
@@ -135,8 +213,9 @@ def validate(board, published=True):
             raise BoardError(f"{where}: no standard error at one run")
         for j, run in enumerate(row["runs"]):
             _keys(run, RUN, f"{where}.runs[{j}]")
-        _counts(row["tiers"], TIERS, f"{where}.tiers")
-        _counts(row["languages"], LANGUAGES, f"{where}.languages")
+        _counts(row["tiers"], TIERS, f"{where}.tiers", solved=True)
+        _counts(row["languages"], LANGUAGES, f"{where}.languages", solved=True)
+        _solved(row, board["environments"], where)
         _counts(row["kinds"], KINDS, f"{where}.kinds")
         _keys(row["cells"], set(LANGUAGES), f"{where}.cells")
         for lang, tiers in row["cells"].items():

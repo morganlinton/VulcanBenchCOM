@@ -2,9 +2,9 @@
  "suite": "frontier-v5",
  "release": "2.0.1",
  "draft": true,
- "draft_note": "Runs so far on release 2.0.1: GPT-6.2 Sol has 2 of 3 runs, GPT-6.1 Terra 3 of 3, and Claude Fable 5.2 has not finished its first run. Final data replaces this on launch day.",
+ "draft_note": "Runs so far on release 2.0.1: GPT-6.2 Sol has 2 of 3 runs, GPT-6.1 Terra 3 of 3, and Claude Fable 5.2 has not finished its first run. The headline is now environments fully solved (owner decision R29, 2026-11-30). Final data replaces this on launch day.",
  "grid": "tasks/frontier-v5-grid/grid.json",
- "generated_at": "2026-11-30T04:01:23Z",
+ "generated_at": "2026-12-01T00:34:18Z",
  "environments": {
   "c-smaller-libjwt": {
    "language": "c",
@@ -74,6 +74,23 @@
    "budget_min": 30.0,
    "n_runs": 2,
    "provisional": true,
+   "envs_total": 12,
+   "envs_solved_mean": 5.5,
+   "solved_rate": 0.4583,
+   "solved_rate_se": 0.0417,
+   "solved_per_run": [
+    6,
+    5
+   ],
+   "envs_solved_all_runs": 5,
+   "solved_envs": {
+    "c-larger-curl": 2,
+    "cpp-smaller-reflect-cpp": 2,
+    "ts-smaller-node-oidc-provider": 1,
+    "python-larger-django": 2,
+    "rust-smaller-taffy": 2,
+    "rust-larger-nushell": 2
+   },
    "rate": 0.9436,
    "rate_se": 0.0175,
    "units_done_mean": 242.5,
@@ -96,6 +113,12 @@
      "per_run": [
       121,
       114
+     ],
+     "solved": 2.5,
+     "solved_total": 6,
+     "solved_per_run": [
+      3,
+      2
      ]
     },
     "larger": {
@@ -105,6 +128,12 @@
      "per_run": [
       126,
       124
+     ],
+     "solved": 3.0,
+     "solved_total": 6,
+     "solved_per_run": [
+      3,
+      3
      ]
     }
    },
@@ -116,6 +145,12 @@
      "per_run": [
       44,
       43
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1
      ]
     },
     "cpp": {
@@ -125,6 +160,12 @@
      "per_run": [
       33,
       33
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1
      ]
     },
     "java": {
@@ -134,6 +175,12 @@
      "per_run": [
       29,
       25
+     ],
+     "solved": 0.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      0,
+      0
      ]
     },
     "javascript": {
@@ -143,6 +190,12 @@
      "per_run": [
       48,
       44
+     ],
+     "solved": 0.5,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      0
      ]
     },
     "python": {
@@ -152,6 +205,12 @@
      "per_run": [
       42,
       42
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1
      ]
     },
     "rust": {
@@ -161,6 +220,12 @@
      "per_run": [
       51,
       51
+     ],
+     "solved": 2.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      2,
+      2
      ]
     }
    },
@@ -318,6 +383,7 @@
    "runs": [
     {
      "run": 1,
+     "envs_solved": 6,
      "units_done": 247,
      "units_total": 257,
      "rate": 0.9611,
@@ -334,6 +400,7 @@
     },
     {
      "run": 2,
+     "envs_solved": 5,
      "units_done": 238,
      "units_total": 257,
      "rate": 0.9261,
@@ -374,6 +441,23 @@
    "budget_min": 30.0,
    "n_runs": 3,
    "provisional": false,
+   "envs_total": 12,
+   "envs_solved_mean": 4.0,
+   "solved_rate": 0.3333,
+   "solved_rate_se": 0.0481,
+   "solved_per_run": [
+    3,
+    4,
+    5
+   ],
+   "envs_solved_all_runs": 3,
+   "solved_envs": {
+    "c-smaller-libjwt": 1,
+    "c-larger-curl": 2,
+    "cpp-smaller-reflect-cpp": 3,
+    "python-larger-django": 3,
+    "rust-smaller-taffy": 3
+   },
    "rate": 0.8911,
    "rate_se": 0.0022,
    "units_done_mean": 229.0,
@@ -398,6 +482,13 @@
       114,
       115,
       117
+     ],
+     "solved": 2.33,
+     "solved_total": 6,
+     "solved_per_run": [
+      2,
+      2,
+      3
      ]
     },
     "larger": {
@@ -408,6 +499,13 @@
       115,
       113,
       113
+     ],
+     "solved": 1.67,
+     "solved_total": 6,
+     "solved_per_run": [
+      1,
+      2,
+      2
      ]
     }
    },
@@ -420,6 +518,13 @@
       43,
       44,
       45
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      0,
+      1,
+      2
      ]
     },
     "cpp": {
@@ -430,6 +535,13 @@
       29,
       30,
       32
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1,
+      1
      ]
     },
     "java": {
@@ -440,6 +552,13 @@
       28,
       27,
       27
+     ],
+     "solved": 0.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      0,
+      0,
+      0
      ]
     },
     "javascript": {
@@ -450,6 +569,13 @@
       42,
       41,
       40
+     ],
+     "solved": 0.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      0,
+      0,
+      0
      ]
     },
     "python": {
@@ -460,6 +586,13 @@
       41,
       42,
       42
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1,
+      1
      ]
     },
     "rust": {
@@ -470,6 +603,13 @@
       46,
       44,
       44
+     ],
+     "solved": 1.0,
+     "solved_total": 2,
+     "solved_per_run": [
+      1,
+      1,
+      1
      ]
     }
    },
@@ -642,6 +782,7 @@
    "runs": [
     {
      "run": 1,
+     "envs_solved": 3,
      "units_done": 229,
      "units_total": 257,
      "rate": 0.8911,
@@ -658,6 +799,7 @@
     },
     {
      "run": 2,
+     "envs_solved": 4,
      "units_done": 228,
      "units_total": 257,
      "rate": 0.8872,
@@ -674,6 +816,7 @@
     },
     {
      "run": 3,
+     "envs_solved": 5,
      "units_done": 230,
      "units_total": 257,
      "rate": 0.8949,
@@ -2768,13 +2911,25 @@
    "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "ref": "fable52",
+   "model": "claude-fable-5-2",
+   "agent": "claude-code",
+   "effort": "max",
+   "budget_min": 30.0,
+   "run": 1,
+   "scored": 8,
+   "total": 12
+  }
+ ],
  "notes": [
   "a run is one pass over every grid environment; only whole runs (every environment scored) count, and partial runs are never reported (pending lists them, unscored)",
-  "rate = mean over the row's whole runs of units done / units; stderr = sample standard deviation of the run scores / sqrt(n_runs), null at one run",
+  "headline (R29): environments fully solved; an environment is solved in a run when every one of its units is done after the guard charge (a guard charge or a tamper flag means not solved); solved_rate = mean over the row's whole runs of environments solved / grid environments; stderr = sample standard deviation of the per-run solved shares / sqrt(n_runs), null at one run; rows sort by it, then by units rate",
+  "units done are the secondary measure: rate = mean over the row's whole runs of units done / units, with its stderr computed the same way",
   "provisional = fewer than 3 whole runs (R27)",
-  "reliability = units done in every one of the row's runs / units",
-  "tiers, languages, kinds and cells: mean units done per run, with each run's count; cells are counts, not ranks",
+  "envs_solved_all_runs = environments solved in every one of the row's runs; reliability = units done in every one of the row's runs / units",
+  "tiers, languages, kinds and cells: mean units done per run, with each run's count; tiers and languages also give environments solved per run; cells are counts, not ranks",
   "floor and anchor totals are not shown: the run records do not mark them",
   "an environment the tamper scan flags scores 0 units and 0 checks",
   "a retry job replaces the earlier attempt of its batch and run",

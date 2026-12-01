@@ -105,8 +105,8 @@
     <h2>Twelve real repositories, graded unit by unit.</h2>
     <div class="prose">
       <p class="lead">Frontier v5 measures how much real engineering work a model gets done in a fixed time. Each model
-      works through twelve open-source repositories for 30 minutes each and is scored on the share of 257 graded units
-      it gets done. It replaced Frontier v4 on 2026-12-02. The two suites measure different things, so their results
+      works through twelve open-source repositories for 30 minutes each and is scored on how many of the twelve
+      environments it fully solves, with the share of 257 graded units it gets done as the second measure. It replaced Frontier v4 on 2026-12-02. The two suites measure different things, so their results
       are never pooled or ranked together.</p>
       <p>The grid is six languages by two repository sizes. Size is lines of first-party source in the environment&rsquo;s
       languages, counted with scc, without blank and comment lines, tests, vendored or generated code, examples,
@@ -173,22 +173,33 @@
 
   <section id="v5-scoring">
     <div class="section-label">Frontier v5 &middot; V3 &middot; How the board scores</div>
-    <h2>Units done, the spread across runs, and reliability.</h2>
+    <h2>Environments fully solved, then units done.</h2>
     <div class="prose">
       <ul>
-        <li><strong>Headline.</strong> The mean over a model&rsquo;s runs of units done out of 257, with &plusmn;1 standard
-        error of that mean: the sample standard deviation of the run scores over the square root of the number of runs.
-        Each run&rsquo;s own score is shown beside it.</li>
-        <li><strong>Reliability.</strong> Units done in every one of a model&rsquo;s runs, out of 257. A unit done in one run
-        of three counts toward the mean but not toward reliability.</li>
+        <li><strong>Headline: environments fully solved.</strong> An environment counts as solved in a run when every one
+        of its units is done after the guard charge; a guard charge or a tamper flag in that environment means it is not
+        solved. The headline is the mean over a model&rsquo;s runs of environments solved out of 12, shown as a percent and
+        as a count (for example 5.5 of 12), with &plusmn;1 standard error of that mean in points: the sample standard
+        deviation of the per-run solved shares over the square root of the number of runs. Each run&rsquo;s own count is
+        shown beside it. Rows sort by it, then by units done (decision R29).</li>
+        <li><strong>Why whole environments.</strong> A unit is pass or fail on its own held-out checks, but an
+        environment holds many small units, so units alone gave credit for environments left unfinished. Scoring whole
+        environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score whole tasks.</li>
+        <li><strong>Units done, the second measure.</strong> The mean over a model&rsquo;s runs of units done out of 257,
+        with its standard error computed the same way. It keeps partial work visible where an environment is not
+        solved.</li>
+        <li><strong>Reliability.</strong> Environments solved in every one of a model&rsquo;s runs, out of 12, the strict
+        measure; beside it, units done in every run, out of 257. An environment or unit done in one run of three counts
+        toward the mean but not toward reliability.</li>
         <li><strong>Provisional rows.</strong> A model may appear before its three runs are made. Its headline is then the
-        mean over its whole runs so far, with no standard error at one run, and its reliability counts units done in
-        every run so far (at one run, its units done). The row is labelled provisional, updates as each further whole
+        mean over its whole runs so far, with no standard error at one run, and its reliability counts environments
+        solved and units done in every run so far (at one run, its own counts). The row is labelled provisional, updates as each further whole
         run lands, and loses the label at three runs. Claude Fable 5.2 launches this way: it runs on a subscription
         whose weekly usage window holds about one whole run.</li>
-        <li><strong>Also on the board.</strong> Checks passed out of all graded checks, the mean over runs, as a secondary
-        measure; the mean per size tier, per language and per kind of work; the six by two grid of environments as
-        counts, not ranks; and tokens and cost per run.</li>
+        <li><strong>Also on the board.</strong> Checks passed out of all graded checks, the mean over runs, as a further
+        measure; environments solved and units done per size tier and per language, and units done per kind of work;
+        the six by two grid of environments as counts, not ranks, marking each environment solved in every run or in
+        some runs; and tokens and cost per run.</li>
       </ul>
       <p>Results are comparable only within one release. Do not pool Frontier v5 units with Frontier v4 combined
       scores.</p>
@@ -236,8 +247,8 @@
       <code>rust-smaller-taffy</code> and <code>rust-larger-nushell</code>. The owner decided to lock the release as it
       stood with all seven disclosed (<a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md">decision R25</a>),
       and release 2.0.1 was locked with the same seven by a second owner decision (R26).</p>
-      <p>These environments may not separate the strongest models. The board marks them, and shows checks passed
-      beside units for that reason: in calibration, checks passed separated models where units did not. If GPT-6.1
+      <p>These environments may be solved by more than one strong model and so not separate them. The board marks
+      them, and shows units done and checks passed beside the headline for that reason: in calibration, checks passed separated models where units did not. If GPT-6.1
       Terra&rsquo;s launch runs are also at the ceiling in most environments, the next plan moves to larger features.</p>
     </div>
   </section>
