@@ -37,7 +37,7 @@
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
 <link rel="stylesheet" href="style.css?v=35">
-<link rel="stylesheet" href="benchmarks-suites.css?v=6">
+<link rel="stylesheet" href="benchmarks-suites.css?v=7">
 </head>
 <body>
 
@@ -59,7 +59,7 @@
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="benchmarks.html" class="active">Benchmarks</a>
-      <a href="leaderboard.html">Leaderboard</a>
+      <a href="leaderboard-v5.html">Leaderboard</a>
       <a href="build-offs.html">Build-offs</a>
       <a href="reports.html">Reports</a>
       <a href="methodology.html">Methodology</a>
@@ -77,10 +77,18 @@
   </div>
 
 
+  <section class="suite-section" id="frontier-v5" aria-labelledby="frontier-v5-heading">
+    <header class="suite-heading">
+      <div><p class="suite-label">Current suite</p><h2 id="frontier-v5-heading">VulcanBench Frontier v5</h2></div>
+      <a href="leaderboard-v5.html">Leaderboard &rarr;</a>
+    </header>
+    <p class="suite-description">Twelve pinned open-source repositories, six languages by two sizes, 30 minutes each and three runs per model, scored on environments fully solved out of 12, then units done out of 246, by held-out checks. Results are on the <a href="leaderboard-v5.html">Frontier v5 leaderboard</a>. Do not pool them with Frontier v4 combined scores.</p>
+  </section>
+
   <section class="suite-section" id="swe-v4" aria-labelledby="swe-v4-heading">
     <header class="suite-heading">
-      <div><p class="suite-label">Current suite</p><h2 id="swe-v4-heading">VulcanBench Frontier v4</h2></div>
-      <a href="methodology.html">Suite methodology &rarr;</a>
+      <div><p class="suite-label">Board archived 2026-12-05</p><h2 id="swe-v4-heading">VulcanBench Frontier v4</h2></div>
+      <a href="methodology.html#frontier-v4-method">Suite methodology &rarr;</a>
     </header>
     <p class="suite-description">23 hard tasks that rebuild a retired program from its real behaviour, formerly published as VulcanBench-SWE v4. Combined score: 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality from a two-model panel that never includes the graded model&rsquo;s own lab.</p>
 
@@ -566,7 +574,7 @@
     <nav class="fnav">
       <a href="benchmarks.html">Benchmarks</a>
       <a href="reports.html">Reports</a>
-      <a href="leaderboard.html">Leaderboard</a>
+      <a href="leaderboard-v5.html">Leaderboard</a>
       <a href="methodology.html">Methodology</a>
       <a href="blog.html">Blog</a>
       <a href="support.html">Support</a>
