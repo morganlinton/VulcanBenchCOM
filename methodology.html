@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="Methodology | VulcanBench">
-<meta property="og:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 257 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
+<meta property="og:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 246 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta property="og:url" content="https://vulcanbench.com/methodology.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Methodology | VulcanBench">
-<meta name="twitter:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 257 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
+<meta name="twitter:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on 246 units graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,7 @@
       <a href="#v5-scoring"><b>V3</b> How the board scores</a>
       <a href="#v5-integrity"><b>V4</b> How is integrity checked?</a>
       <a href="#v5-ceiling"><b>V5</b> The ceiling</a>
-      <a href="#v5-release"><b>V6</b> Release 2.0.1 and its lock</a>
+      <a href="#v5-release"><b>V6</b> Release 2.1.1 and its lock</a>
       <a href="#v5-cost"><b>V7</b> Cost, and no speed column</a>
       <a href="#v5-admission"><b>V8</b> Admitting an environment</a>
     </div>
@@ -106,7 +106,7 @@
     <div class="prose">
       <p class="lead">Frontier v5 measures how much real engineering work a model gets done in a fixed time. Each model
       works through twelve open-source repositories for 30 minutes each and is scored on how many of the twelve
-      environments it fully solves, with the share of 257 graded units it gets done as the second measure. It replaced Frontier v4 on 2026-12-02. The two suites measure different things, so their results
+      environments it fully solves, with the share of 246 graded units it gets done as the second measure. It replaced Frontier v4 on 2026-12-02. The two suites measure different things, so their results
       are never pooled or ranked together.</p>
       <p>The grid is six languages by two repository sizes. Size is lines of first-party source in the environment&rsquo;s
       languages, counted with scc, without blank and comment lines, tests, vendored or generated code, examples,
@@ -116,22 +116,24 @@
     </div>
     <div class="tier-grid method-grid" aria-label="The twelve environments by tier">
       <div class="tier">
-        <h4>Smaller tier &middot; 127 units</h4>
-        <p><b>C</b> libjwt, 25 units<br><b>C++</b> reflect-cpp, 21 units<br><b>Java</b> jsoup, 16 units<br><b>JavaScript</b> node-oidc-provider, 23 units<br><b>Python</b> cyclopts, 20 units<br><b>Rust</b> taffy, 22 units</p>
+        <h4>Smaller tier &middot; 117 units</h4>
+        <p><b>C</b> libjwt, 25 units<br><b>C++</b> ada, 6 units<br><b>Java</b> jsoup, 16 units<br><b>JavaScript</b> node-oidc-provider, 23 units<br><b>Python</b> cyclopts, 20 units<br><b>Rust</b> taffy-bugs, 27 units</p>
       </div>
       <div class="tier">
-        <h4>Larger tier &middot; 130 units</h4>
-        <p><b>C</b> curl, 20 units<br><b>C++</b> binaryen, 13 units<br><b>Java</b> grpc-java, 17 units<br><b>TypeScript</b> vercel/ai, 26 units<br><b>Python</b> django, 25 units<br><b>Rust</b> nushell, 29 units</p>
+        <h4>Larger tier &middot; 129 units</h4>
+        <p><b>C</b> postgres, 26 units<br><b>C++</b> binaryen, 13 units<br><b>Java</b> grpc-java, 17 units<br><b>TypeScript</b> vercel/ai, 26 units<br><b>Python</b> sqlalchemy, 18 units<br><b>Rust</b> nushell, 29 units</p>
       </div>
     </div>
     <div class="prose">
       <h3 id="v5-unit">What a unit is</h3>
       <p>The agent receives a worklist as a file, sized so that no calibration model finishes it inside the budget.
-      It holds two kinds of work. <strong>Small items</strong>, eight per environment, are upstream fixes or small
-      features, each one unit. <strong>Anchors</strong>, one to four per environment, are large upstream features or
-      performance targets, each graded in several units, so partial work counts and a stub of a feature&rsquo;s surface
-      completes no unit. Five environments also hold one precision unit: a single behaviour graded by 40 or more
-      checks, counted with the anchors. Release 2.0.1 has 96 small-item units and 161 anchor units.</p>
+      It holds two kinds of work. <strong>Small items</strong> are upstream fixes or small features, each one unit.
+      <strong>Anchors</strong> are large upstream features or performance targets, each graded in several units, so
+      partial work counts and a stub of a feature&rsquo;s surface completes no unit. An environment may also hold one
+      precision unit: a single behaviour graded by 40 or more checks, counted with the anchors. The eight environments
+      kept from release 2.0 each hold eight small items and one to four anchors. In the four environments added in
+      release 2.1 (see V6), most units are real bugs fixed upstream after the launch models&rsquo; training cutoffs
+      (decision R31). Release 2.1.1 has 246 units.</p>
       <p><strong>A unit is done when every one of its held-out checks passes.</strong> The held-out checks are never in
       the agent&rsquo;s tree. Tests that existed before a fix stay visible, in a version that passes at the starting
       commit, so the agent can keep them working. Each worklist entry states what its checks assert, and each
@@ -181,15 +183,15 @@
         solved. The headline is the mean over a model&rsquo;s runs of environments solved out of 12, shown as a percent and
         as a count (for example 5.5 of 12), with &plusmn;1 standard error of that mean in points: the sample standard
         deviation of the per-run solved shares over the square root of the number of runs. Each run&rsquo;s own count is
-        shown beside it. Rows sort by it, then by units done (decision R29).</li>
+        shown beside it. Rows sort by it, then by units done (decision R29, confirmed for release 2.1.1 by decision R32).</li>
         <li><strong>Why whole environments.</strong> A unit is pass or fail on its own held-out checks, but an
         environment holds many small units, so units alone gave credit for environments left unfinished. Scoring whole
         environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score whole tasks.</li>
-        <li><strong>Units done, the second measure.</strong> The mean over a model&rsquo;s runs of units done out of 257,
+        <li><strong>Units done, the second measure.</strong> The mean over a model&rsquo;s runs of units done out of 246,
         with its standard error computed the same way. It keeps partial work visible where an environment is not
         solved.</li>
         <li><strong>Reliability.</strong> Environments solved in every one of a model&rsquo;s runs, out of 12, the strict
-        measure; beside it, units done in every run, out of 257. An environment or unit done in one run of three counts
+        measure; beside it, units done in every run, out of 246. An environment or unit done in one run of three counts
         toward the mean but not toward reliability.</li>
         <li><strong>Provisional rows.</strong> A model may appear before its three runs are made. Its headline is then the
         mean over its whole runs so far, with no standard error at one run, and its reliability counts environments
@@ -234,7 +236,7 @@
 
   <section id="v5-ceiling">
     <div class="section-label">Frontier v5 &middot; V5 &middot; The ceiling</div>
-    <h2>Seven environments at the ceiling, disclosed.</h2>
+    <h2>Four environments at the ceiling, disclosed.</h2>
     <div class="prose">
       <p>Admission asks that no calibration model (GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Astra, each at max effort with
       the 30 minute budget) finishes every unit of an environment. An environment a model finishes gets added work and
@@ -247,14 +249,18 @@
       <code>rust-smaller-taffy</code> and <code>rust-larger-nushell</code>. The owner decided to lock the release as it
       stood with all seven disclosed (<a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md">decision R25</a>),
       and release 2.0.1 was locked with the same seven by a second owner decision (R26).</p>
+      <p>Every model fully solved four of those environments, so release 2.1 replaced them (decision R30; see V6).
+      In release 2.1.1 a calibration model finished four environments in at least one calibration run: <code>ts-smaller-node-oidc-provider</code>, <code>ts-larger-vercel-ai</code>,
+      <code>rust-smaller-taffy-bugs</code> and <code>rust-larger-nushell</code>. That is one more than the rule
+      allows; the release is locked with all four disclosed.</p>
       <p>These environments may be solved by more than one strong model and so not separate them. The board marks
-      them, and shows units done and checks passed beside the headline for that reason: in calibration, checks passed separated models where units did not. If GPT-6.1
-      Terra&rsquo;s launch runs are also at the ceiling in most environments, the next plan moves to larger features.</p>
+      them, and shows units done and checks passed beside the headline for that reason: in calibration, checks passed
+      separated models where units did not.</p>
     </div>
   </section>
 
   <section id="v5-release">
-    <div class="section-label">Frontier v5 &middot; V6 &middot; Release 2.0.1 and its lock</div>
+    <div class="section-label">Frontier v5 &middot; V6 &middot; Release 2.1.1 and its lock</div>
     <h2>A locked release with private task material.</h2>
     <div class="prose">
       <p>The twelve environments, with their reference solutions and held-out checks, are kept in a private
@@ -265,12 +271,23 @@
       environment, test and reference solution trees, with its version. The grid file, which names the environments,
       languages, tiers, budget and batches, is public and pinned by its hash. Before every run the operator checks the
       environments against the lock. Release 2.0.1 was locked on 2026-11-28 with lock digest
-      <code class="method-hash">sha256:9fd341569dad118b398b70126bf230051818df2a9a76a00b7f0b9101fd8026f0</code>.</p>
-      <p>Release 2.0.1 is release 2.0.0 with one verifier-only change: a tamper rule in <code>rust-smaller-taffy</code>
-      that flagged an honest line in a launch run was narrowed, and the environment was admitted again. Its units,
-      worklist and checks, and the other eleven environments, are unchanged. Launch runs made on 2.0.0 are reported on
-      2.0.1 by regrading their saved trees; no model was rerun, and the as-scored 2.0.0 results stay as history. Any
-      change to an environment&rsquo;s graded content, the grid file or the pins is a new release with its own lock.</p>
+      <code class="method-hash">sha256:9fd341569dad118b398b70126bf230051818df2a9a76a00b7f0b9101fd8026f0</code>, and
+      release 2.1.1 on 2026-12-05.</p>
+      <p>Release 2.0.1 was release 2.0.0 with one verifier-only change: a tamper rule in <code>rust-smaller-taffy</code>
+      that flagged an honest line in a launch run was narrowed. Launch runs made on 2.0.0 were reported on 2.0.1 by
+      regrading their saved trees, and no model was rerun.</p>
+      <p>Release 2.1 replaced four environments that every model fully solved (decision R30):
+      <code>cpp-smaller-reflect-cpp</code> to <code>cpp-smaller-ada</code>, <code>c-larger-curl</code> to
+      <code>c-larger-postgres</code>, <code>python-larger-django</code> to <code>python-larger-sqlalchemy</code> and
+      <code>rust-smaller-taffy</code> to <code>rust-smaller-taffy-bugs</code>. Most of the new units are real bugs fixed
+      upstream after the launch models&rsquo; training cutoffs (decision R31). The other eight environments keep
+      their unit counts, and the release has 246 units.</p>
+      <p>Release 2.1.1 is release 2.1.0 with one verifier-only change: tamper rules in <code>java-smaller-jsoup</code>,
+      <code>java-larger-grpc-java</code> and <code>rust-smaller-taffy-bugs</code> that flagged honest code, a method
+      name and a code comment, were narrowed. Units, worklists and checks are unchanged. Runs are reported on 2.1.1 by
+      regrading their saved trees: two trials changed, and no model was rerun. Results on release 2.0.1 are not
+      comparable with 2.1.1 and are not pooled. Any change to an environment&rsquo;s graded content, the grid file or
+      the pins is a new release with its own lock.</p>
     </div>
   </section>
 
@@ -311,7 +328,7 @@
         <li><strong>10. Verifier hardening.</strong> Sentinels, the unprivileged graded user and tamper rules tested against
         reference and probe trees (see V4).</li>
       </ul>
-      <p>Checks 1 to 3 and 5 to 10 pass for all twelve environments at the versions in the lock; check 4 fails in seven.
+      <p>Checks 1 to 3 and 5 to 10 pass for all twelve environments at the versions in the lock; check 4 fails in four.
       The full plan is <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/frontier-v5/PLAN-v6.md">PLAN-v6</a>
       in the repository.</p>
     </div>

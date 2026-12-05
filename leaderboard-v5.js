@@ -200,7 +200,7 @@
         '<table><thead><tr><th></th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead><tbody>' + grid + "</tbody></table></figure>";
     }).join("");
     return section("grid", "The grid, as counts", "Units done in each environment, the mean over a model&rsquo;s runs out of the environment&rsquo;s units, with each run&rsquo;s count below. These are counts, not ranks; shading follows the share done. " +
-      "&#9679; with a heavy outline: solved in every run; &#9681;: solved in some runs, with the number of runs that solved it. &#9650; marks the seven environments where a calibration model reached the ceiling.") +
+      "&#9679; with a heavy outline: solved in every run; &#9681;: solved in some runs, with the number of runs that solved it. &#9650; marks the " + plural(ceiling.length, "environment", "environments") + " where a calibration model reached the ceiling.") +
       '<div class="v5maps">' + cards + "</div>";
   }
 
@@ -225,8 +225,8 @@
     }
     var meta = document.getElementById("v5meta"), runs = rows.reduce(function (a, r) { return a + r.n_runs; }, 0);
     if (meta) {
-      meta.innerHTML = "Updated " + esc(day(data.generated_at)) + " &middot; 12 environments &middot; " + num(rows.length ? rows[0].units_total : 257) + " units &middot; " +
-        plural(rows.length, "model", "models") + " &middot; " + plural(runs, "whole run", "whole runs") + " &middot; release " + esc(data.release || "2.0.1") + (data.draft ? " &middot; draft data" : "");
+      meta.innerHTML = "Updated " + esc(day(data.generated_at)) + " &middot; 12 environments &middot; " + num(rows.length ? rows[0].units_total : 246) + " units &middot; " +
+        plural(rows.length, "model", "models") + " &middot; " + plural(runs, "whole run", "whole runs") + " &middot; release " + esc(data.release || "2.1.1") + (data.draft ? " &middot; draft data" : "");
     }
     if (!rows.length) {
       app.innerHTML = '<p class="lb-context">No model has a whole run yet.</p>' + pendingNote(rows, pending);
