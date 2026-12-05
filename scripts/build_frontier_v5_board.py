@@ -9,7 +9,7 @@ numbers off the site:
   board script writes; any other key is refused, so an item id can never
   reach the site;
 - every cell names one of the twelve grid environments, and every row grades
-  the release's 257 units;
+  the release's 246 units;
 - the headline fields (environments fully solved, decision R29) are present,
   typed, in range and consistent with each run, the tiers, the languages and
   the per-environment counts, with no standard error at one run;
@@ -34,18 +34,17 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "frontier-v5-board.json"
 PAGE = ROOT / "leaderboard-v5.html"
 
-RELEASE = "2.0.1"
-UNITS = 257
+RELEASE = "2.1.1"
+UNITS = 246
 GRID_PATH = "tasks/frontier-v5-grid/grid.json"
 ENVIRONMENTS = (
-    "c-smaller-libjwt", "c-larger-curl", "cpp-smaller-reflect-cpp", "cpp-larger-binaryen",
+    "c-smaller-libjwt", "c-larger-postgres", "cpp-smaller-ada", "cpp-larger-binaryen",
     "java-smaller-jsoup", "java-larger-grpc-java", "ts-smaller-node-oidc-provider", "ts-larger-vercel-ai",
-    "python-smaller-cyclopts", "python-larger-django", "rust-smaller-taffy", "rust-larger-nushell",
+    "python-smaller-cyclopts", "python-larger-sqlalchemy", "rust-smaller-taffy-bugs", "rust-larger-nushell",
 )
-# Finished by a calibration model in at least one calibration run; locked with this disclosed (R25, R26).
+# Finished by a calibration model in at least one calibration run; release 2.1.1 is locked with this disclosed.
 CEILING = (
-    "c-larger-curl", "cpp-smaller-reflect-cpp", "ts-smaller-node-oidc-provider", "ts-larger-vercel-ai",
-    "python-larger-django", "rust-smaller-taffy", "rust-larger-nushell",
+    "ts-smaller-node-oidc-provider", "ts-larger-vercel-ai", "rust-smaller-taffy-bugs", "rust-larger-nushell",
 )
 LANGUAGES = ("c", "cpp", "java", "javascript", "python", "rust")
 TIERS = ("smaller", "larger")
@@ -190,14 +189,14 @@ def validate(board, published=True):
     if board["suite"] != "frontier-v5":
         raise BoardError("board: suite is not frontier-v5")
     if tuple(board["environments"]) != ENVIRONMENTS:
-        raise BoardError("board: environments are not the release 2.0.x grid")
+        raise BoardError("board: environments are not the release 2.1.x grid")
     for env, cell in board["environments"].items():
         _keys(cell, {"language", "tier"}, f"environments.{env}")
     if published:
         if not isinstance(board.get("draft"), bool):
             raise BoardError("board: draft must be true or false")
         if board.get("release") != RELEASE or tuple(board.get("ceiling") or ()) != CEILING:
-            raise BoardError("board: release or ceiling list is not release 2.0.1's")
+            raise BoardError("board: release or ceiling list is not release 2.1.1's")
         if board["grid"] != GRID_PATH:
             raise BoardError("board: grid is not the release path")
     for i, row in enumerate(board["rows"]):

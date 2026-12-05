@@ -109,11 +109,19 @@ class FrontierV5BoardTests(unittest.TestCase):
         self.assertLess(self.js.index("<th>Environments solved</th>"), self.js.index("<th>Units done</th>"))
         text = html.unescape(self.page)
         for needle in ("Environments fully solved.", "Terminal-Bench", "Units done, second.", "Twelve environments.", "30 minutes per environment.", "Three runs per model", "held-out checks",
-                       "Tamper scan.", "Guard charge.", "Seven environments at the ceiling.", "Release 2.0.1.",
+                       "Tamper scan.", "Guard charge.", "Four environments at the ceiling.", "Release 2.1.1.",
                        "No speed column", "No Code quality panel at launch"):
             self.assertIn(needle, text)
         for env in board.CEILING:
             self.assertIn(f'<span class="mono">{env}</span>', self.page)
+        self.assertEqual(len(board.CEILING), 4)
+        self.assertIn("plural(ceiling.length", self.js)  # the legend counts the ceiling list, not a fixed word
+        # release 2.1 (R30) replaced four environments; the page names each old and new one
+        for old, new in (("cpp-smaller-reflect-cpp", "cpp-smaller-ada"), ("c-larger-curl", "c-larger-postgres"),
+                         ("python-larger-django", "python-larger-sqlalchemy"), ("rust-smaller-taffy", "rust-smaller-taffy-bugs")):
+            self.assertNotIn(old, board.ENVIRONMENTS)
+            self.assertIn(new, board.ENVIRONMENTS)
+            self.assertIn(f'<span class="mono">{old}</span> to <span class="mono">{new}</span>', self.page)
         self.assertIn('href="methodology.html#frontier-v5"', self.page)  # the board's Methodology link lands on the v5 section
         method = (ROOT / "methodology.html").read_text()
         self.assertIn('<section id="frontier-v5">', method)
