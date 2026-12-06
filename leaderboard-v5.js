@@ -1,6 +1,6 @@
 /* VulcanBench Frontier v5 board: renders frontier-v5-board.json (the board script's grid-board.json, published by
-   scripts/build_frontier_v5_board.py). The headline is environments fully solved (R29), units done second.
-   No speed column and no Code quality panel; cells are counts, never ranked. */
+   scripts/build_frontier_v5_board.py). The score is environments fully solved (R29, R33), the only measure.
+   No speed column and no Code quality panel. */
 (function () {
   "use strict";
   var app = document.getElementById("v5app");
@@ -18,7 +18,6 @@
   var EFFORTS = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra-high", "extra-high": "Extra-high", max: "Max" };
   var LANGS = [["c", "C"], ["cpp", "C++"], ["java", "Java"], ["javascript", "JavaScript and TypeScript", "JS and TS"], ["python", "Python"], ["rust", "Rust"]];
   var TIERS = [["smaller", "Smaller"], ["larger", "Larger"]];
-  var KINDS = [["defect", "Defect fixes"], ["feature", "Features"], ["perf", "Performance"], ["diagnosis", "Diagnosis"]];
   var RUNS_PER_MODEL = 3;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -47,16 +46,14 @@
     return bits.join(" &middot; ");
   }
   function stat(main, sub, extra) { return '<span class="v5main"><b>' + main + "</b>" + (extra || "") + "</span>" + (sub ? '<span class="v5sub">' + sub + "</span>" : ""); }
-  function share(c) { return c ? stat(pct(c.rate), count(c.done) + " of " + num(c.total)) : '<span class="v5sub">n/a</span>'; }
-  function solvedShare(c) {  // tiers and languages: environments solved beside units done
+  function solvedShare(c) {  // tiers and languages: environments solved per run
     if (!c) return '<span class="v5sub">n/a</span>';
-    var runs = c.solved_per_run && c.solved_per_run.length > 1 ? "<br>per run " + c.solved_per_run.join(", ") : "";
-    return stat(count(c.solved), "solved" + runs, '<span class="v5of"> / ' + num(c.solved_total) + "</span>") +
-      '<span class="v5sub v5units">units ' + pct(c.rate) + "<br>" + count(c.done) + " of " + num(c.total) + "</span>";
+    var runs = c.solved_per_run && c.solved_per_run.length > 1 ? "per run " + c.solved_per_run.join(", ") : "";
+    return stat(count(c.solved), runs, '<span class="v5of"> / ' + num(c.solved_total) + "</span>");
   }
   function se(v) { return v === null || v === undefined ? "" : ' <span class="v5se" title="plus or minus one standard error of the mean, in points">&plusmn;' + (v * 100).toFixed(1) + "</span>"; }
-  function sortRows(rows) {  // solved share, then units done
-    return rows.slice().sort(function (a, b) { return (b.solved_rate - a.solved_rate) || (b.rate - a.rate); });
+  function sortRows(rows) {  // score, then environments solved in every run
+    return rows.slice().sort(function (a, b) { return (b.solved_rate - a.solved_rate) || (b.envs_solved_all_runs - a.envs_solved_all_runs); });
   }
   function runsIn(r, pending) {
     return pending.filter(function (p) { return same(p, r); }).map(function (p) { return "run " + p.run + " in progress"; });
@@ -68,34 +65,28 @@
       var n = r.n_runs, perRun = function (k) { return r[k] === null || r[k] === undefined ? null : r[k] / n; };
       var going = runsIn(r, pending);
       var runNote = going.length ? going.join(", ") : (n < RUNS_PER_MODEL ? "so far" : "whole runs");
-      var solvedSub = count(r.envs_solved_mean) + " of " + num(r.envs_total) + " environments" +
+      var scoreSub = count(r.envs_solved_mean) + " of " + num(r.envs_total) + " environments" +
         (n > 1 ? '</span><span class="v5sub">per run ' + r.solved_per_run.join(", ") : "");
-      var unitsSub = count(r.units_done_mean) + " of " + num(r.units_total) + (n > 1 ? '</span><span class="v5sub">per run ' + r.run_scores.map(pct).join(", ") : "");
       var strict = stat(num(r.envs_solved_all_runs) + ' <span class="v5of">of ' + num(r.envs_total) + "</span>",
-        (n > 1 ? "solved in every run" : "solved in its one run") + (r.provisional ? " so far" : ""));
-      var unitsReliable = r.reliable_done === null ? "" : '<span class="v5sub v5units" title="units done in every run">units ' + num(r.reliable_done) + " (" + pct(r.reliability) + ")</span>";
+        (n > 1 ? "environments solved in every run" : "environments solved in its one run") + (r.provisional ? " so far" : ""));
       var cached = perRun("tokens_cached_input"), input = perRun("tokens_input");
       var tokSub = (cached !== null && input ? Math.round(100 * cached / input) + "% cached &middot; " : "") + tokens(perRun("tokens_output")) + " out";
       var costRuns = r.runs.map(function (x) { return usd(x.cost_usd); });
       return "<tr>" +
         '<td data-label="Model">' + modelCell(r, setup(r)) + "</td>" +
-        td("Environments solved", stat(pct(r.solved_rate), solvedSub, se(r.solved_rate_se))) +
-        td("Units done", stat(pct(r.rate), unitsSub, se(r.rate_se))) +
+        td("Score", stat(pct(r.solved_rate), scoreSub, se(r.solved_rate_se))) +
         td("Runs", stat(String(n), runNote, ' <span class="v5of">of ' + RUNS_PER_MODEL + "</span>")) +
-        td("Reliability", strict + unitsReliable) +
-        td("Checks passed", (r.checks_passed_mean === null ? '<span class="v5sub">n/a</span>' :
-          stat(pct(r.checks_rate), count(r.checks_passed_mean) + " of " + num(r.checks_total)))) +
+        td("Solved in every run", strict) +
         td("Tokens per run", stat(tokens(input) + " in", tokSub)) +
         td("Cost per run", stat(usd(r.cost_per_run_usd), n > 1 ? costRuns.join(", ") : "list price")) +
         "</tr>";
     }).join("");
     return '<div class="v5table"><table class="data v5head">' +
-      "<thead><tr><th>Model</th><th>Environments solved</th><th>Units done</th><th>Runs</th><th>Reliability</th><th>Checks passed</th><th>Tokens per run</th><th>Cost per run</th></tr></thead>" +
+      "<thead><tr><th>Model</th><th>Score</th><th>Runs</th><th>Solved in every run</th><th>Tokens per run</th><th>Cost per run</th></tr></thead>" +
       "<tbody>" + body + "</tbody></table></div>" +
-      '<p class="v5key">Sorted by environments solved, then units done. Environments solved: an environment is solved in a run when every one of its units is done after the guard charge; ' +
-      "the headline is the mean over a model&rsquo;s whole runs of environments solved out of " + num(rows[0].envs_total) + ", with &plusmn;1 standard error of that mean in points (not shown at one run) and each run&rsquo;s count below. " +
-      "Units done: the mean share of the " + num(rows[0].units_total) + " graded units, the second measure, so partial work in an environment still shows. " +
-      "Reliability: environments solved in every one of a model&rsquo;s runs, with units done in every run below (at one run, its own counts). Checks passed: held-out checks passed out of all graded checks, the mean over runs. Tokens: input (most of it cached) and output per run. Cost: API-equivalent at list price per run.</p>";
+      '<p class="v5key">Sorted by score, then environments solved in every run. Score: the share of the ' + num(rows[0].envs_total) + " environments a model fully solves, the mean over its whole runs, " +
+      "with &plusmn;1 standard error of that mean in points (not shown at one run) and each run&rsquo;s count below. An environment is solved in a run only when every one of its held-out checks passes, no existing test or guard fails, and the tamper scan does not flag the tree; there is no partial credit. " +
+      "Solved in every run: environments solved in every one of a model&rsquo;s runs (at one run, its own count). Tokens: input (most of it cached) and output per run. Cost: API-equivalent at list price per run.</p>";
   }
 
   function provisionalNote(rows) {
@@ -103,8 +94,8 @@
     if (!prov.length) return "";
     var who = list(prov.map(function (r) { return esc(model(r.model).name) + " (" + plural(r.n_runs, "run", "runs") + ")"; }));
     return '<div class="v5note"><b>Provisional</b><p>' + who + (prov.length > 1 ? " have" : " has") + " fewer than three whole runs. " +
-      "The headline is the mean of the whole runs made so far; the entry updates as each further run lands, and the label drops at three runs. " +
-      "Reliability counts environments solved, and units done, in every run so far. No partial run is ever scored.</p></div>";
+      "The score is the mean of the whole runs made so far; the entry updates as each further run lands, and the label drops at three runs. " +
+      "Solved in every run counts the runs so far. No partial run is ever scored.</p></div>";
   }
 
   function pendingNote(rows, pending) {
@@ -120,10 +111,10 @@
     var out = rows.map(function (r) {
       var bits = [], sessions = r.n_runs * r.n_envs;
       if (r.budget_reached) bits.push(r.budget_reached + " of " + sessions + " sessions ran to the 30 minute budget");
-      if (r.tamper_flagged) bits.push(plural(r.tamper_flagged, "environment", "environments") + " scored 0 by the tamper scan");
+      if (r.tamper_flagged) bits.push(plural(r.tamper_flagged, "environment", "environments") + " flagged by the tamper scan and not solved");
       var refusals = (r.flags || {})["safety-refusal"];
       if (refusals) bits.push(plural(refusals, "session", "sessions") + " ended by a provider safety filter, graded as " + (refusals === 1 ? "it stands" : "they stand"));
-      if (r.excluded) bits.push(plural(r.excluded, "environment", "environments") + " voided as infrastructure failures and rerun, never scored 0");
+      if (r.excluded) bits.push(plural(r.excluded, "environment", "environments") + " voided as infrastructure failures and rerun, never counted as unsolved");
       if (r.replaced) bits.push(plural(r.replaced, "record", "records") + " replaced by a whole-batch rerun");
       if (r.partial) bits.push("a later run is not whole yet and is not counted");
       if (r.n_cost < sessions) bits.push((sessions - r.n_cost) + " of " + sessions + " sessions have no price");
@@ -136,14 +127,13 @@
     var body = rows.map(function (r) {
       return r.runs.map(function (x, i) {
         return "<tr>" + (i === 0 ? '<td rowspan="' + r.runs.length + '">' + modelCell(r, "") + "</td>" : "") +
-          "<td>Run " + x.run + "</td><td><b>" + num(x.envs_solved) + '</b> <span class="v5of">of ' + num(r.envs_total) + "</span></td>" +
-          "<td>" + num(x.units_done) + " of " + num(x.units_total) + " (" + pct(x.rate) + ")</td>" +
-          "<td>" + (x.checks_passed === null ? "n/a" : num(x.checks_passed) + " of " + num(x.checks_total) + " (" + pct(x.checks_rate) + ")") + "</td>" +
+          "<td>Run " + x.run + "</td><td><b>" + pct(x.envs_solved / r.envs_total) + "</b></td>" +
+          "<td>" + num(x.envs_solved) + ' <span class="v5of">of ' + num(r.envs_total) + "</span></td>" +
           "<td>" + tokens(x.tokens_input) + " / " + tokens(x.tokens_output) + "</td><td>" + usd(x.cost_usd) + "</td></tr>";
       }).join("");
     }).join("");
-    return section("runs", "Each run", "Every whole run on its own: environments solved out of twelve, then units done. A run is one pass over all twelve environments.") +
-      '<div class="table-scroll compact"><table class="data v5runs"><thead><tr><th>Model</th><th>Run</th><th title="Environments solved">Solved</th><th>Units done</th><th>Checks passed</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>' +
+    return section("runs", "Each run", "Every whole run on its own: its score, and the environments it fully solved out of twelve. A run is one pass over all twelve environments.") +
+      '<div class="table-scroll compact"><table class="data v5runs"><thead><tr><th>Model</th><th>Run</th><th>Score</th><th>Environments solved</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>' +
       body + "</tbody></table></div>";
   }
 
@@ -159,23 +149,13 @@
         TIERS.map(function (t) { return '<td class="v5tier">' + solvedShare(r.tiers[t[0]]) + "</td>"; }).join("") +
         LANGS.map(function (l) { return "<td>" + solvedShare(r.languages[l[0]]) + "</td>"; }).join("") + "</tr>";
     }).join("");
-    return section("tiers", "By size tier and language", "Environments solved, the mean per run out of the environments in that tier (six) or language (two), with each run&rsquo;s count; below it, mean units done per run out of the units there. Smaller repositories are under 40,000 lines, larger over 90,000. The JavaScript and TypeScript row&rsquo;s smaller repository is plain JavaScript.") +
+    return section("tiers", "By size tier and language", "Environments fully solved, the mean per run out of the environments in that tier (six) or language (two), with each run&rsquo;s count. Smaller repositories are under 40,000 lines, larger over 90,000. The JavaScript and TypeScript row&rsquo;s smaller repository is plain JavaScript.") +
       '<div class="table-scroll"><table class="data v5split"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
-  function kinds(rows) {
-    var present = KINDS.filter(function (k) { return rows.some(function (r) { return r.kinds[k[0]]; }); });
-    if (!present.length) return "";
-    var body = rows.map(function (r) {
-      return "<tr><td>" + modelCell(r, "") + "</td>" + present.map(function (k) { return "<td>" + share(r.kinds[k[0]]) + "</td>"; }).join("") + "</tr>";
-    }).join("");
-    return section("kinds", "By unit kind", "Mean units done per run by kind of work: defect fixes and diagnosis among the small items, features and performance targets among the large ones.") +
-      '<div class="table-scroll compact"><table class="data v5split"><thead><tr><th>Model</th>' + present.map(function (k) { return "<th>" + k[1] + "</th>"; }).join("") +
-      "</tr></thead><tbody>" + body + "</tbody></table></div>";
-  }
-
   function heatmaps(data) {
-    var envs = data.environments || {}, ceiling = data.ceiling || [];
+    var envs = data.environments || {}, ceiling = data.ceiling || [], solvedIn = {};
+    (data.cells || []).forEach(function (c) { solvedIn[c.ref + "|" + c.run + "|" + c.task] = c.solved; });
     function envOf(lang, tier) {
       var hit = Object.keys(envs).filter(function (e) { return envs[e].language === lang && envs[e].tier === tier; })[0];
       return hit || "";
@@ -184,23 +164,23 @@
     var cards = data.rows.map(function (r) {
       var grid = LANGS.map(function (l) {
         return '<tr><th scope="row">' + (l[2] || l[1]) + "</th>" + TIERS.map(function (t) {
-          var c = (r.cells[l[0]] || {})[t[0]], env = envOf(l[0], t[0]), top = ceiling.indexOf(env) >= 0;
-          if (!c) return '<td class="v5cell empty">n/a</td>';
-          var shade = c.total ? (0.06 + 0.3 * (c.done / c.total)).toFixed(3) : 0;
-          var won = (r.solved_envs || {})[env] || 0, all = won === r.n_runs;
-          var said = won ? "solved in " + (all && r.n_runs > 1 ? "all " + r.n_runs + " runs" : won + " of " + plural(r.n_runs, "run", "runs")) : "not solved in any run";
-          var mark = won ? '<span class="v5solved' + (all ? " all" : "") + '">' + (all ? "&#9679;" : "&#9681;") + " solved " + (r.n_runs > 1 ? won + "/" + r.n_runs : "") + "</span>" : "";
-          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '" style="background:rgba(66,123,88,' + shade + ')" title="' + esc(env) + ": " + count(c.done) + " of " + c.total + " units, mean per run; " + said + '">' +
+          var env = envOf(l[0], t[0]), top = ceiling.indexOf(env) >= 0;
+          if (!env) return '<td class="v5cell empty">n/a</td>';
+          var won = (r.solved_envs || {})[env] || 0, n = r.n_runs, all = won === n;
+          var shade = (0.05 + 0.45 * won / n).toFixed(3);
+          var dots = r.runs.map(function (x) { return solvedIn[r.ref + "|" + x.run + "|" + env] ? "&#9679;" : "&#9675;"; }).join(" ");
+          var said = won ? "solved in " + (all && n > 1 ? "all " + n + " runs" : won + " of " + plural(n, "run", "runs")) : "not solved in any run";
+          var big = won + '<span class="v5of"> / ' + n + "</span>";
+          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '" style="background:rgba(66,123,88,' + shade + ')" title="' + esc(env) + ": " + said + '">' +
             '<span class="v5env">' + esc(short(env)) + (top ? ' <span class="v5ceil" title="Ceiling reached in calibration">&#9650;</span>' : "") + "</span>" +
-            "<b>" + count(c.done) + '<span class="v5of"> / ' + c.total + "</span></b>" +
-            (c.per_run.length > 1 ? '<span class="v5runs">' + c.per_run.join(", ") + "</span>" : "") + mark + "</td>";
+            "<b>" + big + "</b>" + (n > 1 ? '<span class="v5runs">' + dots + "</span>" : "") + "</td>";
         }).join("") + "</tr>";
       }).join("");
       return '<figure class="v5map"><figcaption>' + modelCell(r, plural(r.n_runs, "run", "runs") + " &middot; " + count(r.envs_solved_mean) + " of " + num(r.envs_total) + " solved per run") + "</figcaption>" +
         '<table><thead><tr><th></th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead><tbody>' + grid + "</tbody></table></figure>";
     }).join("");
-    return section("grid", "The grid, as counts", "Units done in each environment, the mean over a model&rsquo;s runs out of the environment&rsquo;s units, with each run&rsquo;s count below. These are counts, not ranks; shading follows the share done. " +
-      "&#9679; with a heavy outline: solved in every run; &#9681;: solved in some runs, with the number of runs that solved it. &#9650; marks the " + plural(ceiling.length, "environment", "environments") + " where a calibration model reached the ceiling.") +
+    return section("grid", "The grid", "For each environment, how many of a model&rsquo;s runs fully solved it, with one mark per run (&#9679; solved, &#9675; not solved). Shading follows the share of runs that solved it, and a heavy outline marks an environment solved in every run. " +
+      "&#9650; marks the " + plural(ceiling.length, "environment", "environments") + " where a calibration model reached the ceiling.") +
       '<div class="v5maps">' + cards + "</div>";
   }
 
@@ -232,7 +212,7 @@
       .sort(function (a, b) { return o.asc ? o.value(a) - o.value(b) : o.value(b) - o.value(a); });
     if (!list.length) return "";
     var W = 320, H = 252, L = 44, R = 6, T = 24, B = 46, pw = W - L - R, ph = H - T - B;
-    var top = Math.max.apply(null, list.map(function (r) { return o.value(r) + ((o.se && o.se(r)) || 0); }));
+    var top = Math.max(o.minMax || 0, Math.max.apply(null, list.map(function (r) { return o.value(r) + ((o.se && o.se(r)) || 0); })));
     var step = niceStep(top || 1), max = Math.ceil(top / step - 1e-9) * step;
     if (o.cap && max > o.cap) max = o.cap;
     function y(v) { return T + ph - ph * v / max; }
@@ -270,14 +250,14 @@
     var legend = labs.map(function (l) { return '<span><i style="background:' + (LAB_COLORS[l] || "#6f6a62") + '"></i>' + esc(l) + "</span>"; }).join("") +
       (prov ? '<span><i class="hatched"></i>* Provisional: fewer than three whole runs</span>' : "");
     return '<div class="v5charts">' +
-      barChart(rows, { id: "solved", title: "Environments fully solved", sub: "Headline. Mean share of 12 per run, &plusmn;1 standard error",
+      barChart(rows, { id: "score", title: "Score", sub: "Environments fully solved, mean share of 12 per run, &plusmn;1 standard error",
         value: function (r) { return r.solved_rate; }, se: function (r) { return r.solved_rate_se; },
         label: function (v) { return (v * 100).toFixed(1) + "%"; }, tick: function (t) { return Math.round(t * 100) + "%"; },
-        tip: function (r) { return pct(r.solved_rate) + ", " + count(r.envs_solved_mean) + " of " + r.envs_total + " environments per run"; }, cap: 1 }) +
-      barChart(rows, { id: "units", title: "Units done", sub: "Mean share of 246 graded units per run, &plusmn;1 standard error",
-        value: function (r) { return r.rate; }, se: function (r) { return r.rate_se; },
-        label: function (v) { return (v * 100).toFixed(1) + "%"; }, tick: function (t) { return Math.round(t * 100) + "%"; },
-        tip: function (r) { return pct(r.rate) + ", " + count(r.units_done_mean) + " of " + r.units_total + " units per run"; }, cap: 1 }) +
+        tip: function (r) { return pct(r.solved_rate) + ", " + count(r.envs_solved_mean) + " of " + r.envs_total + " environments solved per run"; }, cap: 1 }) +
+      barChart(rows, { id: "every", title: "Solved in every run", sub: "Environments fully solved in every one of a model&rsquo;s runs, of 12",
+        value: function (r) { return r.envs_solved_all_runs; },
+        label: function (v) { return String(v); }, tick: function (t) { return String(Math.round(t)); }, minMax: 4,
+        tip: function (r) { return r.envs_solved_all_runs + " of " + r.envs_total + " environments solved in every run"; } }) +
       barChart(rows, { id: "cost", title: "Cost per run", sub: "USD, API-equivalent at list price. Lower is cheaper", asc: true,
         value: function (r) { return r.cost_per_run_usd; },
         label: function (v) { return "$" + (v >= 100 ? Math.round(v) : v.toFixed(2)); }, tick: function (t) { return "$" + Math.round(t); },
@@ -285,25 +265,19 @@
       '</div><div class="v5legend">' + legend + "</div>";
   }
 
-  var PARETO_KEYS = {
-    solved_rate: { axis: "Environments fully solved", short: "solved" },
-    rate: { axis: "Units done", short: "units" }
-  };
-  function paretoSvg(rows, key, W) {
-    var pts = rows.filter(function (r) { return r.cost_per_run_usd > 0 && r[key] !== null && r[key] !== undefined; });
+  function paretoSvg(rows, W) {
+    var pts = rows.filter(function (r) { return r.cost_per_run_usd > 0 && r.solved_rate !== null && r.solved_rate !== undefined; });
     if (!pts.length) return '<p class="lb-context">No model has a list price yet.</p>';
     var H = W < 520 ? 300 : 380, L = 50, R = 18, T = 18, B = 48, pw = W - L - R, ph = H - T - B;
-    var costs = pts.map(function (r) { return r.cost_per_run_usd; }), vals = pts.map(function (r) { return r[key]; });
+    var costs = pts.map(function (r) { return r.cost_per_run_usd; }), vals = pts.map(function (r) { return r.solved_rate; });
     var lo = Math.pow(10, Math.floor(Math.log10(Math.min.apply(null, costs)))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max.apply(null, costs))));
     if (hi <= lo) hi = lo * 10;
-    var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
-    var y0 = key === "rate" ? Math.max(0, Math.floor((vmin - 0.03) * 20) / 20) : 0;
-    var step = niceStep(Math.max(vmax - y0, 0.05)), y1 = Math.min(1, y0 + Math.ceil((vmax - y0) / step + 1e-9) * step);
+    var vmax = Math.max.apply(null, vals), step = niceStep(Math.max(vmax, 0.05)), y1 = Math.min(1, Math.ceil(vmax / step + 1e-9) * step);
     function x(c) { return L + pw * (Math.log10(c) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)); }
-    function y(v) { return T + ph - ph * (v - y0) / (y1 - y0); }
+    function y(v) { return T + ph - ph * v / y1; }
     var out = [];
-    for (var t = y0; t <= y1 + 1e-9; t += step) {
-      out.push('<line class="' + (Math.abs(t - y0) < 1e-9 ? "axis" : "grid") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/>');
+    for (var t = 0; t <= y1 + 1e-9; t += step) {
+      out.push('<line class="' + (t < 1e-9 ? "axis" : "grid") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/>');
       out.push(txt(L - 7, y(t) + 4, Math.round(t * 100) + "%", "", "end"));
     }
     for (var d = lo; d <= hi + 1e-9; d *= 10) {
@@ -315,23 +289,23 @@
       });
     }
     out.push(txt(L + pw / 2, H - 6, W < 520 ? "Cost per run, USD (log scale)" : "Cost per run, USD at list price (log scale)", "ax", "middle"));
-    out.push('<text class="ax" text-anchor="middle" transform="translate(13 ' + (T + ph / 2) + ') rotate(-90)">' + PARETO_KEYS[key].axis + "</text>");
+    out.push('<text class="ax" text-anchor="middle" transform="translate(13 ' + (T + ph / 2) + ') rotate(-90)">Score</text>');
     out.push(txt(L + 8, T + 14, "&#8598; better: higher score, lower cost", "hint", ""));
-    var byCost = pts.slice().sort(function (a, b) { return a.cost_per_run_usd - b.cost_per_run_usd || b[key] - a[key]; });
-    var best = -1, frontier = byCost.filter(function (r) { if (r[key] > best) { best = r[key]; return true; } return false; });
+    var byCost = pts.slice().sort(function (a, b) { return a.cost_per_run_usd - b.cost_per_run_usd || b.solved_rate - a.solved_rate; });
+    var best = -1, frontier = byCost.filter(function (r) { if (r.solved_rate > best) { best = r.solved_rate; return true; } return false; });
     if (frontier.length > 1) {
-      out.push('<polyline class="front" points="' + frontier.map(function (r) { return x(r.cost_per_run_usd).toFixed(1) + "," + y(r[key]).toFixed(1); }).join(" ") + '"/>');
+      out.push('<polyline class="front" points="' + frontier.map(function (r) { return x(r.cost_per_run_usd).toFixed(1) + "," + y(r.solved_rate).toFixed(1); }).join(" ") + '"/>');
     }
     pts.forEach(function (r) {
-      var px = x(r.cost_per_run_usd), py = y(r[key]), col = labColor(r), left = px > L + pw * 0.62;
+      var px = x(r.cost_per_run_usd), py = y(r.solved_rate), col = labColor(r), left = px > L + pw * 0.62;
       var dx = left ? -12 : 12, anchor = left ? "end" : "start";
-      out.push("<g><title>" + esc(model(r.model).name) + ": " + pct(r[key]) + " " + PARETO_KEYS[key].short + ", " + usd(r.cost_per_run_usd) + " per run" +
+      out.push("<g><title>" + esc(model(r.model).name) + ": score " + pct(r.solved_rate) + ", " + usd(r.cost_per_run_usd) + " per run" +
         (r.provisional ? " (provisional)" : "") + (frontier.indexOf(r) >= 0 ? ", on the frontier" : "") + "</title>" +
         '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + (r.provisional ? "#fff" : col) + '" stroke="' + col + '" stroke-width="' + (r.provisional ? 3 : 1.5) + '"/>' +
         txt(px + dx, py - 2, esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
-        txt(px + dx, py + 12, pct(r[key]) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
+        txt(px + dx, py + 12, pct(r.solved_rate) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
     });
-    var aria = PARETO_KEYS[key].axis + " against cost per run: " + pts.map(function (r) { return model(r.model).name + " " + pct(r[key]) + " at " + usd(r.cost_per_run_usd); }).join(", ") +
+    var aria = "Score against cost per run: " + pts.map(function (r) { return model(r.model).name + " " + pct(r.solved_rate) + " at " + usd(r.cost_per_run_usd); }).join(", ") +
       ". On the Pareto frontier: " + frontier.map(function (r) { return model(r.model).name; }).join(", ") + ".";
     return "<svg " + SVGNS + ' class="v5svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join("") + "</svg>";
   }
@@ -341,31 +315,22 @@
     var missing = rows.length - priced;
     return section("pareto", "Score against cost", "Each model&rsquo;s score against its cost per run, on a log scale. The dashed line is the Pareto frontier: the models that no other model beats on both score and cost. " +
       "Cost is the API-equivalent at list price, not what any subscription charged." + (missing ? " " + plural(missing, "model has", "models have") + " no list price and " + (missing === 1 ? "is" : "are") + " not shown." : "")) +
-      '<div class="v5seg" role="group" aria-label="Score on the vertical axis">' +
-      Object.keys(PARETO_KEYS).map(function (k, i) { return '<button type="button" data-key="' + k + '" aria-pressed="' + (i === 0) + '">' + PARETO_KEYS[k].axis + "</button>"; }).join("") +
-      '</div><div class="v5pareto"><div id="v5pareto"></div></div>';
+      '<div class="v5pareto"><div id="v5pareto"></div></div>';
   }
 
   function wirePareto(rows) {
     var box = document.getElementById("v5pareto");
     if (!box) return;
-    var key = "solved_rate", lastW = 0;
-    function draw(force) {
+    var lastW = 0;
+    function draw() {
       var w = Math.max(300, Math.floor(box.getBoundingClientRect().width));
-      if (!force && w === lastW) return;
+      if (w === lastW) return;
       lastW = w;
-      box.innerHTML = paretoSvg(rows, key, w);
+      box.innerHTML = paretoSvg(rows, w);
     }
-    Array.prototype.forEach.call(document.querySelectorAll(".v5seg button"), function (b) {
-      b.addEventListener("click", function () {
-        key = b.getAttribute("data-key");
-        Array.prototype.forEach.call(document.querySelectorAll(".v5seg button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        draw(true);
-      });
-    });
     var timer;
-    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { draw(false); }, 120); });
-    draw(true);
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 120); });
+    draw();
   }
 
   function render(data) {
@@ -383,7 +348,7 @@
     }
     var meta = document.getElementById("v5meta"), runs = rows.reduce(function (a, r) { return a + r.n_runs; }, 0);
     if (meta) {
-      meta.innerHTML = "Updated " + esc(day(data.generated_at)) + " &middot; 12 environments &middot; " + num(rows.length ? rows[0].units_total : 246) + " units &middot; " +
+      meta.innerHTML = "Updated " + esc(day(data.generated_at)) + " &middot; 12 environments &middot; 30 minutes each &middot; " +
         plural(rows.length, "model", "models") + " &middot; " + plural(runs, "whole run", "whole runs") + " &middot; release " + esc(data.release || "2.1.1") + (data.draft ? " &middot; draft data" : "");
     }
     if (!rows.length) {
@@ -392,7 +357,7 @@
     }
     app.innerHTML = charts(rows) + pareto(rows) +
       section("table", "Full results", "") + headline(rows, pending) + provisionalNote(rows) + pendingNote(rows, pending) + disclosures(rows) +
-      runsTable(rows) + breakdown(rows) + kinds(rows) + heatmaps(data) + notes(data);
+      runsTable(rows) + breakdown(rows) + heatmaps(data) + notes(data);
     wirePareto(rows);
   }
 

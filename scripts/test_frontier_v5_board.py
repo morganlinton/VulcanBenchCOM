@@ -26,6 +26,21 @@ class FrontierV5BoardTests(unittest.TestCase):
         for cell in self.data["cells"]:
             self.assertIn(cell["task"], board.ENVIRONMENTS)
 
+    def test_data_carries_no_unit_or_check_counts(self):
+        # decision R33: the score is environments fully solved and nothing else
+        text = board.OUT.read_text().lower()
+        for word in ("unit", "checks_passed", "checks_total", "items_done", "items_total", '"kinds"', '"rate"', "reliab"):
+            self.assertNotIn(word, text)
+        for row in self.data["rows"]:
+            self.assertFalse(set(row) & board.UNIT_ROW)
+            for run in row["runs"]:
+                self.assertFalse(set(run) & board.UNIT_RUN)
+        self.refused(lambda b: b["rows"][0].update(rate=0.9), "unexpected keys")
+        self.refused(lambda b: b["rows"][0]["runs"][0].update(units_done=200), "unexpected keys")
+        self.refused(lambda b: b["rows"][0]["tiers"]["smaller"].update(done=100), "unexpected keys")
+        self.refused(lambda b: b["cells"][0].update(checks_passed=1), "unexpected keys")
+        self.refused(lambda b: b["cells"][0].update(solved=not b["cells"][0]["solved"]), "add up")
+
     def test_validate_refuses_unknown_keys_and_bad_rows(self):
         bad = json.loads(json.dumps(self.data))
         bad["rows"][0]["items_done_ids"] = ["x"]
@@ -64,7 +79,7 @@ class FrontierV5BoardTests(unittest.TestCase):
         def one_run(b):
             r = row(b)
             r["runs"] = r["runs"][:1]
-            r["n_runs"], r["provisional"], r["rate_se"] = 1, True, None
+            r["n_runs"], r["provisional"] = 1, True
             r["solved_per_run"] = r["solved_per_run"][:1]
             r["envs_solved_mean"] = r["solved_per_run"][0]
             r["solved_rate"] = round(r["envs_solved_mean"] / r["envs_total"], 4)
@@ -74,7 +89,6 @@ class FrontierV5BoardTests(unittest.TestCase):
             self.refused(lambda b, f=field: row(b).pop(f), "missing")
         self.refused(lambda b: row(b)["runs"][0].pop("envs_solved"))
         self.refused(lambda b: row(b)["tiers"]["smaller"].pop("solved_per_run"), "missing")
-        self.refused(lambda b: row(b)["kinds"]["defect"].update(solved=1))  # kinds carry no solved counts
         self.refused(lambda b: row(b).update(envs_total=13))
         self.refused(lambda b: row(b).update(envs_solved_mean=12.5), "envs_solved_mean")
         self.refused(lambda b: row(b).update(envs_solved_mean="5.5"), "envs_solved_mean")
@@ -99,17 +113,20 @@ class FrontierV5BoardTests(unittest.TestCase):
 
     def test_page_shows_what_plan_v6_section_5_asks(self):
         for needle in ("solved_rate", "solved_rate_se", "envs_solved_mean", "solved_per_run", "envs_solved_all_runs",
-                       "solved_envs", "envs_solved", "solved_total", "rate_se", "run_scores", "reliable_done", "checks_passed_mean", "tokens_input", "tokens_output",
-                       "cost_per_run_usd", "provisional", "tiers", "languages", "kinds", "cells", "agent_version", "budget_min",
-                       "in progress", "not ranks"):
+                       "solved_envs", "envs_solved", "solved_total", "tokens_input", "tokens_output",
+                       "cost_per_run_usd", "provisional", "tiers", "languages", "cells", "agent_version", "budget_min",
+                       "in progress", "paretoSvg", "Solved in every run"):
             self.assertIn(needle, self.js)
         self.assertNotIn("minutes per", self.js.lower())  # no speed column
         self.assertNotIn("agent_minutes", self.js)
-        # the headline is environments fully solved; units done is the second column
-        self.assertLess(self.js.index("<th>Environments solved</th>"), self.js.index("<th>Units done</th>"))
+        # the score is environments fully solved and the only measure (R33)
+        self.assertIn("<th>Score</th>", self.js)
+        for gone in ("Units done", "units_done", "checks_passed", "Checks passed", "r.rate", "reliable_done", "kinds("):
+            self.assertNotIn(gone, self.js)
         text = html.unescape(self.page)
-        for needle in ("Environments fully solved.", "Terminal-Bench", "Units done, second.", "Twelve environments.", "30 minutes per environment.", "Three runs per model", "held-out checks",
-                       "Tamper scan.", "Guard charge.", "Four environments at the ceiling.", "Release 2.1.1.",
+        self.assertNotIn("units", text.lower())
+        for needle in ("Score: environments fully solved.", "no partial credit", "Terminal-Bench", "Twelve environments.", "30 minutes per environment.", "Three runs per model", "held-out checks",
+                       "Tamper scan.", "Guards.", "Four environments at the ceiling.", "Release 2.1.1.",
                        "No speed column", "No Code quality panel at launch"):
             self.assertIn(needle, text)
         for env in board.CEILING:
@@ -126,7 +143,8 @@ class FrontierV5BoardTests(unittest.TestCase):
         method = (ROOT / "methodology.html").read_text()
         self.assertIn('<section id="frontier-v5">', method)
         scoring = method[method.index('<section id="v5-scoring">'):method.index('<section id="v5-integrity">')]
-        self.assertIn("Environments fully solved", scoring)
+        self.assertIn("One score: environments fully solved.", scoring)
+        self.assertNotIn("units", scoring.lower())
         self.assertIn('id="frontier-v4-method"', method)  # Frontier v4's method stays on the page, marked archived
         self.assertIn('<script src="leaderboard-v5.js?v=', self.page)
 
