@@ -210,6 +210,164 @@
       "<li>Data: <a href=\"frontier-v5-board.json\">frontier-v5-board.json</a>, generated " + esc(data.generated_at) + " from the release " + esc(data.release || "") + " grid file.</li></ul></details>";
   }
 
+  // Charts at the top: one bar chart per measure, then score against cost with the Pareto frontier.
+  var LAB_COLORS = { Anthropic: "#c4622d", OpenAI: "#2f2c28", DeepSeek: "#3d6fb6" };
+  var SVGNS = 'xmlns="http://www.w3.org/2000/svg"';
+  function labColor(r) { return LAB_COLORS[model(r.model).lab] || "#6f6a62"; }
+  function nameLines(r) { var n = model(r.model).name, i = n.indexOf(" "); return i < 0 ? [n] : [n.slice(0, i), n.slice(i + 1)]; }
+  function niceStep(span) {
+    var raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+  }
+  function txt(x, y, s, cls, anchor) {
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (cls ? ' class="' + cls + '"' : "") + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + s + "</text>";
+  }
+  function hatch(id, col) {
+    return '<pattern id="' + id + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="7" height="7" fill="' + col + '" fill-opacity="0.28"/><line x1="0" y1="0" x2="0" y2="7" stroke="' + col + '" stroke-width="3.5"/></pattern>';
+  }
+
+  function barChart(rows, o) {
+    var list = rows.filter(function (r) { var v = o.value(r); return v !== null && v !== undefined; })
+      .sort(function (a, b) { return o.asc ? o.value(a) - o.value(b) : o.value(b) - o.value(a); });
+    if (!list.length) return "";
+    var W = 320, H = 252, L = 44, R = 6, T = 24, B = 46, pw = W - L - R, ph = H - T - B;
+    var top = Math.max.apply(null, list.map(function (r) { return o.value(r) + ((o.se && o.se(r)) || 0); }));
+    var step = niceStep(top || 1), max = Math.ceil(top / step - 1e-9) * step;
+    if (o.cap && max > o.cap) max = o.cap;
+    function y(v) { return T + ph - ph * v / max; }
+    var out = ["<defs>"], slot = pw / list.length, bw = Math.min(58, slot * 0.6);
+    list.forEach(function (r, i) { if (r.provisional) out.push(hatch("v5h-" + o.id + "-" + i, labColor(r))); });
+    out.push("</defs>");
+    for (var t = 0; t <= max + 1e-9; t += step) {
+      out.push('<line class="' + (t === 0 ? "axis" : "grid") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/>');
+      out.push(txt(L - 6, y(t) + 4, o.tick(t), "", "end"));
+    }
+    list.forEach(function (r, i) {
+      var v = o.value(r), e = o.se ? o.se(r) : null, cx = L + slot * (i + 0.5), col = labColor(r);
+      var fill = r.provisional ? "url(#v5h-" + o.id + "-" + i + ")" : col;
+      out.push('<g><title>' + esc(model(r.model).name) + ": " + esc(o.tip(r)) + (r.provisional ? " (provisional, " + plural(r.n_runs, "run", "runs") + ")" : "") + "</title>" +
+        '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, y(0) - y(v)).toFixed(1) + '" fill="' + fill + '"' +
+        (r.provisional ? ' stroke="' + col + '" stroke-width="1.5"' : "") + ' rx="2"/>');
+      var labelY = y(v);
+      if (e) {
+        var y1 = y(Math.max(0, v - e)), y2 = y(Math.min(max, v + e));
+        var d = "M" + cx + " " + y1.toFixed(1) + "V" + y2.toFixed(1) + "M" + (cx - 6) + " " + y1.toFixed(1) + "h12M" + (cx - 6) + " " + y2.toFixed(1) + "h12";
+        out.push('<path class="halo" d="' + d + '"/><path class="err" d="' + d + '"/>');
+        labelY = y2;
+      }
+      out.push(txt(cx, labelY - 7, o.label(v) + (r.provisional ? "*" : ""), "val", "middle") + "</g>");
+      nameLines(r).forEach(function (line, j) { out.push(txt(cx, H - B + 17 + j * 14, esc(line), "nm", "middle")); });
+    });
+    var aria = o.title + ": " + list.map(function (r) { return model(r.model).name + " " + o.label(o.value(r)); }).join(", ");
+    return '<figure class="v5chart"><figcaption>' + o.title + "<span>" + o.sub + "</span></figcaption>" +
+      "<svg " + SVGNS + ' class="v5svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join("") + "</svg></figure>";
+  }
+
+  function charts(rows) {
+    var labs = [], prov = rows.some(function (r) { return r.provisional; });
+    rows.forEach(function (r) { var l = model(r.model).lab; if (l && labs.indexOf(l) < 0) labs.push(l); });
+    var legend = labs.map(function (l) { return '<span><i style="background:' + (LAB_COLORS[l] || "#6f6a62") + '"></i>' + esc(l) + "</span>"; }).join("") +
+      (prov ? '<span><i class="hatched"></i>* Provisional: fewer than three whole runs</span>' : "");
+    return '<div class="v5charts">' +
+      barChart(rows, { id: "solved", title: "Environments fully solved", sub: "Headline. Mean share of 12 per run, &plusmn;1 standard error",
+        value: function (r) { return r.solved_rate; }, se: function (r) { return r.solved_rate_se; },
+        label: function (v) { return (v * 100).toFixed(1) + "%"; }, tick: function (t) { return Math.round(t * 100) + "%"; },
+        tip: function (r) { return pct(r.solved_rate) + ", " + count(r.envs_solved_mean) + " of " + r.envs_total + " environments per run"; }, cap: 1 }) +
+      barChart(rows, { id: "units", title: "Units done", sub: "Mean share of 246 graded units per run, &plusmn;1 standard error",
+        value: function (r) { return r.rate; }, se: function (r) { return r.rate_se; },
+        label: function (v) { return (v * 100).toFixed(1) + "%"; }, tick: function (t) { return Math.round(t * 100) + "%"; },
+        tip: function (r) { return pct(r.rate) + ", " + count(r.units_done_mean) + " of " + r.units_total + " units per run"; }, cap: 1 }) +
+      barChart(rows, { id: "cost", title: "Cost per run", sub: "USD, API-equivalent at list price. Lower is cheaper", asc: true,
+        value: function (r) { return r.cost_per_run_usd; },
+        label: function (v) { return "$" + (v >= 100 ? Math.round(v) : v.toFixed(2)); }, tick: function (t) { return "$" + Math.round(t); },
+        tip: function (r) { return usd(r.cost_per_run_usd) + " per run"; } }) +
+      '</div><div class="v5legend">' + legend + "</div>";
+  }
+
+  var PARETO_KEYS = {
+    solved_rate: { axis: "Environments fully solved", short: "solved" },
+    rate: { axis: "Units done", short: "units" }
+  };
+  function paretoSvg(rows, key, W) {
+    var pts = rows.filter(function (r) { return r.cost_per_run_usd > 0 && r[key] !== null && r[key] !== undefined; });
+    if (!pts.length) return '<p class="lb-context">No model has a list price yet.</p>';
+    var H = W < 520 ? 300 : 380, L = 50, R = 18, T = 18, B = 48, pw = W - L - R, ph = H - T - B;
+    var costs = pts.map(function (r) { return r.cost_per_run_usd; }), vals = pts.map(function (r) { return r[key]; });
+    var lo = Math.pow(10, Math.floor(Math.log10(Math.min.apply(null, costs)))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max.apply(null, costs))));
+    if (hi <= lo) hi = lo * 10;
+    var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+    var y0 = key === "rate" ? Math.max(0, Math.floor((vmin - 0.03) * 20) / 20) : 0;
+    var step = niceStep(Math.max(vmax - y0, 0.05)), y1 = Math.min(1, y0 + Math.ceil((vmax - y0) / step + 1e-9) * step);
+    function x(c) { return L + pw * (Math.log10(c) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)); }
+    function y(v) { return T + ph - ph * (v - y0) / (y1 - y0); }
+    var out = [];
+    for (var t = y0; t <= y1 + 1e-9; t += step) {
+      out.push('<line class="' + (Math.abs(t - y0) < 1e-9 ? "axis" : "grid") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/>');
+      out.push(txt(L - 7, y(t) + 4, Math.round(t * 100) + "%", "", "end"));
+    }
+    for (var d = lo; d <= hi + 1e-9; d *= 10) {
+      (W < 520 ? [1, 5] : [1, 2, 5]).forEach(function (m) {
+        var c = d * m;
+        if (c < lo - 1e-9 || c > hi + 1e-9) return;
+        out.push('<line class="grid" x1="' + x(c).toFixed(1) + '" x2="' + x(c).toFixed(1) + '" y1="' + T + '" y2="' + (T + ph) + '"/>');
+        out.push(txt(x(c), T + ph + 17, "$" + c, "", "middle"));
+      });
+    }
+    out.push(txt(L + pw / 2, H - 6, W < 520 ? "Cost per run, USD (log scale)" : "Cost per run, USD at list price (log scale)", "ax", "middle"));
+    out.push('<text class="ax" text-anchor="middle" transform="translate(13 ' + (T + ph / 2) + ') rotate(-90)">' + PARETO_KEYS[key].axis + "</text>");
+    out.push(txt(L + 8, T + 14, "&#8598; better: higher score, lower cost", "hint", ""));
+    var byCost = pts.slice().sort(function (a, b) { return a.cost_per_run_usd - b.cost_per_run_usd || b[key] - a[key]; });
+    var best = -1, frontier = byCost.filter(function (r) { if (r[key] > best) { best = r[key]; return true; } return false; });
+    if (frontier.length > 1) {
+      out.push('<polyline class="front" points="' + frontier.map(function (r) { return x(r.cost_per_run_usd).toFixed(1) + "," + y(r[key]).toFixed(1); }).join(" ") + '"/>');
+    }
+    pts.forEach(function (r) {
+      var px = x(r.cost_per_run_usd), py = y(r[key]), col = labColor(r), left = px > L + pw * 0.62;
+      var dx = left ? -12 : 12, anchor = left ? "end" : "start";
+      out.push("<g><title>" + esc(model(r.model).name) + ": " + pct(r[key]) + " " + PARETO_KEYS[key].short + ", " + usd(r.cost_per_run_usd) + " per run" +
+        (r.provisional ? " (provisional)" : "") + (frontier.indexOf(r) >= 0 ? ", on the frontier" : "") + "</title>" +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + (r.provisional ? "#fff" : col) + '" stroke="' + col + '" stroke-width="' + (r.provisional ? 3 : 1.5) + '"/>' +
+        txt(px + dx, py - 2, esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
+        txt(px + dx, py + 12, pct(r[key]) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
+    });
+    var aria = PARETO_KEYS[key].axis + " against cost per run: " + pts.map(function (r) { return model(r.model).name + " " + pct(r[key]) + " at " + usd(r.cost_per_run_usd); }).join(", ") +
+      ". On the Pareto frontier: " + frontier.map(function (r) { return model(r.model).name; }).join(", ") + ".";
+    return "<svg " + SVGNS + ' class="v5svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join("") + "</svg>";
+  }
+
+  function pareto(rows) {
+    var priced = rows.filter(function (r) { return r.cost_per_run_usd > 0; }).length;
+    var missing = rows.length - priced;
+    return section("pareto", "Score against cost", "Each model&rsquo;s score against its cost per run, on a log scale. The dashed line is the Pareto frontier: the models that no other model beats on both score and cost. " +
+      "Cost is the API-equivalent at list price, not what any subscription charged." + (missing ? " " + plural(missing, "model has", "models have") + " no list price and " + (missing === 1 ? "is" : "are") + " not shown." : "")) +
+      '<div class="v5seg" role="group" aria-label="Score on the vertical axis">' +
+      Object.keys(PARETO_KEYS).map(function (k, i) { return '<button type="button" data-key="' + k + '" aria-pressed="' + (i === 0) + '">' + PARETO_KEYS[k].axis + "</button>"; }).join("") +
+      '</div><div class="v5pareto"><div id="v5pareto"></div></div>';
+  }
+
+  function wirePareto(rows) {
+    var box = document.getElementById("v5pareto");
+    if (!box) return;
+    var key = "solved_rate", lastW = 0;
+    function draw(force) {
+      var w = Math.max(300, Math.floor(box.getBoundingClientRect().width));
+      if (!force && w === lastW) return;
+      lastW = w;
+      box.innerHTML = paretoSvg(rows, key, w);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".v5seg button"), function (b) {
+      b.addEventListener("click", function () {
+        key = b.getAttribute("data-key");
+        Array.prototype.forEach.call(document.querySelectorAll(".v5seg button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        draw(true);
+      });
+    });
+    var timer;
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { draw(false); }, 120); });
+    draw(true);
+  }
+
   function render(data) {
     var rows = sortRows(data.rows || []), pending = data.pending || [];
     data.rows = rows;
@@ -232,8 +390,10 @@
       app.innerHTML = '<p class="lb-context">No model has a whole run yet.</p>' + pendingNote(rows, pending);
       return;
     }
-    app.innerHTML = headline(rows, pending) + provisionalNote(rows) + pendingNote(rows, pending) + disclosures(rows) +
+    app.innerHTML = charts(rows) + pareto(rows) +
+      section("table", "Full results", "") + headline(rows, pending) + provisionalNote(rows) + pendingNote(rows, pending) + disclosures(rows) +
       runsTable(rows) + breakdown(rows) + kinds(rows) + heatmaps(data) + notes(data);
+    wirePareto(rows);
   }
 
   fetch("frontier-v5-board.json", { cache: "no-cache" })
