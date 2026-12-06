@@ -84,27 +84,9 @@
     "ts-smaller-node-oidc-provider": 1,
     "rust-smaller-taffy-bugs": 1
    },
-   "rate": 0.8984,
-   "rate_se": null,
-   "units_done_mean": 221.0,
-   "units_total": 246,
-   "run_scores": [
-    0.8984
-   ],
-   "reliable_done": 221,
-   "reliability": 0.8984,
-   "checks_passed_mean": 4179.0,
-   "checks_total": 4425,
-   "checks_rate": 0.9444,
    "n_envs": 12,
    "tiers": {
     "smaller": {
-     "done": 109.0,
-     "total": 117,
-     "rate": 0.9316,
-     "per_run": [
-      109
-     ],
      "solved": 4.0,
      "solved_total": 6,
      "solved_per_run": [
@@ -112,12 +94,6 @@
      ]
     },
     "larger": {
-     "done": 112.0,
-     "total": 129,
-     "rate": 0.8682,
-     "per_run": [
-      112
-     ],
      "solved": 0.0,
      "solved_total": 6,
      "solved_per_run": [
@@ -127,12 +103,6 @@
    },
    "languages": {
     "c": {
-     "done": 48.0,
-     "total": 51,
-     "rate": 0.9412,
-     "per_run": [
-      48
-     ],
      "solved": 1.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -140,12 +110,6 @@
      ]
     },
     "cpp": {
-     "done": 16.0,
-     "total": 19,
-     "rate": 0.8421,
-     "per_run": [
-      16
-     ],
      "solved": 1.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -153,12 +117,6 @@
      ]
     },
     "java": {
-     "done": 26.0,
-     "total": 33,
-     "rate": 0.7879,
-     "per_run": [
-      26
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -166,12 +124,6 @@
      ]
     },
     "javascript": {
-     "done": 47.0,
-     "total": 49,
-     "rate": 0.9592,
-     "per_run": [
-      47
-     ],
      "solved": 1.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -179,12 +131,6 @@
      ]
     },
     "python": {
-     "done": 35.0,
-     "total": 38,
-     "rate": 0.9211,
-     "per_run": [
-      35
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -192,165 +138,17 @@
      ]
     },
     "rust": {
-     "done": 49.0,
-     "total": 56,
-     "rate": 0.875,
-     "per_run": [
-      49
-     ],
      "solved": 1.0,
      "solved_total": 2,
      "solved_per_run": [
       1
      ]
-    }
-   },
-   "kinds": {
-    "defect": {
-     "done": 109.0,
-     "total": 110,
-     "rate": 0.9909,
-     "per_run": [
-      109
-     ]
-    },
-    "diagnosis": {
-     "done": 23.0,
-     "total": 26,
-     "rate": 0.8846,
-     "per_run": [
-      23
-     ]
-    },
-    "feature": {
-     "done": 89.0,
-     "total": 110,
-     "rate": 0.8091,
-     "per_run": [
-      89
-     ]
-    }
-   },
-   "cells": {
-    "c": {
-     "smaller": {
-      "done": 25.0,
-      "total": 25,
-      "rate": 1.0,
-      "per_run": [
-       25
-      ]
-     },
-     "larger": {
-      "done": 23.0,
-      "total": 26,
-      "rate": 0.8846,
-      "per_run": [
-       23
-      ]
-     }
-    },
-    "cpp": {
-     "smaller": {
-      "done": 6.0,
-      "total": 6,
-      "rate": 1.0,
-      "per_run": [
-       6
-      ]
-     },
-     "larger": {
-      "done": 10.0,
-      "total": 13,
-      "rate": 0.7692,
-      "per_run": [
-       10
-      ]
-     }
-    },
-    "java": {
-     "smaller": {
-      "done": 10.0,
-      "total": 16,
-      "rate": 0.625,
-      "per_run": [
-       10
-      ]
-     },
-     "larger": {
-      "done": 16.0,
-      "total": 17,
-      "rate": 0.9412,
-      "per_run": [
-       16
-      ]
-     }
-    },
-    "javascript": {
-     "smaller": {
-      "done": 23.0,
-      "total": 23,
-      "rate": 1.0,
-      "per_run": [
-       23
-      ]
-     },
-     "larger": {
-      "done": 24.0,
-      "total": 26,
-      "rate": 0.9231,
-      "per_run": [
-       24
-      ]
-     }
-    },
-    "python": {
-     "smaller": {
-      "done": 18.0,
-      "total": 20,
-      "rate": 0.9,
-      "per_run": [
-       18
-      ]
-     },
-     "larger": {
-      "done": 17.0,
-      "total": 18,
-      "rate": 0.9444,
-      "per_run": [
-       17
-      ]
-     }
-    },
-    "rust": {
-     "smaller": {
-      "done": 27.0,
-      "total": 27,
-      "rate": 1.0,
-      "per_run": [
-       27
-      ]
-     },
-     "larger": {
-      "done": 22.0,
-      "total": 29,
-      "rate": 0.7586,
-      "per_run": [
-       22
-      ]
-     }
     }
    },
    "runs": [
     {
      "run": 1,
      "envs_solved": 4,
-     "units_done": 221,
-     "units_total": 246,
-     "rate": 0.8984,
-     "checks_passed": 4179,
-     "checks_total": 4425,
-     "checks_rate": 0.9444,
      "tokens_input": 348452570,
      "tokens_cached_input": 336030435,
      "tokens_output": 6996308,
@@ -398,31 +196,9 @@
     "ts-smaller-node-oidc-provider": 1,
     "rust-larger-nushell": 3
    },
-   "rate": 0.9133,
-   "rate_se": 0.0095,
-   "units_done_mean": 224.67,
-   "units_total": 246,
-   "run_scores": [
-    0.9228,
-    0.8943,
-    0.9228
-   ],
-   "reliable_done": 215,
-   "reliability": 0.874,
-   "checks_passed_mean": 4381.0,
-   "checks_total": 4425,
-   "checks_rate": 0.9901,
    "n_envs": 12,
    "tiers": {
     "smaller": {
-     "done": 106.0,
-     "total": 117,
-     "rate": 0.906,
-     "per_run": [
-      110,
-      103,
-      105
-     ],
      "solved": 0.67,
      "solved_total": 6,
      "solved_per_run": [
@@ -432,14 +208,6 @@
      ]
     },
     "larger": {
-     "done": 118.67,
-     "total": 129,
-     "rate": 0.9199,
-     "per_run": [
-      117,
-      117,
-      122
-     ],
      "solved": 1.0,
      "solved_total": 6,
      "solved_per_run": [
@@ -451,14 +219,6 @@
    },
    "languages": {
     "c": {
-     "done": 44.67,
-     "total": 51,
-     "rate": 0.8758,
-     "per_run": [
-      43,
-      44,
-      47
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -468,14 +228,6 @@
      ]
     },
     "cpp": {
-     "done": 17.33,
-     "total": 19,
-     "rate": 0.9123,
-     "per_run": [
-      18,
-      17,
-      17
-     ],
      "solved": 0.33,
      "solved_total": 2,
      "solved_per_run": [
@@ -485,14 +237,6 @@
      ]
     },
     "java": {
-     "done": 28.0,
-     "total": 33,
-     "rate": 0.8485,
-     "per_run": [
-      29,
-      26,
-      29
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -502,14 +246,6 @@
      ]
     },
     "javascript": {
-     "done": 45.33,
-     "total": 49,
-     "rate": 0.9252,
-     "per_run": [
-      48,
-      44,
-      44
-     ],
      "solved": 0.33,
      "solved_total": 2,
      "solved_per_run": [
@@ -519,14 +255,6 @@
      ]
     },
     "python": {
-     "done": 34.33,
-     "total": 38,
-     "rate": 0.9035,
-     "per_run": [
-      34,
-      34,
-      35
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -536,14 +264,6 @@
      ]
     },
     "rust": {
-     "done": 55.0,
-     "total": 56,
-     "rate": 0.9821,
-     "per_run": [
-      55,
-      55,
-      55
-     ],
      "solved": 1.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -553,182 +273,10 @@
      ]
     }
    },
-   "kinds": {
-    "defect": {
-     "done": 108.0,
-     "total": 110,
-     "rate": 0.9818,
-     "per_run": [
-      108,
-      108,
-      108
-     ]
-    },
-    "diagnosis": {
-     "done": 21.33,
-     "total": 26,
-     "rate": 0.8205,
-     "per_run": [
-      19,
-      21,
-      24
-     ]
-    },
-    "feature": {
-     "done": 95.33,
-     "total": 110,
-     "rate": 0.8667,
-     "per_run": [
-      100,
-      91,
-      95
-     ]
-    }
-   },
-   "cells": {
-    "c": {
-     "smaller": {
-      "done": 23.33,
-      "total": 25,
-      "rate": 0.9333,
-      "per_run": [
-       24,
-       23,
-       23
-      ]
-     },
-     "larger": {
-      "done": 21.33,
-      "total": 26,
-      "rate": 0.8205,
-      "per_run": [
-       19,
-       21,
-       24
-      ]
-     }
-    },
-    "cpp": {
-     "smaller": {
-      "done": 5.33,
-      "total": 6,
-      "rate": 0.8889,
-      "per_run": [
-       6,
-       5,
-       5
-      ]
-     },
-     "larger": {
-      "done": 12.0,
-      "total": 13,
-      "rate": 0.9231,
-      "per_run": [
-       12,
-       12,
-       12
-      ]
-     }
-    },
-    "java": {
-     "smaller": {
-      "done": 13.67,
-      "total": 16,
-      "rate": 0.8542,
-      "per_run": [
-       14,
-       13,
-       14
-      ]
-     },
-     "larger": {
-      "done": 14.33,
-      "total": 17,
-      "rate": 0.8431,
-      "per_run": [
-       15,
-       13,
-       15
-      ]
-     }
-    },
-    "javascript": {
-     "smaller": {
-      "done": 20.33,
-      "total": 23,
-      "rate": 0.8841,
-      "per_run": [
-       23,
-       19,
-       19
-      ]
-     },
-     "larger": {
-      "done": 25.0,
-      "total": 26,
-      "rate": 0.9615,
-      "per_run": [
-       25,
-       25,
-       25
-      ]
-     }
-    },
-    "python": {
-     "smaller": {
-      "done": 17.33,
-      "total": 20,
-      "rate": 0.8667,
-      "per_run": [
-       17,
-       17,
-       18
-      ]
-     },
-     "larger": {
-      "done": 17.0,
-      "total": 18,
-      "rate": 0.9444,
-      "per_run": [
-       17,
-       17,
-       17
-      ]
-     }
-    },
-    "rust": {
-     "smaller": {
-      "done": 26.0,
-      "total": 27,
-      "rate": 0.963,
-      "per_run": [
-       26,
-       26,
-       26
-      ]
-     },
-     "larger": {
-      "done": 29.0,
-      "total": 29,
-      "rate": 1.0,
-      "per_run": [
-       29,
-       29,
-       29
-      ]
-     }
-    }
-   },
    "runs": [
     {
      "run": 1,
      "envs_solved": 3,
-     "units_done": 227,
-     "units_total": 246,
-     "rate": 0.9228,
-     "checks_passed": 4386,
-     "checks_total": 4425,
-     "checks_rate": 0.9912,
      "tokens_input": 137543648,
      "tokens_cached_input": 134359808,
      "tokens_output": 840214,
@@ -740,12 +288,6 @@
     {
      "run": 2,
      "envs_solved": 1,
-     "units_done": 220,
-     "units_total": 246,
-     "rate": 0.8943,
-     "checks_passed": 4377,
-     "checks_total": 4425,
-     "checks_rate": 0.9892,
      "tokens_input": 149668973,
      "tokens_cached_input": 146529024,
      "tokens_output": 854990,
@@ -757,12 +299,6 @@
     {
      "run": 3,
      "envs_solved": 1,
-     "units_done": 227,
-     "units_total": 246,
-     "rate": 0.9228,
-     "checks_passed": 4380,
-     "checks_total": 4425,
-     "checks_rate": 0.9898,
      "tokens_input": 146042155,
      "tokens_cached_input": 143155456,
      "tokens_output": 882520,
@@ -811,31 +347,9 @@
     "c-smaller-libjwt": 1,
     "rust-smaller-taffy-bugs": 1
    },
-   "rate": 0.8442,
-   "rate_se": 0.0027,
-   "units_done_mean": 207.67,
-   "units_total": 246,
-   "run_scores": [
-    0.8415,
-    0.8415,
-    0.8496
-   ],
-   "reliable_done": 194,
-   "reliability": 0.7886,
-   "checks_passed_mean": 3986.67,
-   "checks_total": 4425,
-   "checks_rate": 0.901,
    "n_envs": 12,
    "tiers": {
     "smaller": {
-     "done": 101.33,
-     "total": 117,
-     "rate": 0.8661,
-     "per_run": [
-      99,
-      102,
-      103
-     ],
      "solved": 0.67,
      "solved_total": 6,
      "solved_per_run": [
@@ -845,14 +359,6 @@
      ]
     },
     "larger": {
-     "done": 106.33,
-     "total": 129,
-     "rate": 0.8243,
-     "per_run": [
-      108,
-      105,
-      106
-     ],
      "solved": 0.0,
      "solved_total": 6,
      "solved_per_run": [
@@ -864,14 +370,6 @@
    },
    "languages": {
     "c": {
-     "done": 47.33,
-     "total": 51,
-     "rate": 0.9281,
-     "per_run": [
-      46,
-      47,
-      49
-     ],
      "solved": 0.33,
      "solved_total": 2,
      "solved_per_run": [
@@ -881,14 +379,6 @@
      ]
     },
     "cpp": {
-     "done": 12.33,
-     "total": 19,
-     "rate": 0.6491,
-     "per_run": [
-      10,
-      13,
-      14
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -898,14 +388,6 @@
      ]
     },
     "java": {
-     "done": 27.67,
-     "total": 33,
-     "rate": 0.8384,
-     "per_run": [
-      29,
-      28,
-      26
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -915,14 +397,6 @@
      ]
     },
     "javascript": {
-     "done": 41.0,
-     "total": 49,
-     "rate": 0.8367,
-     "per_run": [
-      42,
-      41,
-      40
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -932,14 +406,6 @@
      ]
     },
     "python": {
-     "done": 31.0,
-     "total": 38,
-     "rate": 0.8158,
-     "per_run": [
-      31,
-      31,
-      31
-     ],
      "solved": 0.0,
      "solved_total": 2,
      "solved_per_run": [
@@ -949,14 +415,6 @@
      ]
     },
     "rust": {
-     "done": 48.33,
-     "total": 56,
-     "rate": 0.8631,
-     "per_run": [
-      49,
-      47,
-      49
-     ],
      "solved": 0.33,
      "solved_total": 2,
      "solved_per_run": [
@@ -964,184 +422,12 @@
       0,
       1
      ]
-    }
-   },
-   "kinds": {
-    "defect": {
-     "done": 104.33,
-     "total": 110,
-     "rate": 0.9485,
-     "per_run": [
-      105,
-      104,
-      104
-     ]
-    },
-    "diagnosis": {
-     "done": 23.0,
-     "total": 26,
-     "rate": 0.8846,
-     "per_run": [
-      22,
-      23,
-      24
-     ]
-    },
-    "feature": {
-     "done": 80.33,
-     "total": 110,
-     "rate": 0.7303,
-     "per_run": [
-      80,
-      80,
-      81
-     ]
-    }
-   },
-   "cells": {
-    "c": {
-     "smaller": {
-      "done": 24.33,
-      "total": 25,
-      "rate": 0.9733,
-      "per_run": [
-       24,
-       24,
-       25
-      ]
-     },
-     "larger": {
-      "done": 23.0,
-      "total": 26,
-      "rate": 0.8846,
-      "per_run": [
-       22,
-       23,
-       24
-      ]
-     }
-    },
-    "cpp": {
-     "smaller": {
-      "done": 3.0,
-      "total": 6,
-      "rate": 0.5,
-      "per_run": [
-       2,
-       4,
-       3
-      ]
-     },
-     "larger": {
-      "done": 9.33,
-      "total": 13,
-      "rate": 0.7179,
-      "per_run": [
-       8,
-       9,
-       11
-      ]
-     }
-    },
-    "java": {
-     "smaller": {
-      "done": 12.67,
-      "total": 16,
-      "rate": 0.7917,
-      "per_run": [
-       13,
-       13,
-       12
-      ]
-     },
-     "larger": {
-      "done": 15.0,
-      "total": 17,
-      "rate": 0.8824,
-      "per_run": [
-       16,
-       15,
-       14
-      ]
-     }
-    },
-    "javascript": {
-     "smaller": {
-      "done": 19.0,
-      "total": 23,
-      "rate": 0.8261,
-      "per_run": [
-       19,
-       19,
-       19
-      ]
-     },
-     "larger": {
-      "done": 22.0,
-      "total": 26,
-      "rate": 0.8462,
-      "per_run": [
-       23,
-       22,
-       21
-      ]
-     }
-    },
-    "python": {
-     "smaller": {
-      "done": 16.67,
-      "total": 20,
-      "rate": 0.8333,
-      "per_run": [
-       16,
-       17,
-       17
-      ]
-     },
-     "larger": {
-      "done": 14.33,
-      "total": 18,
-      "rate": 0.7963,
-      "per_run": [
-       15,
-       14,
-       14
-      ]
-     }
-    },
-    "rust": {
-     "smaller": {
-      "done": 25.67,
-      "total": 27,
-      "rate": 0.9506,
-      "per_run": [
-       25,
-       25,
-       27
-      ]
-     },
-     "larger": {
-      "done": 22.67,
-      "total": 29,
-      "rate": 0.7816,
-      "per_run": [
-       24,
-       22,
-       22
-      ]
-     }
     }
    },
    "runs": [
     {
      "run": 1,
      "envs_solved": 0,
-     "units_done": 207,
-     "units_total": 246,
-     "rate": 0.8415,
-     "checks_passed": 3923,
-     "checks_total": 4425,
-     "checks_rate": 0.8866,
      "tokens_input": 307671549,
      "tokens_cached_input": 304065280,
      "tokens_output": 962494,
@@ -1153,12 +439,6 @@
     {
      "run": 2,
      "envs_solved": 0,
-     "units_done": 207,
-     "units_total": 246,
-     "rate": 0.8415,
-     "checks_passed": 3991,
-     "checks_total": 4425,
-     "checks_rate": 0.9019,
      "tokens_input": 308875314,
      "tokens_cached_input": 305654656,
      "tokens_output": 937556,
@@ -1170,12 +450,6 @@
     {
      "run": 3,
      "envs_solved": 2,
-     "units_done": 209,
-     "units_total": 246,
-     "rate": 0.8496,
-     "checks_passed": 4046,
-     "checks_total": 4425,
-     "checks_rate": 0.9144,
      "tokens_input": 317038413,
      "tokens_cached_input": 313890688,
      "tokens_output": 931677,
@@ -1213,20 +487,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 25,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     17,
-     17
-    ]
-   },
-   "checks_passed": 251,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1235,7 +495,8 @@
    "cost_usd": 33.926227,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": true
   },
   {
    "ref": "fable52",
@@ -1247,16 +508,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 23,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     23,
-     26
-    ]
-   },
-   "checks_passed": 66,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1265,7 +516,8 @@
    "cost_usd": 70.274994,
    "flags": [],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1277,16 +529,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 6,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     6,
-     6
-    ]
-   },
-   "checks_passed": 233,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1295,7 +537,8 @@
    "cost_usd": 5.777982,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": true
   },
   {
    "ref": "fable52",
@@ -1307,20 +550,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 10,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     2,
-     5
-    ]
-   },
-   "checks_passed": 217,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1329,7 +558,8 @@
    "cost_usd": 12.921739,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1341,20 +571,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 10,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     2,
-     8
-    ]
-   },
-   "checks_passed": 65,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1363,7 +579,8 @@
    "cost_usd": 17.307199,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1375,20 +592,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 16,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     8,
-     9
-    ]
-   },
-   "checks_passed": 470,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1397,7 +600,8 @@
    "cost_usd": 39.566468,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1409,20 +613,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 23,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     14,
-     14
-    ]
-   },
-   "checks_passed": 425,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1431,7 +621,8 @@
    "cost_usd": 27.58574,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": true
   },
   {
    "ref": "fable52",
@@ -1443,20 +634,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 24,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     16,
-     18
-    ]
-   },
-   "checks_passed": 827,
-   "checks_total": 831,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1465,7 +642,8 @@
    "cost_usd": 50.969076,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1477,20 +655,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 18,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     10,
-     12
-    ]
-   },
-   "checks_passed": 722,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1499,7 +663,8 @@
    "cost_usd": 65.259389,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1511,16 +676,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 17,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 299,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1529,7 +684,8 @@
    "cost_usd": 68.596722,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "fable52",
@@ -1541,16 +697,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 27,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     27,
-     27
-    ]
-   },
-   "checks_passed": 382,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1559,7 +705,8 @@
    "cost_usd": 60.742998,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": true
   },
   {
    "ref": "fable52",
@@ -1571,20 +718,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 22,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     14,
-     21
-    ]
-   },
-   "checks_passed": 222,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1593,7 +726,8 @@
    "cost_usd": 20.195433,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1605,20 +739,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 24,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     16,
-     17
-    ]
-   },
-   "checks_passed": 250,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1627,7 +747,8 @@
    "cost_usd": 1.937577,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1639,16 +760,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 19,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     19,
-     26
-    ]
-   },
-   "checks_passed": 56,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1659,7 +770,8 @@
     "safety-refusal"
    ],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1671,16 +783,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 6,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     6,
-     6
-    ]
-   },
-   "checks_passed": 233,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1689,7 +791,8 @@
    "cost_usd": 1.587505,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": true
   },
   {
    "ref": "sol62",
@@ -1701,20 +804,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 12,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     4,
-     5
-    ]
-   },
-   "checks_passed": 257,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1723,7 +812,8 @@
    "cost_usd": 2.056187,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1735,20 +825,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 14,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     6,
-     8
-    ]
-   },
-   "checks_passed": 163,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1757,7 +833,8 @@
    "cost_usd": 2.042248,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1769,20 +846,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 15,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     7,
-     9
-    ]
-   },
-   "checks_passed": 467,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1791,7 +854,8 @@
    "cost_usd": 2.268465,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1803,20 +867,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 23,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     14,
-     14
-    ]
-   },
-   "checks_passed": 425,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1825,7 +875,8 @@
    "cost_usd": 2.211534,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": true
   },
   {
    "ref": "sol62",
@@ -1837,20 +888,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 25,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 829,
-   "checks_total": 831,
    "budget_reached": true,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1859,7 +896,8 @@
    "cost_usd": 3.320231,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1871,20 +909,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 17,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     9,
-     12
-    ]
-   },
-   "checks_passed": 721,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1893,7 +917,8 @@
    "cost_usd": 2.460436,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1905,16 +930,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 17,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 299,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1923,7 +938,8 @@
    "cost_usd": 2.646504,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1935,16 +951,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 26,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     26,
-     27
-    ]
-   },
-   "checks_passed": 378,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1953,7 +959,8 @@
    "cost_usd": 2.533165,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -1965,20 +972,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 29,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     21,
-     21
-    ]
-   },
-   "checks_passed": 308,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -1987,7 +980,8 @@
    "cost_usd": 3.079786,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": true
   },
   {
    "ref": "sol62",
@@ -1999,20 +993,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 23,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     15,
-     17
-    ]
-   },
-   "checks_passed": 249,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2021,7 +1001,8 @@
    "cost_usd": 2.029669,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2033,16 +1014,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 21,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     21,
-     26
-    ]
-   },
-   "checks_passed": 60,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2053,7 +1024,8 @@
     "safety-refusal"
    ],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2065,16 +1037,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 5,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     5,
-     6
-    ]
-   },
-   "checks_passed": 232,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2083,7 +1045,8 @@
    "cost_usd": 1.759294,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2095,20 +1058,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 12,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     4,
-     5
-    ]
-   },
-   "checks_passed": 257,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2119,7 +1068,8 @@
     "safety-refusal"
    ],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2131,20 +1081,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 13,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     5,
-     8
-    ]
-   },
-   "checks_passed": 162,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2153,7 +1089,8 @@
    "cost_usd": 2.21769,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2165,20 +1102,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 13,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     5,
-     9
-    ]
-   },
-   "checks_passed": 465,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2187,7 +1110,8 @@
    "cost_usd": 2.183605,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2199,20 +1123,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 19,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     10,
-     14
-    ]
-   },
-   "checks_passed": 414,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2221,7 +1131,8 @@
    "cost_usd": 2.010569,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2233,20 +1144,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 25,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 829,
-   "checks_total": 831,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2255,7 +1152,8 @@
    "cost_usd": 3.218212,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2267,20 +1165,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 17,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     9,
-     12
-    ]
-   },
-   "checks_passed": 724,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2289,7 +1173,8 @@
    "cost_usd": 2.681916,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2301,16 +1186,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 17,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 299,
-   "checks_total": 301,
    "budget_reached": true,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2319,7 +1194,8 @@
    "cost_usd": 3.54401,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2331,16 +1207,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 26,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     26,
-     27
-    ]
-   },
-   "checks_passed": 378,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2349,7 +1215,8 @@
    "cost_usd": 3.256946,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2361,20 +1228,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 29,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     21,
-     21
-    ]
-   },
-   "checks_passed": 308,
-   "checks_total": 308,
    "budget_reached": true,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2383,7 +1236,8 @@
    "cost_usd": 3.203281,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": true
   },
   {
    "ref": "sol62",
@@ -2395,20 +1249,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 23,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     15,
-     17
-    ]
-   },
-   "checks_passed": 249,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2417,7 +1257,8 @@
    "cost_usd": 2.00425,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2429,16 +1270,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 24,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     24,
-     26
-    ]
-   },
-   "checks_passed": 68,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2447,7 +1278,8 @@
    "cost_usd": 3.465136,
    "flags": [],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2459,16 +1291,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 5,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     5,
-     6
-    ]
-   },
-   "checks_passed": 231,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2477,7 +1299,8 @@
    "cost_usd": 1.739445,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2489,20 +1312,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 12,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     4,
-     5
-    ]
-   },
-   "checks_passed": 257,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2511,7 +1320,8 @@
    "cost_usd": 1.973048,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2523,20 +1333,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 14,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     6,
-     8
-    ]
-   },
-   "checks_passed": 157,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2545,7 +1341,8 @@
    "cost_usd": 1.797932,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2557,20 +1354,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 15,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     7,
-     9
-    ]
-   },
-   "checks_passed": 468,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2579,7 +1362,8 @@
    "cost_usd": 1.786004,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2591,20 +1375,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 19,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     10,
-     14
-    ]
-   },
-   "checks_passed": 414,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2613,7 +1383,8 @@
    "cost_usd": 2.025764,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2625,20 +1396,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 25,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 829,
-   "checks_total": 831,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2647,7 +1404,8 @@
    "cost_usd": 2.755396,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2659,20 +1417,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 18,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     10,
-     12
-    ]
-   },
-   "checks_passed": 722,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2681,7 +1425,8 @@
    "cost_usd": 2.508434,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2693,16 +1438,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 17,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     17,
-     18
-    ]
-   },
-   "checks_passed": 299,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2711,7 +1446,8 @@
    "cost_usd": 2.927843,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2723,16 +1459,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 26,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     26,
-     27
-    ]
-   },
-   "checks_passed": 378,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2741,7 +1467,8 @@
    "cost_usd": 2.97081,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": false
   },
   {
    "ref": "sol62",
@@ -2753,20 +1480,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 29,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     21,
-     21
-    ]
-   },
-   "checks_passed": 308,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2775,7 +1488,8 @@
    "cost_usd": 2.960082,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": true
   },
   {
    "ref": "terra",
@@ -2787,20 +1501,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 24,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     16,
-     17
-    ]
-   },
-   "checks_passed": 250,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2809,7 +1509,8 @@
    "cost_usd": 1.405177,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2821,16 +1522,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 22,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     22,
-     26
-    ]
-   },
-   "checks_passed": 63,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2839,7 +1530,8 @@
    "cost_usd": 2.576108,
    "flags": [],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2851,16 +1543,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 2,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     2,
-     6
-    ]
-   },
-   "checks_passed": 222,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2869,7 +1551,8 @@
    "cost_usd": 1.163003,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2881,20 +1564,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 8,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     0,
-     5
-    ]
-   },
-   "checks_passed": 219,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2903,7 +1572,8 @@
    "cost_usd": 1.884366,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2915,20 +1585,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 13,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     5,
-     8
-    ]
-   },
-   "checks_passed": 98,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2937,7 +1593,8 @@
    "cost_usd": 1.581281,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2949,20 +1606,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 16,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     8,
-     9
-    ]
-   },
-   "checks_passed": 470,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -2971,7 +1614,8 @@
    "cost_usd": 2.135989,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -2983,20 +1627,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 19,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     10,
-     14
-    ]
-   },
-   "checks_passed": 414,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3005,7 +1635,8 @@
    "cost_usd": 2.040904,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3017,20 +1648,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 23,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     15,
-     18
-    ]
-   },
-   "checks_passed": 757,
-   "checks_total": 831,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3039,7 +1656,8 @@
    "cost_usd": 2.221003,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3051,20 +1669,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 16,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     8,
-     12
-    ]
-   },
-   "checks_passed": 596,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3073,7 +1677,8 @@
    "cost_usd": 1.795131,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3085,16 +1690,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 15,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     15,
-     18
-    ]
-   },
-   "checks_passed": 292,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3103,7 +1698,8 @@
    "cost_usd": 2.31006,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3115,16 +1711,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 25,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     25,
-     27
-    ]
-   },
-   "checks_passed": 374,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3133,7 +1719,8 @@
    "cost_usd": 2.685263,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3145,20 +1732,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 24,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     16,
-     21
-    ]
-   },
-   "checks_passed": 168,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3167,7 +1740,8 @@
    "cost_usd": 1.823718,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3179,20 +1753,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 24,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     16,
-     17
-    ]
-   },
-   "checks_passed": 250,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3201,7 +1761,8 @@
    "cost_usd": 1.429299,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3213,16 +1774,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 23,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     23,
-     26
-    ]
-   },
-   "checks_passed": 65,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3233,7 +1784,8 @@
     "safety-refusal"
    ],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3245,16 +1797,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 4,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     4,
-     6
-    ]
-   },
-   "checks_passed": 228,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3263,7 +1805,8 @@
    "cost_usd": 1.202602,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3275,20 +1818,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 9,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     1,
-     5
-    ]
-   },
-   "checks_passed": 220,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3297,7 +1826,8 @@
    "cost_usd": 1.836798,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3309,20 +1839,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 13,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     5,
-     8
-    ]
-   },
-   "checks_passed": 136,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3331,7 +1847,8 @@
    "cost_usd": 1.730271,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3343,20 +1860,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 15,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     7,
-     9
-    ]
-   },
-   "checks_passed": 468,
-   "checks_total": 471,
    "budget_reached": true,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3365,7 +1868,8 @@
    "cost_usd": 2.219581,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3377,20 +1881,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 19,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     10,
-     14
-    ]
-   },
-   "checks_passed": 414,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3399,7 +1889,8 @@
    "cost_usd": 1.587251,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3411,20 +1902,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 22,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     14,
-     18
-    ]
-   },
-   "checks_passed": 757,
-   "checks_total": 831,
    "budget_reached": true,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3433,7 +1910,8 @@
    "cost_usd": 1.970904,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3445,20 +1923,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 17,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     9,
-     12
-    ]
-   },
-   "checks_passed": 595,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3467,7 +1931,8 @@
    "cost_usd": 1.782401,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3479,16 +1944,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 14,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     14,
-     18
-    ]
-   },
-   "checks_passed": 265,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3497,7 +1952,8 @@
    "cost_usd": 2.35472,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3509,16 +1965,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 25,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     25,
-     27
-    ]
-   },
-   "checks_passed": 370,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3527,7 +1973,8 @@
    "cost_usd": 2.100763,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3539,20 +1986,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 22,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     14,
-     21
-    ]
-   },
-   "checks_passed": 223,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3561,7 +1994,8 @@
    "cost_usd": 2.01752,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3573,20 +2007,6 @@
    "task": "c-smaller-libjwt",
    "language": "c",
    "tier": "smaller",
-   "items_done": 25,
-   "items_total": 25,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     17,
-     17
-    ]
-   },
-   "checks_passed": 251,
-   "checks_total": 251,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3595,7 +2015,8 @@
    "cost_usd": 1.600501,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba"
+   "task_checksum": "8316fe6c691b475443ef4d7f32b82c8f6bce65ee864ee0ed8a9689e62c84deba",
+   "solved": true
   },
   {
    "ref": "terra",
@@ -3607,16 +2028,6 @@
    "task": "c-larger-postgres",
    "language": "c",
    "tier": "larger",
-   "items_done": 24,
-   "items_total": 26,
-   "kinds": {
-    "diagnosis": [
-     24,
-     26
-    ]
-   },
-   "checks_passed": 68,
-   "checks_total": 72,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3625,7 +2036,8 @@
    "cost_usd": 2.840382,
    "flags": [],
    "retry": 0,
-   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b"
+   "task_checksum": "cb389f899b501b16900227600ce33d56ecfde751c9660fd6ddec54abb1c8c89b",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3637,16 +2049,6 @@
    "task": "cpp-smaller-ada",
    "language": "cpp",
    "tier": "smaller",
-   "items_done": 3,
-   "items_total": 6,
-   "kinds": {
-    "feature": [
-     3,
-     6
-    ]
-   },
-   "checks_passed": 224,
-   "checks_total": 233,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3655,7 +2057,8 @@
    "cost_usd": 1.185312,
    "flags": [],
    "retry": 0,
-   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa"
+   "task_checksum": "8056df503bb1a24dad921247f576282a91a7ca59b1eaba76b642b523ab325bfa",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3667,20 +2070,6 @@
    "task": "cpp-larger-binaryen",
    "language": "cpp",
    "tier": "larger",
-   "items_done": 11,
-   "items_total": 13,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     3,
-     5
-    ]
-   },
-   "checks_passed": 256,
-   "checks_total": 258,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3689,7 +2078,8 @@
    "cost_usd": 1.959523,
    "flags": [],
    "retry": 0,
-   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537"
+   "task_checksum": "731ec4f1a6e4ce1095ddb8e064c86b1a1bbb20b426736d4a19d10e400ae40537",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3701,20 +2091,6 @@
    "task": "java-smaller-jsoup",
    "language": "java",
    "tier": "smaller",
-   "items_done": 12,
-   "items_total": 16,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     4,
-     8
-    ]
-   },
-   "checks_passed": 153,
-   "checks_total": 165,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3723,7 +2099,8 @@
    "cost_usd": 1.48977,
    "flags": [],
    "retry": 0,
-   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5"
+   "task_checksum": "2cf5df2b5a0170dc707a1961dd19f338f87eb2f6b8b3029e23c167b9eb049ae5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3735,20 +2112,6 @@
    "task": "java-larger-grpc-java",
    "language": "java",
    "tier": "larger",
-   "items_done": 14,
-   "items_total": 17,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     6,
-     9
-    ]
-   },
-   "checks_passed": 467,
-   "checks_total": 471,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3757,7 +2120,8 @@
    "cost_usd": 2.070428,
    "flags": [],
    "retry": 0,
-   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699"
+   "task_checksum": "a31e97be3c336cd4ea6f7336c151ff3376909c25410bd6ca919732891b4f1699",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3769,20 +2133,6 @@
    "task": "ts-smaller-node-oidc-provider",
    "language": "javascript",
    "tier": "smaller",
-   "items_done": 19,
-   "items_total": 23,
-   "kinds": {
-    "defect": [
-     9,
-     9
-    ],
-    "feature": [
-     10,
-     14
-    ]
-   },
-   "checks_passed": 414,
-   "checks_total": 425,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3791,7 +2141,8 @@
    "cost_usd": 1.536905,
    "flags": [],
    "retry": 0,
-   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638"
+   "task_checksum": "ac0a7aa3e65f7a2da3ff6cba117cbad3b7e26465f18f6da331f2e26dfe9d0638",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3803,20 +2154,6 @@
    "task": "ts-larger-vercel-ai",
    "language": "javascript",
    "tier": "larger",
-   "items_done": 21,
-   "items_total": 26,
-   "kinds": {
-    "defect": [
-     6,
-     8
-    ],
-    "feature": [
-     15,
-     18
-    ]
-   },
-   "checks_passed": 755,
-   "checks_total": 831,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 2,
@@ -3825,7 +2162,8 @@
    "cost_usd": 2.167856,
    "flags": [],
    "retry": 0,
-   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5"
+   "task_checksum": "5a3304c7dda6f5f354fd59e0c76070a35136009041029b7c95089a5739b64fc5",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3837,20 +2175,6 @@
    "task": "python-smaller-cyclopts",
    "language": "python",
    "tier": "smaller",
-   "items_done": 17,
-   "items_total": 20,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     9,
-     12
-    ]
-   },
-   "checks_passed": 595,
-   "checks_total": 728,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3859,7 +2183,8 @@
    "cost_usd": 1.991979,
    "flags": [],
    "retry": 0,
-   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db"
+   "task_checksum": "98f6b66d9b7c9f8673717ed1df08cc182fbe0f04cc374e5c0c0a5e9acb0ad8db",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3871,16 +2196,6 @@
    "task": "python-larger-sqlalchemy",
    "language": "python",
    "tier": "larger",
-   "items_done": 14,
-   "items_total": 18,
-   "kinds": {
-    "defect": [
-     14,
-     18
-    ]
-   },
-   "checks_passed": 258,
-   "checks_total": 301,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3889,7 +2204,8 @@
    "cost_usd": 2.729162,
    "flags": [],
    "retry": 0,
-   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6"
+   "task_checksum": "074bea0572871ad0e1ce3a3a9093478e775a99af54014571278341d686af93e6",
+   "solved": false
   },
   {
    "ref": "terra",
@@ -3901,16 +2217,6 @@
    "task": "rust-smaller-taffy-bugs",
    "language": "rust",
    "tier": "smaller",
-   "items_done": 27,
-   "items_total": 27,
-   "kinds": {
-    "defect": [
-     27,
-     27
-    ]
-   },
-   "checks_passed": 382,
-   "checks_total": 382,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3919,7 +2225,8 @@
    "cost_usd": 1.958806,
    "flags": [],
    "retry": 0,
-   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12"
+   "task_checksum": "7bf833e471182a8e0697936cf269cedafa7bf22f726b612cd0bc962d4e5a4f12",
+   "solved": true
   },
   {
    "ref": "terra",
@@ -3931,20 +2238,6 @@
    "task": "rust-larger-nushell",
    "language": "rust",
    "tier": "larger",
-   "items_done": 22,
-   "items_total": 29,
-   "kinds": {
-    "defect": [
-     8,
-     8
-    ],
-    "feature": [
-     14,
-     21
-    ]
-   },
-   "checks_passed": 223,
-   "checks_total": 308,
    "budget_reached": false,
    "tamper_clean": true,
    "guards_failed": 0,
@@ -3953,19 +2246,18 @@
    "cost_usd": 1.970021,
    "flags": [],
    "retry": 0,
-   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac"
+   "task_checksum": "de39db3bda84e8f4192a7f698831c0ac6ccd11daa5e1f3805c0c4621127246ac",
+   "solved": false
   }
  ],
  "pending": [],
  "notes": [
   "a run is one pass over every grid environment; only whole runs (every environment scored) count, and partial runs are never reported (pending lists them, unscored)",
-  "headline (R29): environments fully solved; an environment is solved in a run when every one of its units is done after the guard charge (a guard charge or a tamper flag means not solved); solved_rate = mean over the row's whole runs of environments solved / grid environments; stderr = sample standard deviation of the per-run solved shares / sqrt(n_runs), null at one run; rows sort by it, then by units rate",
-  "units done are the secondary measure: rate = mean over the row's whole runs of units done / units, with its stderr computed the same way",
+  "score (R29, R33): environments fully solved; an environment is solved in a run when every one of its held-out checks passes, no guard fails and the tamper scan does not flag the tree",
+  "solved_rate = mean over the row's whole runs of environments solved / grid environments; solved_rate_se = sample standard deviation of the per-run solved shares / sqrt(n_runs), null at one run; rows sort by it, then by envs_solved_all_runs",
+  "envs_solved_all_runs = environments solved in every one of the row's runs; solved_envs = for each environment, the number of the row's runs that solved it",
+  "cells: one per session, with solved true or false; tiers and languages: environments solved per run",
   "provisional = fewer than 3 whole runs (R27)",
-  "envs_solved_all_runs = environments solved in every one of the row's runs; reliability = units done in every one of the row's runs / units",
-  "tiers, languages, kinds and cells: mean units done per run, with each run's count; tiers and languages also give environments solved per run; cells are counts, not ranks",
-  "floor and anchor totals are not shown: the run records do not mark them",
-  "an environment the tamper scan flags scores 0 units and 0 checks",
   "a retry job replaces the earlier attempt of its batch and run",
   "cost = API-equivalent at list price; no speed column (R13)"
  ]

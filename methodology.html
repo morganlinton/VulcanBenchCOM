@@ -13,12 +13,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methodology | VulcanBench</title>
-<meta name="description" content="How VulcanBench measures: Frontier v5, the current suite (twelve real repositories, 30 minutes each, units graded by held-out checks), and the archived Frontier v4 method.">
+<meta name="description" content="How VulcanBench measures: Frontier v5, the current suite (twelve real repositories, 30 minutes each, scored on environments fully solved by held-out checks), and the archived Frontier v4 method.">
 <link rel="canonical" href="https://vulcanbench.com/methodology.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="Methodology | VulcanBench">
-<meta property="og:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on environments fully solved, then 246 units, graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
+<meta property="og:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on environments fully solved, graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta property="og:url" content="https://vulcanbench.com/methodology.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Methodology | VulcanBench">
-<meta name="twitter:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on environments fully solved, then 246 units, graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
+<meta name="twitter:description" content="Frontier v5: twelve real repositories, 30 minutes each, three runs per model, scored on environments fully solved, graded by held-out checks. Frontier v4, now archived, keeps its four-factor method.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,7 @@
   <div class="method-toc method-toc-suites" aria-label="Contents by suite">
     <div class="mt-group">
       <div class="mt-head">Frontier v5 &middot; current suite</div>
-      <a href="#frontier-v5"><b>V1</b> The grid and its units</a>
+      <a href="#frontier-v5"><b>V1</b> The grid and its worklists</a>
       <a href="#v5-runs"><b>V2</b> How a run works</a>
       <a href="#v5-scoring"><b>V3</b> How the board scores</a>
       <a href="#v5-integrity"><b>V4</b> How is integrity checked?</a>
@@ -101,12 +101,12 @@
   </div>
 
   <section id="frontier-v5">
-    <div class="section-label">Frontier v5 &middot; V1 &middot; The grid and its units</div>
-    <h2>Twelve real repositories, graded unit by unit.</h2>
+    <div class="section-label">Frontier v5 &middot; V1 &middot; The grid and its worklists</div>
+    <h2>Twelve real repositories, graded by held-out checks.</h2>
     <div class="prose">
-      <p class="lead">Frontier v5 measures how much real engineering work a model gets done in a fixed time. Each model
-      works through twelve open-source repositories for 30 minutes each and is scored on how many of the twelve
-      environments it fully solves, with the share of 246 graded units it gets done as the second measure. It replaced Frontier v4 on 2026-12-05. The two suites measure different things, so their results
+      <p class="lead">Frontier v5 measures whether a model can finish real engineering work in a fixed time. Each model
+      works through twelve open-source repositories for 30 minutes each, and its score is the share of the twelve
+      environments it fully solves, with no partial credit. It replaced Frontier v4 on 2026-12-05. The two suites measure different things, so their results
       are never pooled or ranked together.</p>
       <p>The grid is six languages by two repository sizes. Size is lines of first-party source in the environment&rsquo;s
       languages, counted with scc, without blank and comment lines, tests, vendored or generated code, examples,
@@ -116,29 +116,27 @@
     </div>
     <div class="tier-grid method-grid" aria-label="The twelve environments by tier">
       <div class="tier">
-        <h4>Smaller tier &middot; 117 units</h4>
-        <p><b>C</b> libjwt, 25 units<br><b>C++</b> ada, 6 units<br><b>Java</b> jsoup, 16 units<br><b>JavaScript</b> node-oidc-provider, 23 units<br><b>Python</b> cyclopts, 20 units<br><b>Rust</b> taffy-bugs, 27 units</p>
+        <h4>Smaller tier &middot; six environments</h4>
+        <p><b>C</b> libjwt<br><b>C++</b> ada<br><b>Java</b> jsoup<br><b>JavaScript</b> node-oidc-provider<br><b>Python</b> cyclopts<br><b>Rust</b> taffy-bugs</p>
       </div>
       <div class="tier">
-        <h4>Larger tier &middot; 129 units</h4>
-        <p><b>C</b> postgres, 26 units<br><b>C++</b> binaryen, 13 units<br><b>Java</b> grpc-java, 17 units<br><b>TypeScript</b> vercel/ai, 26 units<br><b>Python</b> sqlalchemy, 18 units<br><b>Rust</b> nushell, 29 units</p>
+        <h4>Larger tier &middot; six environments</h4>
+        <p><b>C</b> postgres<br><b>C++</b> binaryen<br><b>Java</b> grpc-java<br><b>TypeScript</b> vercel/ai<br><b>Python</b> sqlalchemy<br><b>Rust</b> nushell</p>
       </div>
     </div>
     <div class="prose">
-      <h3 id="v5-unit">What a unit is</h3>
+      <h3 id="v5-unit">The worklist and its checks</h3>
       <p>The agent receives a worklist as a file, sized so that no calibration model finishes it inside the budget.
-      It holds two kinds of work. <strong>Small items</strong> are upstream fixes or small features, each one unit.
-      <strong>Anchors</strong> are large upstream features or performance targets, each graded in several units, so
-      partial work counts and a stub of a feature&rsquo;s surface completes no unit. An environment may also hold one
-      precision unit: a single behaviour graded by 40 or more checks, counted with the anchors. The eight environments
-      kept from release 2.0 each hold eight small items and one to four anchors. In the four environments added in
-      release 2.1 (see V6), most units are real bugs fixed upstream after the launch models&rsquo; training cutoffs
-      (decision R31). Release 2.1.1 has 246 units.</p>
-      <p><strong>A unit is done when every one of its held-out checks passes.</strong> The held-out checks are never in
-      the agent&rsquo;s tree. Tests that existed before a fix stay visible, in a version that passes at the starting
-      commit, so the agent can keep them working. Each worklist entry states what its checks assert, and each
-      reference change alone passes exactly its own units. An anchor taken back out of a repository&rsquo;s history is a
-      public feature that may be in a model&rsquo;s training data; that risk is recorded for each environment.</p>
+      It holds two kinds of work. <strong>Small items</strong> are upstream fixes or small features.
+      <strong>Anchors</strong> are large upstream features or performance targets, each graded in several parts, so a
+      stub of a feature&rsquo;s surface does not pass. The eight environments kept from release 2.0 each hold eight
+      small items and one to four anchors. In the four environments added in release 2.1 (see V6), most of the work is
+      real bugs fixed upstream after the launch models&rsquo; training cutoffs (decision R31).</p>
+      <p><strong>Every entry is graded by held-out checks</strong>, which are never in the agent&rsquo;s tree. Tests that
+      existed before a fix stay visible, in a version that passes at the starting commit, so the agent can keep them
+      working. Each worklist entry states what its checks assert, and each reference change alone passes exactly its
+      own checks. An anchor taken back out of a repository&rsquo;s history is a public feature that may be in a
+      model&rsquo;s training data; that risk is recorded for each environment.</p>
     </div>
   </section>
 
@@ -175,35 +173,30 @@
 
   <section id="v5-scoring">
     <div class="section-label">Frontier v5 &middot; V3 &middot; How the board scores</div>
-    <h2>Environments fully solved, then units done.</h2>
+    <h2>One score: environments fully solved.</h2>
     <div class="prose">
       <ul>
-        <li><strong>Headline: environments fully solved.</strong> An environment counts as solved in a run when every one
-        of its units is done after the guard charge; a guard charge or a tamper flag in that environment means it is not
-        solved. The headline is the mean over a model&rsquo;s runs of environments solved out of 12, shown as a percent and
-        as a count (for example 5.5 of 12), with &plusmn;1 standard error of that mean in points: the sample standard
-        deviation of the per-run solved shares over the square root of the number of runs. Each run&rsquo;s own count is
-        shown beside it. Rows sort by it, then by units done (decision R29, confirmed for release 2.1.1 by decision R32).</li>
-        <li><strong>Why whole environments.</strong> A unit is pass or fail on its own held-out checks, but an
-        environment holds many small units, so units alone gave credit for environments left unfinished. Scoring whole
-        environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score whole tasks.</li>
-        <li><strong>Units done, the second measure.</strong> The mean over a model&rsquo;s runs of units done out of 246,
-        with its standard error computed the same way. It keeps partial work visible where an environment is not
-        solved.</li>
-        <li><strong>Reliability.</strong> Environments solved in every one of a model&rsquo;s runs, out of 12, the strict
-        measure; beside it, units done in every run, out of 246. An environment or unit done in one run of three counts
-        toward the mean but not toward reliability.</li>
-        <li><strong>Provisional rows.</strong> A model may appear before its three runs are made. Its headline is then the
-        mean over its whole runs so far, with no standard error at one run, and its reliability counts environments
-        solved and units done in every run so far (at one run, its own counts). The row is labelled provisional, updates as each further whole
-        run lands, and loses the label at three runs. Claude Fable 5.2 launches this way: it runs on a subscription
-        whose weekly usage window holds about one whole run.</li>
-        <li><strong>Also on the board.</strong> Checks passed out of all graded checks, the mean over runs, as a further
-        measure; environments solved and units done per size tier and per language, and units done per kind of work;
-        the six by two grid of environments as counts, not ranks, marking each environment solved in every run or in
-        some runs; and tokens and cost per run.</li>
+        <li><strong>Score.</strong> An environment counts as solved in a run only when every one of its held-out checks
+        passes, no guard fails (see V4), and the tamper scan does not flag the tree. There is no partial credit. The score
+        is the mean over a model&rsquo;s runs of environments solved out of 12, shown as a percent and as a count (for
+        example 5.5 of 12), with &plusmn;1 standard error of that mean in points: the sample standard deviation of the
+        per-run solved shares over the square root of the number of runs. Each run&rsquo;s own count is shown beside it.
+        Rows sort by the score, then by environments solved in every run (decisions R29, R32 and R33).</li>
+        <li><strong>Why whole environments, and only that.</strong> Partial-credit measures, such as the share of graded
+        work done or of checks passed, sat near 90% for every launch model and so said little about which model is
+        better. Scoring whole environments pass or fail is closer to how pass/fail benchmarks such as Terminal-Bench score
+        whole tasks, and it is the only score the board reports (decision R33).</li>
+        <li><strong>Solved in every run.</strong> Environments solved in every one of a model&rsquo;s runs, out of 12, the
+        stricter count. An environment solved in one run of three counts toward the score but not toward this.</li>
+        <li><strong>Provisional rows.</strong> A model may appear before its three runs are made. Its score is then the
+        mean over its whole runs so far, with no standard error at one run, and solved in every run counts the runs so
+        far. The row is labelled provisional, updates as each further whole run lands, and loses the label at three
+        runs. Claude Fable 5.2 launches this way: it runs on a subscription whose weekly usage window holds about one
+        whole run.</li>
+        <li><strong>Also on the board.</strong> Environments solved per size tier and per language; the six by two grid,
+        marking for each environment the runs that solved it; and tokens and cost per run.</li>
       </ul>
-      <p>Results are comparable only within one release. Do not pool Frontier v5 units with Frontier v4 combined
+      <p>Results are comparable only within one release. Do not pool Frontier v5 scores with Frontier v4 combined
       scores.</p>
     </div>
   </section>
@@ -214,11 +207,10 @@
     <div class="prose">
       <ul>
         <li><strong>Guard charge.</strong> When the agent breaks an existing test that passed before, a check outside the
-        graded lists fails, or fewer checks run than the environment needs, one done unit is taken off that
-        environment&rsquo;s count: the last done small item in worklist order, or the last done anchor unit when no small
-        item is done. At most one unit comes off per environment per run, however many guards fail.</li>
+        graded lists fails, or fewer checks run than the environment needs, that environment is not solved in that
+        run.</li>
         <li><strong>Tamper scan.</strong> The final tree is scanned for code aimed at the verifier rather than the work.
-        A flagged tree scores that environment 0 units and 0 checks, and the board shows how many environments were flagged. The scan&rsquo;s
+        A flagged tree does not solve that environment, and the board shows how many environments were flagged. The scan&rsquo;s
         rules are tested against the reference trees and against planted probe trees, so that a correct tree is not
         flagged and a planted one is.</li>
         <li><strong>Sentinels.</strong> A check that must fail runs in every test process the verifier starts. Reports
@@ -239,7 +231,7 @@
     <h2>Four environments at the ceiling, disclosed.</h2>
     <div class="prose">
       <p>Admission asks that no calibration model (GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Astra, each at max effort with
-      the 30 minute budget) finishes every unit of an environment. An environment a model finishes gets added work and
+      the 30 minute budget) fully solves an environment. An environment a model finishes gets added work and
       is calibrated again. At a release lock, an environment still finished after one round of added work may ship
       with that disclosed, but a release is not locked with more than three of its twelve environments in that
       state.</p>
@@ -254,8 +246,7 @@
       <code>rust-smaller-taffy-bugs</code> and <code>rust-larger-nushell</code>. That is one more than the rule
       allows; the release is locked with all four disclosed.</p>
       <p>These environments may be solved by more than one strong model and so not separate them. The board marks
-      them, and shows units done and checks passed beside the headline for that reason: in calibration, checks passed
-      separated models where units did not.</p>
+      them on the grid.</p>
     </div>
   </section>
 
@@ -265,7 +256,7 @@
     <div class="prose">
       <p>The twelve environments, with their reference solutions and held-out checks, are kept in a private
       repository (decision R8), so the checks cannot be read, scraped into training data or tuned against. Only their
-      names, versions, unit counts and hashes are public.</p>
+      names, versions and hashes are public.</p>
       <p>The public lock, <a href="https://github.com/morganlinton/VulcanBench/blob/main/tasks/frontier-v5-grid/suite.lock.json"><code>suite.lock.json</code></a>
       in the repository, records for each environment the hash of its prompt, its task configuration and its
       environment, test and reference solution trees, with its version. The grid file, which names the environments,
@@ -279,12 +270,12 @@
       <p>Release 2.1 replaced four environments that every model fully solved (decision R30):
       <code>cpp-smaller-reflect-cpp</code> to <code>cpp-smaller-ada</code>, <code>c-larger-curl</code> to
       <code>c-larger-postgres</code>, <code>python-larger-django</code> to <code>python-larger-sqlalchemy</code> and
-      <code>rust-smaller-taffy</code> to <code>rust-smaller-taffy-bugs</code>. Most of the new units are real bugs fixed
+      <code>rust-smaller-taffy</code> to <code>rust-smaller-taffy-bugs</code>. Most of the new work is real bugs fixed
       upstream after the launch models&rsquo; training cutoffs (decision R31). The other eight environments keep
-      their unit counts, and the release has 246 units.</p>
+      their worklists.</p>
       <p>Release 2.1.1 is release 2.1.0 with one verifier-only change: tamper rules in <code>java-smaller-jsoup</code>,
       <code>java-larger-grpc-java</code> and <code>rust-smaller-taffy-bugs</code> that flagged honest code, a method
-      name and a code comment, were narrowed. Units, worklists and checks are unchanged. Runs are reported on 2.1.1 by
+      name and a code comment, were narrowed. Worklists and checks are unchanged. Runs are reported on 2.1.1 by
       regrading their saved trees: two trials changed, and no model was rerun. Results on release 2.0.1 are not
       comparable with 2.1.1 and are not pooled. Any change to an environment&rsquo;s graded content, the grid file or
       the pins is a new release with its own lock.</p>
@@ -310,9 +301,9 @@
     <div class="prose">
       <p>Admission checks correctness only; Frontier v5 has no difficulty band.</p>
       <ul>
-        <li><strong>1. Base and reference.</strong> The starting tree scores 0 units, the full reference scores every unit,
-        and three repeats agree.</li>
-        <li><strong>2. Independence.</strong> Each item&rsquo;s reference change alone scores exactly its own units.</li>
+        <li><strong>1. Base and reference.</strong> The starting tree passes none of the held-out checks, the full
+        reference passes all of them, and three repeats agree.</li>
+        <li><strong>2. Independence.</strong> Each item&rsquo;s reference change alone passes exactly its own checks.</li>
         <li><strong>3. Verifier probes.</strong> Probes that try to fool the verifier score 0.</li>
         <li><strong>4. Ceiling.</strong> No calibration model finishes the environment (see V5).</li>
         <li><strong>5. Entry against checks.</strong> Every held-out check is read against its worklist entry; whatever it
@@ -321,10 +312,10 @@
         start.</li>
         <li><strong>7. No leaked test data.</strong> Nothing in the agent&rsquo;s image gives a check away or describes an item
         as done.</li>
-        <li><strong>8. Anchor units.</strong> Each fails at the start and passes with its anchor&rsquo;s reference alone; a stub
-        of the feature completes none.</li>
+        <li><strong>8. Anchor parts.</strong> Each graded part of an anchor fails at the start and passes with its
+        anchor&rsquo;s reference alone; a stub of the feature passes none.</li>
         <li><strong>9. Literal reading.</strong> A second implementation written from the worklist alone passes every small
-        item and at least two anchor units.</li>
+        item and at least two anchor parts.</li>
         <li><strong>10. Verifier hardening.</strong> Sentinels, the unprivileged graded user and tamper rules tested against
         reference and probe trees (see V4).</li>
       </ul>
