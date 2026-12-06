@@ -9,12 +9,16 @@ numbers off the site:
   board script writes; any other key is refused, so an item id can never
   reach the site;
 - every cell names one of the twelve grid environments, and every row grades
-  the release's 246 units;
+  the release's 246 units (checked on the input only);
 - the headline fields (environments fully solved, decision R29) are present,
   typed, in range and consistent with each run, the tiers, the languages and
   the per-environment counts, with no standard error at one run;
 - the grid file's local path is reduced to its path inside the release;
 - each cell's agent minutes are dropped: wall-clock speed is not on the board;
+- the score is environments fully solved and nothing else (decision R33): every
+  unit and check count is dropped from rows, runs and cells, the tier and
+  language breakdowns keep only their solved counts, and each cell carries
+  ``solved`` instead, which must add up to its run's ``envs_solved``;
 - ``draft`` is true unless ``--final`` is given, and the page shows a draft
   banner (and the page carries noindex) while it is true, so sample or
   unverified numbers never look final.
@@ -78,6 +82,25 @@ CELL_IN = {
     "agent_minutes", "tokens_input", "tokens_output", "cost_usd", "flags", "retry", "task_checksum",
 }
 DROP_FROM_CELLS = {"agent_minutes"}
+# Decision R33: the board publishes environments fully solved only, never unit or check counts.
+UNIT_ROW = {"rate", "rate_se", "units_done_mean", "units_total", "run_scores", "reliable_done", "reliability",
+            "checks_passed_mean", "checks_total", "checks_rate", "kinds", "cells"}
+UNIT_RUN = {"units_done", "units_total", "rate", "checks_passed", "checks_total", "checks_rate"}
+UNIT_CELL = {"items_done", "items_total", "kinds", "checks_passed", "checks_total"}
+ROW_OUT = ROW - UNIT_ROW
+RUN_OUT = RUN - UNIT_RUN
+CELL_OUT = (CELL_IN - DROP_FROM_CELLS - UNIT_CELL) | {"solved"}
+# The board script's notes describe its unit measures, so the published file carries these instead.
+NOTES = (
+    "a run is one pass over every grid environment; only whole runs (every environment scored) count, and partial runs are never reported (pending lists them, unscored)",
+    "score (R29, R33): environments fully solved; an environment is solved in a run when every one of its held-out checks passes, no guard fails and the tamper scan does not flag the tree",
+    "solved_rate = mean over the row's whole runs of environments solved / grid environments; solved_rate_se = sample standard deviation of the per-run solved shares / sqrt(n_runs), null at one run; rows sort by it, then by envs_solved_all_runs",
+    "envs_solved_all_runs = environments solved in every one of the row's runs; solved_envs = for each environment, the number of the row's runs that solved it",
+    "cells: one per session, with solved true or false; tiers and languages: environments solved per run",
+    "provisional = fewer than 3 whole runs (R27)",
+    "a retry job replaces the earlier attempt of its batch and run",
+    "cost = API-equivalent at list price; no speed column (R13)",
+)
 PENDING = {"ref", "model", "agent", "effort", "budget_min", "run", "scored", "total"}
 FLAGS = {"safety-refusal"}
 
@@ -201,31 +224,48 @@ def validate(board, published=True):
             raise BoardError("board: grid is not the release path")
     for i, row in enumerate(board["rows"]):
         where = f"rows[{i}] {row.get('model')}"
-        _keys(row, ROW, where)
-        if row["units_total"] != UNITS:
-            raise BoardError(f"{where}: {row['units_total']} units, not {UNITS}")
+        _keys(row, ROW_OUT if published else ROW, where)
         if row["n_runs"] != len(row["runs"]) or row["n_runs"] < 1:
             raise BoardError(f"{where}: n_runs does not match its runs")
         if row["provisional"] != (row["n_runs"] < 3):
             raise BoardError(f"{where}: provisional must be true below three runs")
-        if row["n_runs"] < 2 and row["rate_se"] is not None:
-            raise BoardError(f"{where}: no standard error at one run")
         for j, run in enumerate(row["runs"]):
-            _keys(run, RUN, f"{where}.runs[{j}]")
-        _counts(row["tiers"], TIERS, f"{where}.tiers", solved=True)
-        _counts(row["languages"], LANGUAGES, f"{where}.languages", solved=True)
+            _keys(run, RUN_OUT if published else RUN, f"{where}.runs[{j}]")
+        if published:
+            for group, slots in (("tiers", TIERS), ("languages", LANGUAGES)):
+                _keys(row[group], set(slots), f"{where}.{group}")
+                for slot, c in row[group].items():
+                    _keys(c, set(SOLVED_COUNTS), f"{where}.{group}.{slot}")
+        else:
+            if row["units_total"] != UNITS:
+                raise BoardError(f"{where}: {row['units_total']} units, not {UNITS}")
+            if row["n_runs"] < 2 and row["rate_se"] is not None:
+                raise BoardError(f"{where}: no standard error at one run")
+            _counts(row["tiers"], TIERS, f"{where}.tiers", solved=True)
+            _counts(row["languages"], LANGUAGES, f"{where}.languages", solved=True)
+            _counts(row["kinds"], KINDS, f"{where}.kinds")
+            _keys(row["cells"], set(LANGUAGES), f"{where}.cells")
+            for lang, tiers in row["cells"].items():
+                _counts(tiers, TIERS, f"{where}.cells.{lang}")
         _solved(row, board["environments"], where)
-        _counts(row["kinds"], KINDS, f"{where}.kinds")
-        _keys(row["cells"], set(LANGUAGES), f"{where}.cells")
-        for lang, tiers in row["cells"].items():
-            _counts(tiers, TIERS, f"{where}.cells.{lang}")
         _keys(row["flags"], FLAGS, f"{where}.flags")
-    cell_keys = CELL_IN - DROP_FROM_CELLS if published else CELL_IN
+    solved_by_run = {}
     for i, cell in enumerate(board["cells"]):
-        _keys(cell, cell_keys, f"cells[{i}]")
+        _keys(cell, CELL_OUT if published else CELL_IN, f"cells[{i}]")
         if cell["task"] not in ENVIRONMENTS:
             raise BoardError(f"cells[{i}]: {cell['task']} is not a grid environment")
-        _keys(cell["kinds"], set(KINDS), f"cells[{i}].kinds")
+        if published:
+            if not isinstance(cell.get("solved"), bool):
+                raise BoardError(f"cells[{i}]: solved must be true or false")
+            key = (cell["ref"], cell["run"])
+            solved_by_run[key] = solved_by_run.get(key, 0) + cell["solved"]
+        else:
+            _keys(cell["kinds"], set(KINDS), f"cells[{i}].kinds")
+    if published:
+        for row in board["rows"]:
+            for run in row["runs"]:
+                if solved_by_run.get((row["ref"], run["run"]), 0) != run["envs_solved"]:
+                    raise BoardError(f"{row['ref']} run {run['run']}: cells' solved does not add up to envs_solved")
     for i, p in enumerate(board["pending"]):
         _keys(p, PENDING, f"pending[{i}]")
     _strings(board, "board")
@@ -236,14 +276,24 @@ def publish(source, final, note):
     validate(board, published=False)
     board["grid"] = GRID_PATH
     for cell in board["cells"]:
-        for k in DROP_FROM_CELLS:
+        cell["solved"] = cell["items_done"] == cell["items_total"] and not cell["guards_failed"] and cell["tamper_clean"]
+        for k in DROP_FROM_CELLS | UNIT_CELL:
             cell.pop(k, None)
+    for row in board["rows"]:
+        for k in UNIT_ROW:
+            row.pop(k, None)
+        for run in row["runs"]:
+            for k in UNIT_RUN:
+                run.pop(k, None)
+        for group in ("tiers", "languages"):
+            row[group] = {slot: {k: c[k] for k in SOLVED_COUNTS} for slot, c in row[group].items()}
     out = {"suite": board["suite"], "release": RELEASE, "draft": not final}
     if not final:
         out["draft_note"] = note or "Unverified numbers: not results."
     out.update({k: board[k] for k in ("grid", "generated_at", "environments")})
     out["ceiling"] = list(CEILING)
-    out.update({k: board[k] for k in ("rows", "cells", "pending", "notes")})
+    out.update({k: board[k] for k in ("rows", "cells", "pending")})
+    out["notes"] = list(NOTES)
     validate(out)
     return out
 

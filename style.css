@@ -1142,9 +1142,5 @@ figure.v5chart figcaption span { display: block; font-family: var(--mono); font-
 .v5legend span { display: inline-flex; align-items: center; gap: 6px; }
 .v5legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
 .v5legend i.hatched { border: 1.5px solid var(--faint); background: repeating-linear-gradient(45deg, rgba(111, 106, 98, 0.75) 0 3px, rgba(111, 106, 98, 0.2) 3px 6px); }
-.v5seg { display: inline-flex; margin-top: 12px; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
-.v5seg button { font-family: var(--display); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; padding: 7px 12px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
-.v5seg button + button { border-left: 1.5px solid var(--ink); }
-.v5seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .v5pareto { margin-top: 12px; padding: 12px 8px 6px; border: 1px solid rgba(28, 26, 23, 0.14); border-radius: 8px; background: #fff; }
 .v5pareto svg { display: block; max-width: 100%; }
