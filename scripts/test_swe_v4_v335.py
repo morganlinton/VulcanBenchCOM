@@ -237,7 +237,7 @@ class ErgoPageTests(unittest.TestCase):
         self.assertIn("intent/post?text=Amazon%20Ergo%201.0%20on%20VulcanBench%20Frontier%20v4", self.page_html)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)
-        self.assertNotIn("traces", self.page_html.lower().replace("trace.jsonl", ""))  # no public traces repository for this column yet
+        self.assertEqual(self.page_html.count("https://github.com/morganlinton/vulcanbench-amazon-ergo-traces"), 2)  # resource tile and withheld note
         for target in ("https://github.com/morganlinton/VulcanBench", "https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md",
                        "https://github.com/morganlinton/VulcanBench/blob/main/harness/agent/kiro_cli.py",
                        "https://github.com/morganlinton/VulcanBench/blob/main/docs/judging/maintenance-v3-operations.md"):
@@ -332,6 +332,7 @@ class ErgoSiteTests(unittest.TestCase):
         markup = MODEL_PAGE.read_text()
         self.assertIn('href="../benchmarks/swe-v4-amazon-ergo-v335.html"', markup)
         self.assertIn(f'<link rel="canonical" href="{MODEL_URL}">', markup)
+        self.assertIn('href="https://github.com/morganlinton/vulcanbench-amazon-ergo-traces"', markup)
         for value in ("85.11", "70.31", "77.86", "14 of 23", "64th of 101", "1,637.3", "first Amazon model"):
             self.assertIn(value, plain(markup), value)
 
