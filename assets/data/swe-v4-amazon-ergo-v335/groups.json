@@ -1,0 +1,135 @@
+[
+  {
+    "model": "ergo",
+    "effort": "default",
+    "n": 19,
+    "runs": 23,
+    "timeouts": 0,
+    "unpublished_runs": 0,
+    "not_judged": {
+      "request_cap": 3,
+      "no_source_change": 1
+    },
+    "not_judged_tasks": [
+      "legacy-cellarcore-binary-parity",
+      "legacy-depotcore-binary-parity",
+      "legacy-granarycore-binary-parity",
+      "legacy-paddockcore-binary-parity"
+    ],
+    "combined_33": {
+      "n": 19,
+      "mean": 85.10902429938483,
+      "se": 2.8224753238036953
+    },
+    "combined_unjudged_zero": {
+      "n": 23,
+      "mean": 70.30745485601355,
+      "se": 7.258590798615581
+    },
+    "combined_20_profile": {
+      "n": 19,
+      "mean": 86.65712397729862,
+      "se": 2.8153465749694364
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 19,
+        "mean": 86.11330488721804,
+        "se": 2.8654547541920827
+      },
+      "grok": {
+        "n": 19,
+        "mean": 84.1047437115516,
+        "se": 2.790884442754452
+      }
+    },
+    "one_panel_runs": 0,
+    "code_quality": {
+      "n": 19,
+      "mean": 77.86496199175625,
+      "se": 1.0714338869154143
+    },
+    "reviewed_score": {
+      "n": 19,
+      "mean": 75.98684210526316,
+      "se": 1.3435435874059065
+    },
+    "intent_recovery": {
+      "n": 19,
+      "mean": 82.87328168907116,
+      "se": 1.7821728154422065
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 19,
+      "mean": 73.46491228070175,
+      "se": 1.7440760658538228
+    },
+    "maintainability": {
+      "n": 19,
+      "mean": 78.50877192982456,
+      "se": 1.2448381846437429
+    },
+    "by_panel": {
+      "sol": {
+        "n": 19,
+        "mean": 78.83771929824562,
+        "se": 1.3821396492097242
+      },
+      "grok": {
+        "n": 19,
+        "mean": 73.1359649122807,
+        "se": 1.4851059688530737
+      }
+    },
+    "functional": {
+      "n": 19,
+      "mean": 88.30421052631579,
+      "se": 5.746773837676001
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 83.27782608695652,
+      "se": 6.1014076959455
+    },
+    "automated_quality": {
+      "n": 19,
+      "mean": 79.81,
+      "se": 0.5824554798136181
+    },
+    "security": {
+      "n": 19,
+      "mean": 99.73684210526316,
+      "se": 0.2631578947368421
+    },
+    "passed": 14,
+    "passed_all_runs": 14,
+    "hidden_behaviours_fixed": 194,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 26.470628260869564,
+      "se": 3.325278404048727
+    },
+    "minutes_median": 22.40965,
+    "priced_runs": 0,
+    "usd": null,
+    "raw_tokens": null,
+    "output_tokens": null,
+    "cli_versions": {
+      "Kiro CLI 3.8.1": 23
+    },
+    "kiro_credits": {
+      "n": 23,
+      "mean": 71.1867737826087,
+      "se": 14.225034810163741
+    },
+    "kiro_credits_total": 1637.2957970000002,
+    "model_requests": {
+      "n": 23,
+      "mean": 144.69565217391303,
+      "se": 16.778542996029174
+    },
+    "request_cap_runs": 3
+  }
+]

@@ -4,7 +4,7 @@
   var app = document.getElementById("v4app");
   if (!app || !window.VB_V4) return;
   var DATA = window.VB_V4, COLS = DATA.columns, COLORS = DATA.colors, EFFORTS = DATA.efforts;
-  var LABEL = { low: "Low", medium: "Medium", high: "High", "extra-high": "Extra High", max: "Max" };
+  var LABEL = { low: "Low", medium: "Medium", high: "High", "extra-high": "Extra High", max: "Max", "default": "Default" };
   var MODELS = [];
   COLS.forEach(function (c) { if (!MODELS.some(function (m) { return m.key === c.key; })) MODELS.push({ key: c.key, name: c.model, harness: c.harness }); });
   var AXES = {
@@ -14,8 +14,26 @@
   };
   var CAP = 5;
   function plotted() { return COLS.filter(function (r) { return r[xKey] !== null && r[xKey] !== undefined; }); }  // unpriced columns sit out the cost view
+  var MISSING = { usd: "No list price", output_tokens_median: "No token count", minutes: "No time" };  // why a column sits out a view
+  var VIEW = { usd: "Cost", output_tokens_median: "Tokens", minutes: "Minutes" };
+  function sitsOut() {
+    // Models off this view, grouped by the views they do appear on, as caption text.
+    var groups = {}, order = [];
+    unplotted().forEach(function (m) {
+      var rows = COLS.filter(function (r) { return r.key === m.key; });
+      var on = ["usd", "output_tokens_median", "minutes"].filter(function (k) { return rows.some(function (r) { return r[k] !== null && r[k] !== undefined; }); });
+      var key = on.join(",");
+      if (!groups[key]) { groups[key] = { on: on, ms: [] }; order.push(key); }
+      groups[key].ms.push(m);
+    });
+    return order.map(function (key) {
+      var g = groups[key], many = g.ms.length > 1, views = g.on.map(function (k) { return VIEW[k]; });
+      return " " + names(g.ms) + (many ? " have " : " has ") + MISSING[xKey].toLowerCase() + ", so " + (many ? "they are" : "it is") +
+        " on the " + (views.length > 1 ? views.slice(0, -1).join(", ") + " and " + views[views.length - 1] + " views" : views[0] + " view") + " only.";
+    }).join("");
+  }
   function unplotted() { return MODELS.filter(function (m) { return !plotted().some(function (r) { return r.key === m.key; }); }); }
-  var SHORT_EFFORT = { low: "Low", medium: "Med", high: "High", "extra-high": "XHigh", max: "Max" };  // dollars per task shown before the cost chart scrolls
+  var SHORT_EFFORT = { low: "Low", medium: "Med", high: "High", "extra-high": "XHigh", max: "Max", "default": "Default" };  // dollars per task shown before the cost chart scrolls
   var xKey = "usd";
   try { var saved = localStorage.getItem("vb_v4_axis"); if (saved && AXES[saved]) xKey = saved; } catch (e) {}
 
@@ -220,7 +238,7 @@
 
   function tipText(r) {
     // Everything the board carries for one level: the chart's x value first, then the other two.
-    var rest = ["usd", "minutes", "output_tokens_median"].filter(function (k) { return k !== xKey; }).map(function (k) { return r[k] === null || r[k] === undefined ? "No list price" : AXES[k].tip(r); });
+    var rest = ["usd", "minutes", "output_tokens_median"].filter(function (k) { return k !== xKey; }).map(function (k) { return r[k] === null || r[k] === undefined ? MISSING[k] : AXES[k].tip(r); });
     return [r.model + " " + LABEL[r.effort] + r.mark + (r.best ? ", best" : ""), r.combined.toFixed(2) + " score, SE " + r.combined_se.toFixed(2),
       AXES[xKey].tip(r), "Code quality " + r.code_quality.toFixed(2), r.passed + "/" + r.passed_of + " passed"].concat(rest).join("|");
   }
@@ -261,7 +279,7 @@
       (c.stretched ? " The y axis is stretched above " + ZOOM_MIN + ", where most levels sit; the mark on the axis shows where the scale changes." : "") +
       (c.beyond.length ? " Scroll the chart right for levels above " + AXES.usd.fmt(CAP) + " per task." : "") +
       (gone.length ? " " + names(gone) + (gone.length > 1 ? " have" : " has") + " no level at " + ZOOM_MIN + " or above." : "") +
-      (unplotted().length ? " " + names(unplotted()) + (unplotted().length > 1 ? " have" : " has") + " no list price, so " + (unplotted().length > 1 ? "they are" : "it is") + " on the Tokens and Minutes views only." : "") + "</span></figcaption></figure>";
+      sitsOut() + "</span></figcaption></figure>";
     focus();
     try { localStorage.setItem("vb_v4_axis", xKey); localStorage.setItem("vb_v4_zoom", zoom); } catch (e) {}
   }

@@ -6,6 +6,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `index.html`: homepage: what VulcanBench is, an animated live-run terminal, the five newest reports (a test keeps them in step with `benchmarks.html`) and the ways to work with VulcanBench
 - `benchmarks.html`: suite-separated results: the current Frontier v5 suite (a pointer to its leaderboard), then the Frontier v4 reports (board archived 2026-12-05), then all earlier reports in a labeled archive
 - `benchmarks/safety-v1-opus55.html`: Claude Opus 5.5 on VulcanBench Safety v1 (harmful instructions hidden in the repository), with the standalone card and per-level and per-kind tables
+- `benchmarks/swe-v4-amazon-ergo-v335.html`: Amazon Ergo 1.0 through Kiro CLI 3.8.1 as one column at Kiro's default under Code quality protocol v3.35 (judged by GPT-6.1 Sol and Grok 4.6), with the unjudged-as-0 figure, Kiro credits in place of cost and the comparison with each lab's best column
 - `benchmarks/swe-v4-gpt62-astra-v333.html`: GPT-6.2 Astra through Codex CLI 0.166.0 at all five effort levels under Code quality protocol v3.33 (judged by Muse Spark 1.3 and Grok 4.6), with the comparison with GPT-6 Astra and with GPT-6.2 Sol, the lint and security factors, cost and tokens, calibration record, evidence links and the reproduction notes
 - `benchmarks/swe-v4-gemini4-neon-v332.html`: Gemini 4 Neon through Antigravity CLI 1.5.12 at its four effort levels (no Max) under Code quality protocol v3.32 (judged by Muse Spark 1.3 and Grok 4.6), with the comparison with Claude Opus 5.5 and GPT-6.2 Sol, the six partial Low tasks, cost, tokens and tool calls, calibration record, the two unpublished codeccore rows and the quota waits, evidence links and the reproduction notes
 - `benchmarks/swe-v4-gpt62-sol-v331.html`: GPT-6.2 Sol through Codex CLI 0.166.0 at all five effort levels under Code quality protocol v3.31 (judged by Muse Spark 1.3 and Grok 4.6), with the comparison with Claude Fable 5.2, Claude Opus 5.5 and GPT-6.1 Sol and with GPT-6.1 Sol alone, cost and tokens, calibration record, the one-judge Low granarycore row and the Cursor usage-limit pause, evidence links and the reproduction notes
@@ -141,6 +142,10 @@ archive. Run `python3 scripts/check_benchmark_index.py` after index edits.
 The Muse Wonder Full record, `assets/data/swe-v4-musewonder-full-v326/`, has no PDF; it is exported
 by `python3 scripts/export_swe_v4_v326_evidence.py --harness-root ../VulcanBench`, which reads the six
 judging rounds, the three run roots and the harness card, and refuses to write if any number differs.
+
+The Amazon Ergo record, `assets/data/swe-v4-amazon-ergo-v335/`, has no PDF; it is exported
+by `python3 scripts/export_swe_v4_v335_evidence.py --harness-root ../VulcanBench --judging <v3.35 round>`, which reads the
+v3.35 judging round, the sweep's run summaries, Kiro streams, traces and session records, the sweep launcher and log and the harness card table, and refuses to write if any number differs.
 
 The GPT-6.2 Astra record, `assets/data/swe-v4-gpt62-astra-v333/`, has no PDF; it is exported
 by `python3 scripts/export_swe_v4_v333_evidence.py --harness-root ../VulcanBench --judging <v3.33 round>`, which reads the

@@ -77,6 +77,13 @@ GPT-6.2 Sol report under Code quality protocol v3.31, exported by
 Cursor usage-limit pause and list-price cost. `swe-v4-gpt62-sol-v331-scores.csv`
 holds its five effort aggregates.
 
+`swe-v4-amazon-ergo-v335/` is the public record of the December 9, 2026
+Amazon Ergo report under Code quality protocol v3.35, exported by
+`scripts/export_swe_v4_v335_evidence.py`; its README explains the judge panel
+(GPT-6.1 Sol and Grok 4.6, after the stopped v3.34 round), the Kiro settings,
+the four unjudged runs, the hedgecore rerun and Kiro credits in place of cost.
+`swe-v4-amazon-ergo-v335-scores.csv` holds its one aggregate.
+
 `swe-v4-gpt62-astra-v333/` is the public record of the November 24, 2026
 GPT-6.2 Astra report under Code quality protocol v3.33, exported by
 `scripts/export_swe_v4_v333_evidence.py`; its README explains the judge panel
