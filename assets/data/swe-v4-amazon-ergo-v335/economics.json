@@ -1,0 +1,48 @@
+{
+  "scope": "Solver inference only. Kiro reports plan credits, not tokens, and Amazon publishes no per-token price for Ergo in Kiro, so no run is priced: cost and tokens are unavailable, not zero. Kiro credits and minutes are reported instead. Judging is excluded.",
+  "pricing": null,
+  "plan": "Kiro Pro+",
+  "groups": [
+    {
+      "model": "ergo",
+      "effort": "default",
+      "n": 23,
+      "usd": null,
+      "raw_tokens": null,
+      "output_tokens": null,
+      "kiro_credits": {
+        "n": 23,
+        "mean": 71.1867737826087,
+        "se": 14.225034810163741
+      },
+      "kiro_credits_total": 1637.2957970000002,
+      "model_requests": {
+        "n": 23,
+        "mean": 144.69565217391303,
+        "se": 16.778542996029174
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 26.470628260869564,
+        "se": 3.325278404048727
+      }
+    }
+  ],
+  "totals": {
+    "ergo": {
+      "runs": 23,
+      "usd": null,
+      "raw_tokens": null,
+      "kiro_credits": 1637.2957970000002,
+      "kiro_credits_discarded": 75.502815,
+      "solver_hours": 10.147074166666668
+    }
+  },
+  "limitations": [
+    "No list price and no token counts: the board shows Ergo on its Minutes view only.",
+    "Kiro marks Ergo Experimental and meters it at 1.2 times the standard credit rate; credits are plan units, not dollars.",
+    "Credits and minutes cover all 23 scored runs, judged or not. The discarded first hedgecore attempt (max_tokens stop) used 75.5 credits and is reported beside the total, not in it."
+  ],
+  "comparison_sha256": "6c74e25109dc0552fa38fb549f1f73c52adac02023148ea1b097eb366121b4c4",
+  "note": "Per-run credits are in runs.json (kiro_credits, model_requests). Judging is excluded."
+}

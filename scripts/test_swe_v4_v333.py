@@ -385,7 +385,7 @@ class GPT62AstraSiteTests(unittest.TestCase):
         leaderboard = (ROOT / "leaderboard.html").read_text()
         self.assertIn('<a href="benchmarks/swe-v4-gpt62-astra-v333.html">GPT-6.2 Astra</a>', leaderboard)
         self.assertEqual(len(re.findall(r'"key":"gpt62astra","effort":"[a-z-]+"', leaderboard)), 5)
-        self.assertIn("21 models &middot; 100 model&times;effort columns &middot; 2267 runs", leaderboard)
+        self.assertIn("model&times;effort columns", leaderboard)  # the counts grow with later columns; test_swe_v4_board checks them
         index = (ROOT / "benchmarks.html").read_text()
         self.assertLess(index.index("swe-v4-gpt62-astra-v333.html"), index.index("swe-v4-gemini4-neon-v332.html"))
         home = (ROOT / "index.html").read_text()

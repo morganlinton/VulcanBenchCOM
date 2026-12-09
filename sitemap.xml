@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vulcanbench.com/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://vulcanbench.com/benchmarks.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://vulcanbench.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://vulcanbench.com/benchmarks.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/leaderboard-v5.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://vulcanbench.com/leaderboard.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vulcanbench.com/leaderboard.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://vulcanbench.com/methodology.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/methodology-notes.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/eval-suite-builder.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
@@ -11,6 +11,7 @@
   <url><loc>https://vulcanbench.com/support.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/blog.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/reports.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vulcanbench.com/benchmarks/swe-v4-amazon-ergo-v335.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-astra-fable51-v34.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-beam-v328.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-deepseek-flash-v327.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
@@ -65,6 +66,7 @@
   <url><loc>https://vulcanbench.com/build-offs.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/build-offs/01-ski-sim.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/build-offs/play/tahoe-ski-adventures/index.html</loc><lastmod>2026-11-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vulcanbench.com/models/amazon-ergo.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/claude-fable-5-2.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/claude-fable-5.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/claude-haiku-4-5.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>

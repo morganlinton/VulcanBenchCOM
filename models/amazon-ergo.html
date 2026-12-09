@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Ergo coding benchmark results | VulcanBench</title>
+<meta name="description" content="Every VulcanBench measurement of Amazon Ergo: combined score, Code quality, tasks passed, runtime and Kiro credits on Frontier v4.">
+<link rel="canonical" href="https://vulcanbench.com/models/amazon-ergo.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="Amazon Ergo coding benchmark results | VulcanBench">
+<meta property="og:description" content="Every VulcanBench measurement of Amazon Ergo: combined score, Code quality, tasks passed, runtime and Kiro credits on Frontier v4.">
+<meta property="og:url" content="https://vulcanbench.com/models/amazon-ergo.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amazon Ergo coding benchmark results | VulcanBench">
+<meta name="twitter:description" content="Every VulcanBench measurement of Amazon Ergo: combined score, Code quality, tasks passed, runtime and Kiro credits on Frontier v4.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Amazon Ergo coding benchmark results",
+  "description": "Every VulcanBench measurement of Amazon Ergo: combined score, Code quality, tasks passed, runtime and Kiro credits on Frontier v4.",
+  "url": "https://vulcanbench.com/models/amazon-ergo.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "VulcanBench",
+    "url": "https://vulcanbench.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://vulcanbench.com/assets/logo.png"
+    }
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="../style.css?v=35">
+</head>
+<body>
+
+<aside class="promo" id="promo" aria-label="New build-off">
+  <div class="inner">
+    <span class="promo-tag">New build-off</span>
+    <a class="promo-text" href="../build-offs/01-ski-sim.html">Google&rsquo;s Chamonix Ski Sim vs. Claude&rsquo;s Tahoe Ski Adventures.<span class="promo-more"> Ski both in your browser, then vote for your favorite.</span></a>
+    <a class="promo-cta" href="../build-offs/01-ski-sim.html">Play and vote &rarr;</a>
+    <button class="promo-close" type="button" aria-label="Hide this notice">&times;</button>
+  </div>
+</aside>
+<script>try{if(localStorage.getItem("vb-promo-hidden")==="01-ski-sim")document.getElementById("promo").hidden=true}catch(e){}</script>
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="../index.html" aria-label="VulcanBench home">
+      <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../benchmarks.html" class="active">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
+      <a href="../build-offs.html">Build-offs</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../eval-suite-builder.html">Eval suite builder</a>
+      <a href="../blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<div class="wrap">
+  <div class="article-head">
+    <div class="rno">Model results &middot; Amazon</div>
+    <h1>Amazon Ergo</h1>
+    <p class="byline">Every published VulcanBench measurement of Amazon Ergo 1.0, newest first: combined score, Code quality, tasks passed, runtime and Kiro credits, graded by deterministic hidden tests on real tasks. Measured through Kiro CLI 3.8.1, Amazon&rsquo;s coding agent, on a Kiro Pro+ plan, with a custom agent limited to file and shell tools. Amazon Ergo is the first Amazon model on the board.</p>
+  </div>
+
+  <div class="report-list">
+    <a class="report-row" href="../benchmarks/swe-v4-amazon-ergo-v335.html">
+      <div class="no">Suite<b>v4</b></div>
+      <div>
+        <div class="rtitle">Amazon Ergo 1.0 on Frontier v4</div>
+        <div class="rsub">One column at Kiro&rsquo;s default (Kiro withdrew Ergo&rsquo;s effort levels mid-sweep): 14 of 23 tasks passed, combined score 85.11 on the 19 judged runs and 70.31 with the 4 unjudged runs as 0, Code quality 77.86, 26.5 minutes and 71.2 Kiro credits per task. Three runs stopped at Kiro&rsquo;s 300-request cap and one changed no source file.</div>
+        <div class="meta">December 9, 2026 &middot; 23 tasks &middot; 1 column &middot; 23 runs of Amazon Ergo &middot; VulcanBench Frontier v4 &middot; Code quality protocol v3.35</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+    <a class="report-row" href="../benchmarks/swe-v4-amazon-ergo-v335.html#comparison">
+      <div class="no">Suite<b>v4</b></div>
+      <div>
+        <div class="rtitle">Beside each lab&rsquo;s best column</div>
+        <div class="rsub">Code quality above GPT-6.2 Astra&rsquo;s and Gemini 4 Neon&rsquo;s best columns and below Claude Fable 5.2&rsquo;s and Grok 4.7&rsquo;s, judged by a different pair; combined score below all four, which pass every task. On the Frontier v4 board the column ranks 64th of 101.</div>
+        <div class="meta">December 9, 2026 &middot; comparison card &middot; VulcanBench Frontier v4</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+    <a class="report-row" href="../benchmarks/swe-v4-amazon-ergo-v335.html#credits">
+      <div class="no">Suite<b>v4</b></div>
+      <div>
+        <div class="rtitle">Time and Kiro credits</div>
+        <div class="rsub">1,637.3 Kiro credits for 23 runs, 41.1 at the median and up to 249.6 for a run that hit the request cap; Kiro reports no tokens, so there is no API-equivalent cost.</div>
+        <div class="meta">December 9, 2026 &middot; Kiro plan credits, solver inference only &middot; VulcanBench Frontier v4</div>
+      </div>
+      <div class="arrow">&rarr;</div>
+    </a>
+  </div>
+
+  <section>
+    <div class="section-label">Next</div>
+    <h2>How would Amazon Ergo do on your stack?</h2>
+    <div class="prose">
+      <p>Public results answer "which model is stronger on this suite." Whether Amazon Ergo belongs in
+      <em>your</em> routing table depends on your languages, your codebases, and your task mix, that gets measured, not
+      guessed. Grading rules are in the <a href="../methodology.html">methodology</a>.</p>
+    </div>
+    <div class="dl-row" style="margin-top:20px;">
+      <a class="btn primary" href="../eval-suite-builder.html">Build an eval suite from your repo</a>
+      <a class="btn" href="../benchmarks.html">All reports</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured on the anvil, graded by hidden tests.</span>
+    <nav class="fnav">
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="../site.js?v=15" defer></script>
+</body>
+</html>

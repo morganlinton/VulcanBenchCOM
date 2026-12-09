@@ -1513,6 +1513,30 @@
       "best": false
     },
     {
+      "model": "Amazon Ergo",
+      "lab": "Amazon",
+      "harness": "Kiro CLI 3.8.1",
+      "slug": "amazon-ergo",
+      "key": "ergo",
+      "effort": "default",
+      "n": 19,
+      "combined": 85.10902429938483,
+      "combined_se": 2.8224753238036953,
+      "code_quality": 77.86496199175625,
+      "passed": 14,
+      "passed_of": 23,
+      "combined_timeouts_zero": 70.30745485601355,
+      "minutes": 26.470628260869564,
+      "usd": null,
+      "raw_tokens": null,
+      "output_tokens_median": null,
+      "output_tokens_mean": null,
+      "report": "benchmarks/swe-v4-amazon-ergo-v335.html",
+      "protocol": "code-quality-maintenance-v3.35",
+      "rank": 64,
+      "best": true
+    },
+    {
       "model": "Haiku 5.5",
       "lab": "Anthropic",
       "harness": "Claude Code",
@@ -1533,7 +1557,7 @@
       "output_tokens_mean": 147480.08695652173,
       "report": "benchmarks/swe-v4-haiku55-v324.html",
       "protocol": "code-quality-maintenance-v3.24",
-      "rank": 64,
+      "rank": 65,
       "best": false
     },
     {
@@ -1557,7 +1581,7 @@
       "output_tokens_mean": 20130.347826086956,
       "report": "benchmarks/swe-v4-gemini4-neon-v332.html",
       "protocol": "code-quality-maintenance-v3.32",
-      "rank": 65,
+      "rank": 66,
       "best": false
     },
     {
@@ -1581,7 +1605,7 @@
       "output_tokens_mean": 110535.30434782608,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 66,
+      "rank": 67,
       "best": true
     },
     {
@@ -1605,7 +1629,7 @@
       "output_tokens_mean": 69085.82608695653,
       "report": "benchmarks/swe-v4-sonnet55-v323.html",
       "protocol": "code-quality-maintenance-v3.23",
-      "rank": 67,
+      "rank": 68,
       "best": false
     },
     {
@@ -1629,7 +1653,7 @@
       "output_tokens_mean": 173660.13043478262,
       "report": "benchmarks/swe-v4-haiku55-v324.html",
       "protocol": "code-quality-maintenance-v3.24",
-      "rank": 68,
+      "rank": 69,
       "best": false
     },
     {
@@ -1653,7 +1677,7 @@
       "output_tokens_mean": 12930.652173913044,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 69,
+      "rank": 70,
       "best": false
     },
     {
@@ -1677,7 +1701,7 @@
       "output_tokens_mean": 52972.565217391304,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 70,
+      "rank": 71,
       "best": false
     },
     {
@@ -1701,7 +1725,7 @@
       "output_tokens_mean": 45157.47826086957,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 71,
+      "rank": 72,
       "best": false
     },
     {
@@ -1725,7 +1749,7 @@
       "output_tokens_mean": 25212.434782608696,
       "report": "benchmarks/swe-v4-sol-v37.html",
       "protocol": "code-quality-maintenance-v3.7",
-      "rank": 72,
+      "rank": 73,
       "best": false
     },
     {
@@ -1749,7 +1773,7 @@
       "output_tokens_mean": 67281.17391304347,
       "report": "benchmarks/swe-v4-sonnet55-v323.html",
       "protocol": "code-quality-maintenance-v3.23",
-      "rank": 73,
+      "rank": 74,
       "best": false
     },
     {
@@ -1773,7 +1797,7 @@
       "output_tokens_mean": 78868.63157894737,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 74,
+      "rank": 75,
       "best": false
     },
     {
@@ -1797,7 +1821,7 @@
       "output_tokens_mean": 32666.17391304348,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 75,
+      "rank": 76,
       "best": false
     },
     {
@@ -1821,7 +1845,7 @@
       "output_tokens_mean": 7896.260869565217,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 76,
+      "rank": 77,
       "best": false
     },
     {
@@ -1845,7 +1869,7 @@
       "output_tokens_mean": 7152,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 77,
+      "rank": 78,
       "best": false
     },
     {
@@ -1869,7 +1893,7 @@
       "output_tokens_mean": 68218.17391304347,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 78,
+      "rank": 79,
       "best": false
     },
     {
@@ -1893,7 +1917,7 @@
       "output_tokens_mean": 107518.85714285714,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 79,
+      "rank": 80,
       "best": true
     },
     {
@@ -1917,7 +1941,7 @@
       "output_tokens_mean": 52640.47826086957,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 80,
+      "rank": 81,
       "best": true
     },
     {
@@ -1941,7 +1965,7 @@
       "output_tokens_mean": 33233.391304347824,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 81,
+      "rank": 82,
       "best": false
     },
     {
@@ -1965,7 +1989,7 @@
       "output_tokens_mean": 5475.260869565217,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 82,
+      "rank": 83,
       "best": false
     },
     {
@@ -1989,7 +2013,7 @@
       "output_tokens_mean": 56749.17391304348,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 83,
+      "rank": 84,
       "best": false
     },
     {
@@ -2013,7 +2037,7 @@
       "output_tokens_mean": 45403.82608695652,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 84,
+      "rank": 85,
       "best": false
     },
     {
@@ -2037,7 +2061,7 @@
       "output_tokens_mean": 19983.478260869564,
       "report": "benchmarks/swe-v4-sol-v37.html",
       "protocol": "code-quality-maintenance-v3.7",
-      "rank": 85,
+      "rank": 86,
       "best": false
     },
     {
@@ -2061,7 +2085,7 @@
       "output_tokens_mean": 21682.869565217392,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 86,
+      "rank": 87,
       "best": false
     },
     {
@@ -2085,7 +2109,7 @@
       "output_tokens_mean": 20601.217391304348,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 87,
+      "rank": 88,
       "best": false
     },
     {
@@ -2109,7 +2133,7 @@
       "output_tokens_mean": 86908.91304347826,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 88,
+      "rank": 89,
       "best": true
     },
     {
@@ -2133,7 +2157,7 @@
       "output_tokens_mean": 115760.69565217392,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 89,
+      "rank": 90,
       "best": false
     },
     {
@@ -2157,7 +2181,7 @@
       "output_tokens_mean": 29336.043478260868,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 90,
+      "rank": 91,
       "best": false
     },
     {
@@ -2181,7 +2205,7 @@
       "output_tokens_mean": 16828.304347826088,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 91,
+      "rank": 92,
       "best": false
     },
     {
@@ -2205,7 +2229,7 @@
       "output_tokens_mean": 35920.30434782609,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 92,
+      "rank": 93,
       "best": false
     },
     {
@@ -2229,7 +2253,7 @@
       "output_tokens_mean": 42268.260869565216,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 93,
+      "rank": 94,
       "best": false
     },
     {
@@ -2253,7 +2277,7 @@
       "output_tokens_mean": 19703.91304347826,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 94,
+      "rank": 95,
       "best": false
     },
     {
@@ -2277,7 +2301,7 @@
       "output_tokens_mean": 19643.739130434784,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 95,
+      "rank": 96,
       "best": false
     },
     {
@@ -2301,7 +2325,7 @@
       "output_tokens_mean": 5445.782608695652,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 96,
+      "rank": 97,
       "best": false
     },
     {
@@ -2325,7 +2349,7 @@
       "output_tokens_mean": 8520.565217391304,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 97,
+      "rank": 98,
       "best": false
     },
     {
@@ -2349,7 +2373,7 @@
       "output_tokens_mean": 6406.826086956522,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 98,
+      "rank": 99,
       "best": false
     },
     {
@@ -2373,7 +2397,7 @@
       "output_tokens_mean": 10815.04347826087,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 99,
+      "rank": 100,
       "best": false
     },
     {
@@ -2397,7 +2421,7 @@
       "output_tokens_mean": 2326.3478260869565,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 100,
+      "rank": 101,
       "best": false
     }
   ],
@@ -2672,6 +2696,22 @@
           "Codex",
           "gpt-6-2-astra",
           "OpenAI"
+        ]
+      }
+    },
+    {
+      "bundle": "swe-v4-amazon-ergo-v335",
+      "report": "benchmarks/swe-v4-amazon-ergo-v335.html",
+      "protocol": "v3.35",
+      "pass_over_all_runs": true,
+      "zero_field": "combined_unjudged_zero",
+      "judges": "GPT-6.1 Sol and Grok 4.6",
+      "models": {
+        "ergo": [
+          "Amazon Ergo",
+          "Kiro CLI 3.8.1",
+          "amazon-ergo",
+          "Amazon"
         ]
       }
     }
@@ -3275,6 +3315,41 @@
         "minutes_vs_best": 0.8533808039962124,
         "passed": 18,
         "n": 23
+      }
+    },
+    "ergo": {
+      "model": "Amazon Ergo",
+      "best_effort": "default",
+      "best_combined": 70.30745485601355,
+      "spread": 0.0,
+      "shape": "flat",
+      "basis": "time (no list price)",
+      "critical": {
+        "effort": "default",
+        "combined": 70.30745485601355,
+        "gap": 0.0,
+        "usd_vs_best": null,
+        "minutes_vs_best": 1.0,
+        "passed": 14,
+        "n": 19
+      },
+      "routine": {
+        "effort": "default",
+        "combined": 70.30745485601355,
+        "gap": 0.0,
+        "usd_vs_best": null,
+        "minutes_vs_best": 1.0,
+        "passed": 14,
+        "n": 19
+      },
+      "rough": {
+        "effort": "default",
+        "combined": 70.30745485601355,
+        "gap": 0.0,
+        "usd_vs_best": null,
+        "minutes_vs_best": 1.0,
+        "passed": 14,
+        "n": 19
       }
     },
     "luna": {
