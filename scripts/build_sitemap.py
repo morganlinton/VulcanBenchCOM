@@ -31,14 +31,14 @@ def priority(rel):
         return "0.9"
     if rel.startswith("benchmarks/") or rel in ("leaderboard.html", "leaderboard-v5.html"):
         return "0.8"
-    if rel == "reports.html" or rel.startswith("reports/"):
+    if rel.startswith("blog/report-"):
         return "0.8"
     return "0.7"
 
 
 def order(rel):
     groups = ("index.html", "benchmarks.html", "leaderboard-v5.html", "leaderboard.html", "methodology.html", "methodology-notes.html", "eval-suite-builder.html",
-              "benchmark-your-model.html", "support.html", "blog.html", "reports.html")
+              "benchmark-your-model.html", "support.html", "blog.html")
     if rel in groups:
         return (0, groups.index(rel), rel)
     if rel.startswith("benchmarks/swe-v4"):
@@ -47,8 +47,6 @@ def order(rel):
         return (2, 0, rel)
     if rel.startswith("blog/"):
         return (3, 0, rel)
-    if rel.startswith("reports/"):
-        return (3, 2, rel)
     return (4, 0, rel)
 
 

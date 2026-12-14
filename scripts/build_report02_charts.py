@@ -1,7 +1,7 @@
 """Charts for Report 02, drawn from assets/data/report-02/summary.json.
 
 Fills the regions between <!-- chart:NAME --> and <!-- /chart:NAME --> in
-reports/02-how-gemini-4-neon-thinks.html with inline SVG or HTML tables.
+blog/report-02-how-gemini-4-neon-thinks.html with inline SVG or HTML tables.
 Shares its look with Report 01 (analysis.css and reports.css).
 
     python3 scripts/build_report02_charts.py           # rewrite the page
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/data/report-02/summary.json"
-PAGE = ROOT / "reports/02-how-gemini-4-neon-thinks.html"
+PAGE = ROOT / "blog/report-02-how-gemini-4-neon-thinks.html"
 LEVELS = ["low", "medium", "high", "extra-high"]
 LEVEL_NAMES = {"low": "Low", "medium": "Medium", "high": "High", "extra-high": "Extra-high", "max": "Max"}
 MODELS = {

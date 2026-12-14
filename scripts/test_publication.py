@@ -1,5 +1,6 @@
 """Regression checks for publication copy and the writing guard."""
 
+import json
 import re
 import unittest
 
@@ -51,6 +52,29 @@ class PublicationTests(unittest.TestCase):
         index = (ROOT / "benchmarks.html").read_text()
         newest = re.findall(r'<h3 id="[^"]+"><a href="(benchmarks/[^"]+)"', index)[:5]
         self.assertEqual(re.findall(r'<a class="report-row" href="(benchmarks/[^"]+)"', home), newest)
+
+    def test_blog_lists_every_post_newest_first(self):
+        # The Reports section moved into the blog: its two reports keep their dates and sit in date order with the posts.
+        index = (ROOT / "blog.html").read_text()
+        rows = re.findall(r'<a class="report-row" href="(blog/[^"]+)">.*?<div class="meta">(\d{4}-\d{2}-\d{2}) ', index, re.S)
+        self.assertEqual(sorted(href for href, _ in rows), sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "blog").glob("*.html")))
+        dates = [date for _, date in rows]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        for href, date in rows:
+            self.assertIn(f"{date} &middot; Morgan Linton", (ROOT / href).read_text(), href)
+
+    def test_reports_section_redirects_to_the_blog(self):
+        self.assertFalse((ROOT / "reports.html").exists())
+        self.assertEqual(list((ROOT / "reports").glob("*.html")), [])
+        redirects = {r["source"]: r["destination"] for r in json.loads((ROOT / "vercel.json").read_text())["redirects"]}
+        self.assertEqual(redirects["/reports.html"], "/blog.html")
+        for old, new in (("01-how-claude-fable-5-2-thinks", "report-01-how-claude-fable-5-2-thinks"), ("02-how-gemini-4-neon-thinks", "report-02-how-gemini-4-neon-thinks")):
+            self.assertEqual(redirects[f"/reports/{old}.html"], f"/blog/{new}.html")
+            self.assertTrue((ROOT / "blog" / f"{new}.html").is_file())
+        for page in ROOT.rglob("*.html"):
+            if {".git", "node_modules"} & set(page.parts) or page.is_relative_to(ROOT / "build-offs" / "play"):
+                continue
+            self.assertNotRegex(page.read_text(), r'href="[^"]*reports(\.html|/0)', page)
 
 
 if __name__ == "__main__":

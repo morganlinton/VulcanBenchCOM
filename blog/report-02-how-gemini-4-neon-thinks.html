@@ -11,16 +11,16 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Gemini 4 Neon thinks | VulcanBench Reports</title>
+<title>How Gemini 4 Neon thinks | VulcanBench Blog</title>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="description" content="A look inside 92 Gemini 4 Neon runs on VulcanBench Frontier v4: it gathers the repository and runs the program before it reads the machine code, thinks late and writes once, and spends its extra effort on understanding the program rather than proving its rewrite, with Claude Fable 5.2 for comparison.">
-<link rel="canonical" href="https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html">
+<link rel="canonical" href="https://vulcanbench.com/blog/report-02-how-gemini-4-neon-thinks.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
-<meta property="og:title" content="How Gemini 4 Neon thinks | VulcanBench Reports">
+<meta property="og:title" content="How Gemini 4 Neon thinks | VulcanBench Blog">
 <meta property="og:description" content="Inside 92 Gemini 4 Neon runs on VulcanBench Frontier v4: what it gathers before it thinks, where its thinking goes as effort rises, and how it differs from Claude Fable 5.2.">
-<meta property="og:url" content="https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html">
+<meta property="og:url" content="https://vulcanbench.com/blog/report-02-how-gemini-4-neon-thinks.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta property="article:published_time" content="2026-11-21T22:00:00+00:00">
 <meta property="article:author" content="Morgan Linton">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Gemini 4 Neon thinks | VulcanBench Reports">
+<meta name="twitter:title" content="How Gemini 4 Neon thinks | VulcanBench Blog">
 <meta name="twitter:description" content="Inside 92 Gemini 4 Neon runs on VulcanBench Frontier v4: what it gathers before it thinks, where its thinking goes as effort rises, and how it differs from Claude Fable 5.2.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
@@ -42,16 +42,17 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "@id": "https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html#article",
+  "@type": "BlogPosting",
+  "@id": "https://vulcanbench.com/blog/report-02-how-gemini-4-neon-thinks.html#article",
   "headline": "How Gemini 4 Neon thinks",
   "description": "A look inside 92 Gemini 4 Neon runs on VulcanBench Frontier v4: it gathers the repository and runs the program before it reads the machine code, thinks late and writes once, and spends its extra effort on understanding the program rather than proving its rewrite, with Claude Fable 5.2 for comparison.",
   "datePublished": "2026-11-21T22:00:00+00:00",
   "dateModified": "2026-11-21T22:00:00+00:00",
-  "mainEntityOfPage": "https://vulcanbench.com/reports/02-how-gemini-4-neon-thinks.html",
+  "mainEntityOfPage": "https://vulcanbench.com/blog/report-02-how-gemini-4-neon-thinks.html",
   "image": "https://vulcanbench.com/assets/og-image.png",
   "author": {"@type": "Person", "@id": "https://vulcanbench.com/#morgan", "name": "Morgan Linton", "url": "https://www.morganlinton.com/", "sameAs": ["https://www.morganlinton.com/", "https://github.com/morganlinton"]},
-  "publisher": {"@id": "https://vulcanbench.com/#org"}
+  "publisher": {"@id": "https://vulcanbench.com/#org"},
+  "isPartOf": {"@id": "https://vulcanbench.com/blog.html#blog"}
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
@@ -70,10 +71,9 @@
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
-      <a href="../reports.html" class="active">Reports</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../eval-suite-builder.html">Eval Studio</a>
-      <a href="../blog.html">Blog</a>
+      <a href="../blog.html" class="active">Blog</a>
     </nav>
   </div>
   <div class="bar"></div>
@@ -82,7 +82,7 @@
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
     <span class="sep">/</span>
-    <a href="../reports.html">Reports</a>
+    <a href="../blog.html">Blog</a>
     <span class="sep">/</span>
     <span aria-current="page">How Gemini 4 Neon thinks</span>
   </nav>
@@ -113,7 +113,7 @@
     </nav>
 
     <h2 id="task">The task in one paragraph</h2>
-    <p>Each Frontier v4 task hands the model a small repository: a module that is supposed to reproduce a retired program, a written specification, and the retired program itself as compiled binaries for macOS and Linux. The module is wrong in ways the issue only hints at, and the specification may have drifted from what the program really does. Hidden tests compare the repaired module with the binary, byte for byte, on inputs the model never sees. The binary is the ground truth; everything else is a claim about it. (<a href="../methodology.html">Methodology</a> has the full design, and <a href="01-how-claude-fable-5-2-thinks.html">Report 01</a> looks at Claude Fable 5.2 on the same tasks.)</p>
+    <p>Each Frontier v4 task hands the model a small repository: a module that is supposed to reproduce a retired program, a written specification, and the retired program itself as compiled binaries for macOS and Linux. The module is wrong in ways the issue only hints at, and the specification may have drifted from what the program really does. Hidden tests compare the repaired module with the binary, byte for byte, on inputs the model never sees. The binary is the ground truth; everything else is a claim about it. (<a href="../methodology.html">Methodology</a> has the full design, and <a href="report-01-how-claude-fable-5-2-thinks.html">Report 01</a> looks at Claude Fable 5.2 on the same tasks.)</p>
     <div class="rp-callout"><p><strong>What this report does not show.</strong> Neon's Antigravity sessions recorded a summary of its thinking with each model response. Those summaries are full of what it learned about each program, which would hand future models the answers, so this report shows only their structure: counts, lengths, timing and the actions they lead to. It never quotes them.</p></div>
 
     <h2 id="anatomy">Anatomy of a solve</h2>
@@ -271,11 +271,11 @@
 
   <div class="post-foot">
     <div class="dl-row">
-      <a class="btn primary" href="../reports.html">All reports &rarr;</a>
-      <a class="btn" href="https://x.com/intent/post?text=How%20Gemini%204%20Neon%20thinks&amp;url=https%3A%2F%2Fvulcanbench.com%2Freports%2F02-how-gemini-4-neon-thinks.html" target="_blank" rel="noopener">Share on X</a>
+      <a class="btn primary" href="../blog.html">All posts &rarr;</a>
+      <a class="btn" href="https://x.com/intent/post?text=How%20Gemini%204%20Neon%20thinks&amp;url=https%3A%2F%2Fvulcanbench.com%2Fblog%2Freport-02-how-gemini-4-neon-thinks.html" target="_blank" rel="noopener">Share on X</a>
       <a class="btn" href="https://github.com/morganlinton/VulcanBench">View the repository</a>
     </div>
-    <p style="margin-top:34px;"><a class="back" href="../reports.html">&larr; All reports</a></p>
+    <p style="margin-top:34px;"><a class="back" href="../blog.html">&larr; All posts</a></p>
   </div>
 </div>
 
@@ -285,7 +285,6 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
-      <a href="../reports.html">Reports</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
