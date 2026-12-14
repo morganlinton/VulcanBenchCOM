@@ -31,7 +31,7 @@ class PublicationTests(unittest.TestCase):
             text = page.read_text()
             self.assertNotIn("benchmark-your-stack", text, page)
             self.assertNotIn("For teams", text, page)
-            self.assertRegex(text, r'href="(\.\./|/)?eval-suite-builder\.html"[^>]*>Eval suite builder</a>', page)
+            self.assertRegex(text, r'href="(\.\./|/)?eval-suite-builder\.html"[^>]*>Eval Studio</a>', page)
         self.assertIn("benchmark-your-stack", (ROOT / "vercel.json").read_text())
 
     def test_eval_suite_builder_page_posts_to_the_waitlist_function(self):

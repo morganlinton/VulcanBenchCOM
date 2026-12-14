@@ -12,13 +12,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eval suite builder waitlist: build an eval suite from your own repository | VulcanBench</title>
+<title>Eval Studio waitlist: build an eval suite from your own repository | VulcanBench</title>
 <meta name="description" content="Point VulcanBench at a GitHub repository you own. Merged pull requests become tasks, you keep the good ones, and you benchmark models on them. Join the waitlist.">
 <link rel="canonical" href="https://vulcanbench.com/eval-suite-builder.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
-<meta property="og:title" content="Eval suite builder waitlist | VulcanBench">
+<meta property="og:title" content="Eval Studio waitlist | VulcanBench">
 <meta property="og:description" content="Point VulcanBench at a GitHub repository you own. Merged pull requests become tasks, you keep the good ones, and you benchmark models on them. Join the waitlist.">
 <meta property="og:url" content="https://vulcanbench.com/eval-suite-builder.html">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Eval suite builder waitlist | VulcanBench">
+<meta name="twitter:title" content="Eval Studio waitlist | VulcanBench">
 <meta name="twitter:description" content="Point VulcanBench at a GitHub repository you own. Merged pull requests become tasks, you keep the good ones, and you benchmark models on them. Join the waitlist.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
@@ -52,7 +52,7 @@
       <a href="leaderboard-v5.html">Leaderboard</a>
       <a href="reports.html">Reports</a>
       <a href="methodology.html">Methodology</a>
-      <a href="eval-suite-builder.html" class="active">Eval suite builder</a>
+      <a href="eval-suite-builder.html" class="active">Eval Studio</a>
       <a href="blog.html">Blog</a>
     </nav>
   </div>
@@ -61,7 +61,7 @@
 
 <div class="wrap">
   <div class="article-head" style="padding-bottom:6px;">
-    <div class="rno">Coming soon, a subscriber feature</div>
+    <div class="rno">Eval Studio &middot; Coming soon, a subscriber feature</div>
     <h1>Build an eval suite from your own repository.</h1>
     <p class="byline">Point VulcanBench at a GitHub repository you own. Merged pull requests become tasks, you keep the good ones, and you benchmark models on them. Join the waitlist and we will email you when it opens.</p>
     <div class="dl-row" style="justify-content:center;">
@@ -71,7 +71,7 @@
   </div>
 
   <div class="prose" style="max-width:820px; margin-top:30px;">
-    <p class="lead">The public suites measure models on public code. The eval suite builder measures them on yours. It
+    <p class="lead">The public suites measure models on public code. Eval Studio measures them on yours. It
     takes the pull requests your team already merged and turns them into tasks with hidden tests, so the question
     &ldquo;which model, at which effort, for our codebase&rdquo; gets the same answer the public reports give, on your own work.</p>
   </div>
@@ -105,7 +105,7 @@
 
   <section style="padding-top:8px;">
     <div class="section-label">What it looks like</div>
-    <h2>The builder, as it stands today.</h2>
+    <h2>Eval Studio, as it stands today.</h2>
     <div class="shots">
       <figure class="shot">
         <img src="assets/eval-suite-builder/new-suite.png" width="1685" height="1143" loading="lazy" alt="The New eval suite form: a name, an id and the GitHub repository to read pull requests from.">
@@ -153,7 +153,7 @@
       <div class="dl-row wide">
         <button class="btn primary" type="submit">Join the waitlist</button>
       </div>
-      <p class="form-note wide">One email when the eval suite builder opens, nothing else. Your address is stored only
+      <p class="form-note wide">One email when Eval Studio opens, nothing else. Your address is stored only
       for this waitlist.</p>
       <p class="form-msg wide" id="waitlist-msg" role="status" aria-live="polite"></p>
     </form>
@@ -187,7 +187,7 @@
   var form = document.getElementById('waitlist-form');
   var msg = document.getElementById('waitlist-msg');
   if (!form || !msg) return;
-  var JOINED = 'You are on the list. We will email you when the eval suite builder opens.';
+  var JOINED = 'You are on the list. We will email you when Eval Studio opens.';
 
   function show(text, kind) {
     msg.textContent = text;
