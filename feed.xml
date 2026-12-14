@@ -7,6 +7,13 @@
     <description>VulcanBench technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
     <language>en</language>
     <item>
+      <title>Building Frontier v5, and all the mistakes I made along the way</title>
+      <link>https://vulcanbench.com/blog/04-building-frontier-v5.html</link>
+      <guid>https://vulcanbench.com/blog/04-building-frontier-v5.html</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>How VulcanBench Frontier v5 got built over two months and six plans. Frontier v4 was solved in minutes, the first Frontier v5 design (20 pass or fail tasks) was too hard and too slow, and the grid that replaced it was too easy until partial credit and four free environments were thrown out. Where it landed: twelve real repositories, six languages by two sizes, 30 minutes each, scored on environments fully solved, with most new work taken from bugs fixed upstream after the models' training cutoffs.</description>
+    </item>
+    <item>
       <title>Amazon Ergo 1.0 on Frontier v4 | VulcanBench Frontier v4</title>
       <link>https://vulcanbench.com/benchmarks/swe-v4-amazon-ergo-v335.html</link>
       <guid>https://vulcanbench.com/benchmarks/swe-v4-amazon-ergo-v335.html</guid>
