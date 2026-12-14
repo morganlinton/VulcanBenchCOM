@@ -185,8 +185,7 @@ class Fable52PageTests(unittest.TestCase):
                 continue
             self.assertTrue((ROOT / "models" / link.split("#")[0].split("?")[0]).resolve().is_file(), link)
         self.assertIn(f'<link rel="canonical" href="{URL}">', self.page_html)
-        self.assertIn('href="/reports.html"', self.page_html)
-        for target in ("https://github.com/morganlinton/vulcanbench-fable52-traces", "/reports/01-how-claude-fable-5-2-thinks.html",
+        for target in ("https://github.com/morganlinton/vulcanbench-fable52-traces", "/blog/report-01-how-claude-fable-5-2-thinks.html",
                        "https://github.com/morganlinton/VulcanBench/blob/main/docs/results/swe-v4-fable52-2026-11/README.md",
                        "https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md"):
             self.assertIn(f'href="{target}"', self.page_html)
@@ -272,7 +271,7 @@ class Fable52SiteTests(unittest.TestCase):
         markup = MODEL_PAGE.read_text()
         self.assertIn('href="../benchmarks/swe-v4-fable52-v330.html"', markup)
         self.assertIn('href="https://github.com/morganlinton/vulcanbench-fable52-traces"', markup)
-        self.assertIn('href="../reports/01-how-claude-fable-5-2-thinks.html"', markup)
+        self.assertIn('href="../blog/report-01-how-claude-fable-5-2-thinks.html"', markup)
         self.assertIn(f'<link rel="canonical" href="{MODEL_URL}">', markup)
         for value in ("91.92", "92.25", "92.76", "93.25", "93.85", "80.63 to 86.02", "$509.85"):
             self.assertIn(value, markup, value)

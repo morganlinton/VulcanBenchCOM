@@ -51,7 +51,6 @@
       <a href="/index.html">Home</a>
       <a href="/benchmarks.html" class="active">Benchmarks</a>
       <a href="/leaderboard-v5.html">Leaderboard</a>
-      <a href="/reports.html">Reports</a>
       <a href="/methodology.html">Methodology</a>
       <a href="/eval-suite-builder.html">Eval Studio</a>
       <a href="/blog.html">Blog</a>
@@ -86,7 +85,7 @@
         <a class="resource" href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-fable52-v330"><span class="resource-kind">Evidence</span><span class="resource-title">Run records and judge protocol</span><span class="resource-meta">GitHub, JSON and CSV bundle</span></a>
         <a class="resource" href="https://github.com/morganlinton/VulcanBenchCOM/blob/main/assets/data/swe-v4-fable52-v330/REPRODUCING.md"><span class="resource-kind">Evidence</span><span class="resource-title">Reproduction guide</span><span class="resource-meta">GitHub, public arithmetic checks</span></a>
         <a class="resource" href="https://github.com/morganlinton/vulcanbench-fable52-traces"><span class="resource-kind">Traces</span><span class="resource-title">Session traces</span><span class="resource-meta">GitHub, all 115 runs, structure only</span></a>
-        <a class="resource" href="/reports/01-how-claude-fable-5-2-thinks.html"><span class="resource-kind">Report</span><span class="resource-title">How Claude Fable 5.2 thinks</span><span class="resource-meta">Report 01, a deep look at its traces</span></a>
+        <a class="resource" href="/blog/report-01-how-claude-fable-5-2-thinks.html"><span class="resource-kind">Report</span><span class="resource-title">How Claude Fable 5.2 thinks</span><span class="resource-meta">Report 01, a deep look at its traces</span></a>
         <a class="resource" href="https://x.com/intent/post?text=Claude%20Fable%205.2%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4&amp;url=https%3A%2F%2Fvulcanbench.com%2Fbenchmarks%2Fswe-v4-fable52-v330.html" target="_blank" rel="noopener"><span class="resource-kind">Share</span><span class="resource-title">Post on X</span><span class="resource-meta">A link to this report, ready to post</span></a>
       </div>
       <nav class="report-contents" aria-label="Study sections">
@@ -198,7 +197,7 @@
           <li><strong>The patch does not grow.</strong> In every run it changed exactly one file, the module under repair, with a median of 97 to 113 added lines at every level, and kept its test harnesses in scratch space. Fable 5.1&rsquo;s median patch grew from 112 to 190 lines with effort and added test files in 5 to 11 runs per level.</li>
           <li><strong>It reads the binary first.</strong> It inspected the reference binary in all 115 runs, at a median of its second tool call at Low and its seventh at Max, and the extra effort at higher levels goes to checking its rewrite against the binary rather than to a different answer.</li>
         </ul>
-        <p><a href="/reports/01-how-claude-fable-5-2-thinks.html">Report 01, How Claude Fable 5.2 thinks</a>, follows these patterns through its traces in depth, with comparisons to GPT-6 Astra and Claude Opus 5.5.</p>
+        <p><a href="/blog/report-01-how-claude-fable-5-2-thinks.html">Report 01, How Claude Fable 5.2 thinks</a>, follows these patterns through its traces in depth, with comparisons to GPT-6 Astra and Claude Opus 5.5.</p>
       </section>
 
       <section class="report-section" id="memorization" aria-labelledby="memorization-heading">
@@ -282,7 +281,6 @@
     <span class="tag">Measured across tasks, effort, time and cost.</span>
     <nav class="fnav">
       <a href="/benchmarks.html">Benchmarks</a>
-      <a href="/reports.html">Reports</a>
       <a href="/methodology.html">Methodology</a>
       <a href="/blog.html">Blog</a>
       <a href="/support.html">Support</a>

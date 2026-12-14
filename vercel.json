@@ -21,6 +21,21 @@
       "permanent": true
     },
     {
+      "source": "/reports.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/reports/01-how-claude-fable-5-2-thinks.html",
+      "destination": "/blog/report-01-how-claude-fable-5-2-thinks.html",
+      "permanent": true
+    },
+    {
+      "source": "/reports/02-how-gemini-4-neon-thinks.html",
+      "destination": "/blog/report-02-how-gemini-4-neon-thinks.html",
+      "permanent": true
+    },
+    {
       "source": "/build-offs/play/fall-line",
       "destination": "/build-offs/play/tahoe-ski-adventures/index.html",
       "permanent": true

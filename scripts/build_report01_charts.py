@@ -1,7 +1,7 @@
 """Charts for Report 01, drawn from assets/data/report-01/summary.json.
 
 Fills the regions between <!-- chart:NAME --> and <!-- /chart:NAME --> in
-reports/01-how-claude-fable-5-2-thinks.html with inline SVG or HTML tables.
+blog/report-01-how-claude-fable-5-2-thinks.html with inline SVG or HTML tables.
 
     python3 scripts/build_report01_charts.py           # rewrite the page
     python3 scripts/build_report01_charts.py --check   # exit 1 if the page is stale
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/data/report-01/summary.json"
-PAGE = ROOT / "reports/01-how-claude-fable-5-2-thinks.html"
+PAGE = ROOT / "blog/report-01-how-claude-fable-5-2-thinks.html"
 LEVELS = ["low", "medium", "high", "extra-high", "max"]
 LEVEL_NAMES = {"low": "Low", "medium": "Medium", "high": "High", "extra-high": "Extra-high", "max": "Max"}
 MODELS = {
