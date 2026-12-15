@@ -278,7 +278,7 @@ class Fable52SiteTests(unittest.TestCase):
         self.assertIn('href="claude-fable-5-2.html"', (ROOT / "models/fable-5-1.html").read_text())
 
     def test_site_references(self):
-        for name in ("benchmarks.html", "index.html", "sitemap.xml", "feed.xml", "llms.txt", "README.md", "models/claude-fable-5-2.html"):
+        for name in ("benchmarks.html", "sitemap.xml", "feed.xml", "llms.txt", "README.md", "models/claude-fable-5-2.html"):  # the home page lists only the five newest reports
             self.assertIn("swe-v4-fable52-v330.html", (ROOT / name).read_text(), name)
         self.assertIn('href="models/claude-fable-5-2.html"', (ROOT / "benchmarks.html").read_text())
         self.assertIn("swe-v4-fable52-v330/", (ROOT / "assets/data/README.md").read_text())

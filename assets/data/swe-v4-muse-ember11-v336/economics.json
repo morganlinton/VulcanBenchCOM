@@ -1,0 +1,248 @@
+{
+  "scope": "Solver inference only, API-equivalent at list rates; the model ran on a Muse Code subscription sign-in, so these are estimates, not bills. Judging, the attempt set aside after the host slept and local infrastructure are excluded. Every scored run is priced, the timeout included.",
+  "pricing_verified": "2026-12-10",
+  "sources": {
+    "harness_price_table": "harness DECISIONS.md, 2026-12-10 entry (Meta's list price for Muse Ember 1.1)"
+  },
+  "rates_per_million": {
+    "ember11": {
+      "input": 0.07,
+      "cached_input": 0.002,
+      "output": 0.35
+    }
+  },
+  "plan": "Muse Code High Usage (subscription sign-in), Standard mode",
+  "groups": [
+    {
+      "model": "ember11",
+      "effort": "low",
+      "n": 23,
+      "usd": {
+        "n": 23,
+        "mean": 0.07893469565217391,
+        "se": 0.023008279795670706
+      },
+      "usd_total": 1.815498,
+      "raw_tokens": {
+        "n": 23,
+        "mean": 15679582.869565217,
+        "se": 5897055.901030173
+      },
+      "raw_tokens_total": 360630406,
+      "output_tokens": {
+        "n": 23,
+        "mean": 98193.26086956522,
+        "se": 25753.482926676428
+      },
+      "reasoning_output_tokens": {
+        "n": 23,
+        "mean": 61349.217391304344,
+        "se": 17835.65108684087
+      },
+      "cached_input_share": {
+        "n": 23,
+        "mean": 0.9738387712050863,
+        "se": 0.0028064417261909474
+      },
+      "model_calls": {
+        "n": 23,
+        "mean": 109.21739130434783,
+        "se": 28.74832571318236
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 16.131563768115942,
+        "se": 4.510492938154461
+      },
+      "solver_fallback_runs": 0
+    },
+    {
+      "model": "ember11",
+      "effort": "medium",
+      "n": 23,
+      "usd": {
+        "n": 23,
+        "mean": 0.0844605652173913,
+        "se": 0.019243185753096248
+      },
+      "usd_total": 1.942593,
+      "raw_tokens": {
+        "n": 23,
+        "mean": 15491817.47826087,
+        "se": 4407889.862424432
+      },
+      "raw_tokens_total": 356311802,
+      "output_tokens": {
+        "n": 23,
+        "mean": 114143.04347826086,
+        "se": 24271.151154437943
+      },
+      "reasoning_output_tokens": {
+        "n": 23,
+        "mean": 74790.69565217392,
+        "se": 18275.536239672103
+      },
+      "cached_input_share": {
+        "n": 23,
+        "mean": 0.9790273742060752,
+        "se": 0.001768246274063854
+      },
+      "model_calls": {
+        "n": 23,
+        "mean": 107.73913043478261,
+        "se": 21.585588204805727
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 22.873752898550723,
+        "se": 7.9891266058690285
+      },
+      "solver_fallback_runs": 0
+    },
+    {
+      "model": "ember11",
+      "effort": "high",
+      "n": 23,
+      "usd": {
+        "n": 23,
+        "mean": 0.0934874347826087,
+        "se": 0.019964296376818468
+      },
+      "usd_total": 2.150211,
+      "raw_tokens": {
+        "n": 23,
+        "mean": 16453195.956521738,
+        "se": 4400635.463680229
+      },
+      "raw_tokens_total": 378423507,
+      "output_tokens": {
+        "n": 23,
+        "mean": 128288.04347826086,
+        "se": 25045.85548955099
+      },
+      "reasoning_output_tokens": {
+        "n": 23,
+        "mean": 84678.91304347826,
+        "se": 18606.130671392188
+      },
+      "cached_input_share": {
+        "n": 23,
+        "mean": 0.9795862412266972,
+        "se": 0.001696343567794215
+      },
+      "model_calls": {
+        "n": 23,
+        "mean": 111.69565217391305,
+        "se": 20.2708375961196
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 19.864963043478262,
+        "se": 3.935404440719179
+      },
+      "solver_fallback_runs": 0
+    },
+    {
+      "model": "ember11",
+      "effort": "extra-high",
+      "n": 23,
+      "usd": {
+        "n": 23,
+        "mean": 0.1355842608695652,
+        "se": 0.03629060826301584
+      },
+      "usd_total": 3.118438,
+      "raw_tokens": {
+        "n": 23,
+        "mean": 24443461.304347824,
+        "se": 7380730.419072163
+      },
+      "raw_tokens_total": 562199610,
+      "output_tokens": {
+        "n": 23,
+        "mean": 188648.95652173914,
+        "se": 48450.64995784741
+      },
+      "reasoning_output_tokens": {
+        "n": 23,
+        "mean": 128435.69565217392,
+        "se": 34207.23500029424
+      },
+      "cached_input_share": {
+        "n": 23,
+        "mean": 0.9812740291194482,
+        "se": 0.0015295310189367029
+      },
+      "model_calls": {
+        "n": 23,
+        "mean": 146.65217391304347,
+        "se": 33.054548800815645
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 29.31858623188406,
+        "se": 7.598535714640727
+      },
+      "solver_fallback_runs": 0
+    },
+    {
+      "model": "ember11",
+      "effort": "max",
+      "n": 23,
+      "usd": {
+        "n": 23,
+        "mean": 0.09934195652173913,
+        "se": 0.018289991581985052
+      },
+      "usd_total": 2.284865,
+      "raw_tokens": {
+        "n": 23,
+        "mean": 17437229.652173914,
+        "se": 3959528.1836998085
+      },
+      "raw_tokens_total": 401056282,
+      "output_tokens": {
+        "n": 23,
+        "mean": 136682.34782608695,
+        "se": 22277.142987781404
+      },
+      "reasoning_output_tokens": {
+        "n": 23,
+        "mean": 92962.69565217392,
+        "se": 17174.045691012223
+      },
+      "cached_input_share": {
+        "n": 23,
+        "mean": 0.9828732129725876,
+        "se": 0.0009699155796369487
+      },
+      "model_calls": {
+        "n": 23,
+        "mean": 113.21739130434783,
+        "se": 17.270340190151263
+      },
+      "minutes": {
+        "n": 23,
+        "mean": 25.22464420289855,
+        "se": 7.263866699526871
+      },
+      "solver_fallback_runs": 0
+    }
+  ],
+  "totals": {
+    "ember11": {
+      "runs": 115,
+      "usd": 11.311605,
+      "raw_tokens": 2058621607,
+      "solver_hours": 43.47517888888889
+    }
+  },
+  "limitations": [
+    "Muse Code reports input, cached input, output and reasoning tokens per run; cached input is priced at the cache-read rate and the rest of the input at the standard rate. Reasoning tokens are part of output and are not priced twice.",
+    "Nothing was billed per token: the runs used a subscription sign-in. The figure is what the same tokens would cost on Meta's API at list price.",
+    "Cost per task covers all 23 runs at every level, the Medium timeout included.",
+    "The sweep stamped each run at run time at the list rates; the export recomputes every run from its usage record and matched every stamp."
+  ],
+  "comparison_sha256": "c2aaf1a53b866b231dfa5a98a89ad8716a54d5cac6e76fe9ba16c3645bb674d3",
+  "note": "Per-run estimates are in runs.json (estimated_usd, raw_tokens, token_usage). Judging is excluded."
+}

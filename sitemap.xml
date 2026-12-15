@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vulcanbench.com/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://vulcanbench.com/benchmarks.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://vulcanbench.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://vulcanbench.com/benchmarks.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/leaderboard-v5.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://vulcanbench.com/leaderboard.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vulcanbench.com/leaderboard.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://vulcanbench.com/methodology.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/methodology-notes.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/eval-suite-builder.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
@@ -26,6 +26,7 @@
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-grok47-cursor-v320.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://vulcanbench.com/benchmarks/swe-v4-muse-ember11-v336.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-v326.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-frontier.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://vulcanbench.com/benchmarks/swe-v4-musewonder-full-vs-gpt61-sol-traces.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
@@ -100,8 +101,9 @@
   <url><loc>https://vulcanbench.com/models/grok-4-7.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/grok-voice-think-fast-2-0.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/kimi-k3.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vulcanbench.com/models/muse-ember-1-1.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/muse-spark-1-2.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
-  <url><loc>https://vulcanbench.com/models/muse-wonder-full.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vulcanbench.com/models/muse-wonder-full.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/qwen3-8-27b.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/qwen3-8-max.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://vulcanbench.com/models/reflection-beam.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>

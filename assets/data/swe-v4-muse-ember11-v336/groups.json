@@ -1,0 +1,721 @@
+[
+  {
+    "model": "ember11",
+    "effort": "low",
+    "n": 23,
+    "runs": 23,
+    "timeouts": 0,
+    "timeout_tasks": [],
+    "unpublished_runs": 0,
+    "unpublished_tasks": [],
+    "combined_33": {
+      "n": 23,
+      "mean": 84.53030101637492,
+      "se": 2.4099704448830983
+    },
+    "combined_timeouts_zero": {
+      "n": 23,
+      "mean": 84.53030101637492,
+      "se": 2.4099704448830983
+    },
+    "combined_20_profile": {
+      "n": 23,
+      "mean": 86.54856517461458,
+      "se": 2.383954909468152
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 23,
+        "mean": 85.86128986448334,
+        "se": 2.4266361830009937
+      },
+      "grok": {
+        "n": 23,
+        "mean": 83.19931216826652,
+        "se": 2.403561914588335
+      }
+    },
+    "one_panel_runs": 0,
+    "code_quality": {
+      "n": 23,
+      "mean": 73.64728239481204,
+      "se": 1.843503918179598
+    },
+    "reviewed_score": {
+      "n": 23,
+      "mean": 71.51268115942028,
+      "se": 2.1095280656701196
+    },
+    "intent_recovery": {
+      "n": 23,
+      "mean": 79.33955235585671,
+      "se": 2.536728427341211
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 23,
+      "mean": 67.7536231884058,
+      "se": 2.5325530914220686
+    },
+    "maintainability": {
+      "n": 23,
+      "mean": 75.27173913043478,
+      "se": 1.9218739581928497
+    },
+    "by_panel": {
+      "sol": {
+        "n": 23,
+        "mean": 75.45289855072464,
+        "se": 2.368337024011535
+      },
+      "grok": {
+        "n": 23,
+        "mean": 67.57246376811594,
+        "se": 1.959538736665212
+      }
+    },
+    "functional": {
+      "n": 23,
+      "mean": 90.13478260869566,
+      "se": 4.634983482732559
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 90.13478260869566,
+      "se": 4.634983482732559
+    },
+    "automated_quality": {
+      "n": 23,
+      "mean": 78.34478260869565,
+      "se": 1.2177678130368141
+    },
+    "security": {
+      "n": 23,
+      "mean": 100.0,
+      "se": 0.0
+    },
+    "passed": 15,
+    "passed_all_runs": 15,
+    "hidden_behaviours_fixed": 215,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 16.131563768115942,
+      "se": 4.510492938154461
+    },
+    "minutes_median": 8.12395,
+    "priced_runs": 23,
+    "cli_versions": {
+      "Muse Code 1.4.28 (1.4.28-R10562.1)": 23
+    },
+    "raw_tokens": {
+      "n": 23,
+      "mean": 15679582.869565217,
+      "se": 5897055.901030173
+    },
+    "raw_tokens_total": 360630406,
+    "output_tokens": {
+      "n": 23,
+      "mean": 98193.26086956522,
+      "se": 25753.482926676428
+    },
+    "reasoning_output_tokens": {
+      "n": 23,
+      "mean": 61349.217391304344,
+      "se": 17835.65108684087
+    },
+    "reasoning_output_tokens_median": 28730,
+    "cached_input_share": {
+      "n": 23,
+      "mean": 0.9738387712050863,
+      "se": 0.0028064417261909474
+    },
+    "model_calls": {
+      "n": 23,
+      "mean": 109.21739130434783,
+      "se": 28.74832571318236
+    },
+    "usd": {
+      "n": 23,
+      "mean": 0.07893469565217391,
+      "se": 0.023008279795670706
+    },
+    "usd_total": 1.815498
+  },
+  {
+    "model": "ember11",
+    "effort": "medium",
+    "n": 22,
+    "runs": 23,
+    "timeouts": 1,
+    "timeout_tasks": [
+      "legacy-lodgecore-binary-parity"
+    ],
+    "unpublished_runs": 0,
+    "unpublished_tasks": [],
+    "combined_33": {
+      "n": 22,
+      "mean": 81.55031484651711,
+      "se": 3.2023466644454004
+    },
+    "combined_timeouts_zero": {
+      "n": 23,
+      "mean": 78.00464898362506,
+      "se": 4.683484743150175
+    },
+    "combined_20_profile": {
+      "n": 22,
+      "mean": 83.54643392901863,
+      "se": 3.202138537027083
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 22,
+        "mean": 82.96733078512396,
+        "se": 3.1815282247765007
+      },
+      "grok": {
+        "n": 22,
+        "mean": 80.13329890791027,
+        "se": 3.235873390706786
+      }
+    },
+    "one_panel_runs": 0,
+    "code_quality": {
+      "n": 22,
+      "mean": 73.64819237236591,
+      "se": 1.6747093134941937
+    },
+    "reviewed_score": {
+      "n": 22,
+      "mean": 70.69128787878788,
+      "se": 1.8278804744846264
+    },
+    "intent_recovery": {
+      "n": 22,
+      "mean": 81.53327102190738,
+      "se": 2.5869275439424935
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 22,
+      "mean": 66.95075757575758,
+      "se": 2.3911152275355714
+    },
+    "maintainability": {
+      "n": 22,
+      "mean": 74.43181818181819,
+      "se": 1.622925622778011
+    },
+    "by_panel": {
+      "sol": {
+        "n": 22,
+        "mean": 75.0,
+        "se": 1.9385087716634812
+      },
+      "grok": {
+        "n": 22,
+        "mean": 66.38257575757576,
+        "se": 1.890893112895919
+      }
+    },
+    "functional": {
+      "n": 22,
+      "mean": 84.23181818181818,
+      "se": 6.419476237767142
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 80.5695652173913,
+      "se": 7.144110996349816
+    },
+    "automated_quality": {
+      "n": 22,
+      "mean": 78.46045454545455,
+      "se": 1.1206735909802914
+    },
+    "security": {
+      "n": 22,
+      "mean": 99.54545454545455,
+      "se": 0.31366616333743375
+    },
+    "passed": 13,
+    "passed_all_runs": 13,
+    "hidden_behaviours_fixed": 199,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 22.873752898550723,
+      "se": 7.9891266058690285
+    },
+    "minutes_median": 9.569600000000001,
+    "priced_runs": 23,
+    "cli_versions": {
+      "Muse Code 1.4.28 (1.4.28-R10562.1)": 23
+    },
+    "raw_tokens": {
+      "n": 23,
+      "mean": 15491817.47826087,
+      "se": 4407889.862424432
+    },
+    "raw_tokens_total": 356311802,
+    "output_tokens": {
+      "n": 23,
+      "mean": 114143.04347826086,
+      "se": 24271.151154437943
+    },
+    "reasoning_output_tokens": {
+      "n": 23,
+      "mean": 74790.69565217392,
+      "se": 18275.536239672103
+    },
+    "reasoning_output_tokens_median": 38944,
+    "cached_input_share": {
+      "n": 23,
+      "mean": 0.9790273742060752,
+      "se": 0.001768246274063854
+    },
+    "model_calls": {
+      "n": 23,
+      "mean": 107.73913043478261,
+      "se": 21.585588204805727
+    },
+    "usd": {
+      "n": 23,
+      "mean": 0.0844605652173913,
+      "se": 0.019243185753096248
+    },
+    "usd_total": 1.942593
+  },
+  {
+    "model": "ember11",
+    "effort": "high",
+    "n": 23,
+    "runs": 23,
+    "timeouts": 0,
+    "timeout_tasks": [],
+    "unpublished_runs": 0,
+    "unpublished_tasks": [],
+    "combined_33": {
+      "n": 23,
+      "mean": 85.59161524562394,
+      "se": 1.2531779005380546
+    },
+    "combined_timeouts_zero": {
+      "n": 23,
+      "mean": 85.59161524562394,
+      "se": 1.2531779005380546
+    },
+    "combined_20_profile": {
+      "n": 23,
+      "mean": 87.86285311328987,
+      "se": 1.1659965468681355
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 23,
+        "mean": 86.8146283738001,
+        "se": 1.282684572137251
+      },
+      "grok": {
+        "n": 23,
+        "mean": 84.36860211744776,
+        "se": 1.2433427658884368
+      }
+    },
+    "one_panel_runs": 0,
+    "code_quality": {
+      "n": 23,
+      "mean": 70.92959165340588,
+      "se": 1.709591846550634
+    },
+    "reviewed_score": {
+      "n": 23,
+      "mean": 67.98007246376811,
+      "se": 2.220084993146096
+    },
+    "intent_recovery": {
+      "n": 23,
+      "mean": 78.7949761591066,
+      "se": 2.1878402282691805
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 23,
+      "mean": 64.67391304347827,
+      "se": 2.5447462015342186
+    },
+    "maintainability": {
+      "n": 23,
+      "mean": 71.28623188405797,
+      "se": 2.1198889429934127
+    },
+    "by_panel": {
+      "sol": {
+        "n": 23,
+        "mean": 71.46739130434783,
+        "se": 2.3591861305953006
+      },
+      "grok": {
+        "n": 23,
+        "mean": 64.4927536231884,
+        "se": 2.2361533692350037
+      }
+    },
+    "functional": {
+      "n": 23,
+      "mean": 94.31347826086956,
+      "se": 1.892218996498488
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 94.31347826086956,
+      "se": 1.892218996498488
+    },
+    "automated_quality": {
+      "n": 23,
+      "mean": 77.67086956521739,
+      "se": 1.0933646284241691
+    },
+    "security": {
+      "n": 23,
+      "mean": 99.1304347826087,
+      "se": 0.40405233794981965
+    },
+    "passed": 15,
+    "passed_all_runs": 15,
+    "hidden_behaviours_fixed": 216,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 19.864963043478262,
+      "se": 3.935404440719179
+    },
+    "minutes_median": 11.158700000000001,
+    "priced_runs": 23,
+    "cli_versions": {
+      "Muse Code 1.4.28 (1.4.28-R10562.1)": 23
+    },
+    "raw_tokens": {
+      "n": 23,
+      "mean": 16453195.956521738,
+      "se": 4400635.463680229
+    },
+    "raw_tokens_total": 378423507,
+    "output_tokens": {
+      "n": 23,
+      "mean": 128288.04347826086,
+      "se": 25045.85548955099
+    },
+    "reasoning_output_tokens": {
+      "n": 23,
+      "mean": 84678.91304347826,
+      "se": 18606.130671392188
+    },
+    "reasoning_output_tokens_median": 46769,
+    "cached_input_share": {
+      "n": 23,
+      "mean": 0.9795862412266972,
+      "se": 0.001696343567794215
+    },
+    "model_calls": {
+      "n": 23,
+      "mean": 111.69565217391305,
+      "se": 20.2708375961196
+    },
+    "usd": {
+      "n": 23,
+      "mean": 0.0934874347826087,
+      "se": 0.019964296376818468
+    },
+    "usd_total": 2.150211
+  },
+  {
+    "model": "ember11",
+    "effort": "extra-high",
+    "n": 23,
+    "runs": 23,
+    "timeouts": 0,
+    "timeout_tasks": [],
+    "unpublished_runs": 0,
+    "unpublished_tasks": [],
+    "combined_33": {
+      "n": 23,
+      "mean": 85.43518162055335,
+      "se": 1.6849848635895597
+    },
+    "combined_timeouts_zero": {
+      "n": 23,
+      "mean": 85.43518162055335,
+      "se": 1.6849848635895597
+    },
+    "combined_20_profile": {
+      "n": 23,
+      "mean": 87.50984327464367,
+      "se": 1.532517146508007
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 23,
+        "mean": 86.31959720496894,
+        "se": 1.6740313178603536
+      },
+      "grok": {
+        "n": 22,
+        "mean": 85.2908690377804,
+        "se": 1.6169219501454262
+      }
+    },
+    "one_panel_runs": 1,
+    "code_quality": {
+      "n": 23,
+      "mean": 72.54910767756617,
+      "se": 2.375489606710314
+    },
+    "reviewed_score": {
+      "n": 23,
+      "mean": 69.70108695652173,
+      "se": 2.84475225051428
+    },
+    "intent_recovery": {
+      "n": 23,
+      "mean": 80.14382960035134,
+      "se": 2.6501234429855343
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 23,
+      "mean": 67.48188405797102,
+      "se": 3.1968817002587984
+    },
+    "maintainability": {
+      "n": 23,
+      "mean": 71.92028985507247,
+      "se": 2.6742290161114406
+    },
+    "by_panel": {
+      "sol": {
+        "n": 23,
+        "mean": 72.73550724637681,
+        "se": 2.8752978697248186
+      },
+      "grok": {
+        "n": 22,
+        "mean": 68.08712121212122,
+        "se": 2.6839294982336845
+      }
+    },
+    "functional": {
+      "n": 23,
+      "mean": 92.89521739130434,
+      "se": 2.288419623959343
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 92.89521739130434,
+      "se": 2.288419623959343
+    },
+    "automated_quality": {
+      "n": 23,
+      "mean": 77.23347826086956,
+      "se": 1.4240373780311744
+    },
+    "security": {
+      "n": 23,
+      "mean": 99.78260869565217,
+      "se": 0.2173913043478261
+    },
+    "passed": 15,
+    "passed_all_runs": 15,
+    "hidden_behaviours_fixed": 213,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 29.31858623188406,
+      "se": 7.598535714640727
+    },
+    "minutes_median": 13.701516666666667,
+    "priced_runs": 23,
+    "cli_versions": {
+      "Muse Code 1.4.28 (1.4.28-R10562.1)": 23
+    },
+    "raw_tokens": {
+      "n": 23,
+      "mean": 24443461.304347824,
+      "se": 7380730.419072163
+    },
+    "raw_tokens_total": 562199610,
+    "output_tokens": {
+      "n": 23,
+      "mean": 188648.95652173914,
+      "se": 48450.64995784741
+    },
+    "reasoning_output_tokens": {
+      "n": 23,
+      "mean": 128435.69565217392,
+      "se": 34207.23500029424
+    },
+    "reasoning_output_tokens_median": 51207,
+    "cached_input_share": {
+      "n": 23,
+      "mean": 0.9812740291194482,
+      "se": 0.0015295310189367029
+    },
+    "model_calls": {
+      "n": 23,
+      "mean": 146.65217391304347,
+      "se": 33.054548800815645
+    },
+    "usd": {
+      "n": 23,
+      "mean": 0.1355842608695652,
+      "se": 0.03629060826301584
+    },
+    "usd_total": 3.118438
+  },
+  {
+    "model": "ember11",
+    "effort": "max",
+    "n": 22,
+    "runs": 23,
+    "timeouts": 0,
+    "timeout_tasks": [],
+    "unpublished_runs": 1,
+    "unpublished_tasks": [
+      "legacy-codeccore-binary-parity"
+    ],
+    "combined_33": {
+      "n": 22,
+      "mean": 84.58484334302061,
+      "se": 2.589392287752075
+    },
+    "combined_timeouts_zero": {
+      "n": 22,
+      "mean": 84.58484334302061,
+      "se": 2.589392287752075
+    },
+    "combined_20_profile": {
+      "n": 22,
+      "mean": 86.18814885802902,
+      "se": 2.6070724955520377
+    },
+    "combined_single_judge": {
+      "sol": {
+        "n": 22,
+        "mean": 85.43860265189356,
+        "se": 2.634976629318627
+      },
+      "grok": {
+        "n": 22,
+        "mean": 83.73108403414766,
+        "se": 2.552109070625739
+      }
+    },
+    "one_panel_runs": 0,
+    "code_quality": {
+      "n": 22,
+      "mean": 74.42960792650874,
+      "se": 1.8877753159186423
+    },
+    "reviewed_score": {
+      "n": 22,
+      "mean": 72.30113636363636,
+      "se": 2.2963957040880936
+    },
+    "intent_recovery": {
+      "n": 22,
+      "mean": 80.10553209416845,
+      "se": 2.171815225889396
+    },
+    "intent_recovery_redistributed_runs": 0,
+    "readability": {
+      "n": 22,
+      "mean": 69.98106060606061,
+      "se": 2.7231014928874453
+    },
+    "maintainability": {
+      "n": 22,
+      "mean": 74.62121212121212,
+      "se": 2.0128609403646167
+    },
+    "by_panel": {
+      "sol": {
+        "n": 22,
+        "mean": 75.2840909090909,
+        "se": 2.683611270879206
+      },
+      "grok": {
+        "n": 22,
+        "mean": 69.31818181818181,
+        "se": 1.963460684826584
+      }
+    },
+    "functional": {
+      "n": 22,
+      "mean": 90.54681818181818,
+      "se": 5.132221504363816
+    },
+    "functional_all_runs": {
+      "n": 23,
+      "mean": 90.95782608695652,
+      "se": 4.921200725799084
+    },
+    "automated_quality": {
+      "n": 22,
+      "mean": 78.52545454545455,
+      "se": 1.1150605611788171
+    },
+    "security": {
+      "n": 22,
+      "mean": 95.0,
+      "se": 4.534619119922925
+    },
+    "passed": 17,
+    "passed_all_runs": 18,
+    "hidden_behaviours_fixed": 218,
+    "hidden_behaviours": 231,
+    "minutes": {
+      "n": 23,
+      "mean": 25.22464420289855,
+      "se": 7.263866699526871
+    },
+    "minutes_median": 13.918833333333334,
+    "priced_runs": 23,
+    "cli_versions": {
+      "Muse Code 1.4.28 (1.4.28-R10562.1)": 23
+    },
+    "raw_tokens": {
+      "n": 23,
+      "mean": 17437229.652173914,
+      "se": 3959528.1836998085
+    },
+    "raw_tokens_total": 401056282,
+    "output_tokens": {
+      "n": 23,
+      "mean": 136682.34782608695,
+      "se": 22277.142987781404
+    },
+    "reasoning_output_tokens": {
+      "n": 23,
+      "mean": 92962.69565217392,
+      "se": 17174.045691012223
+    },
+    "reasoning_output_tokens_median": 62838,
+    "cached_input_share": {
+      "n": 23,
+      "mean": 0.9828732129725876,
+      "se": 0.0009699155796369487
+    },
+    "model_calls": {
+      "n": 23,
+      "mean": 113.21739130434783,
+      "se": 17.270340190151263
+    },
+    "usd": {
+      "n": 23,
+      "mean": 0.09934195652173913,
+      "se": 0.018289991581985052
+    },
+    "usd_total": 2.284865
+  }
+]
