@@ -149,7 +149,7 @@ log meters apart and the harness's usage record does not count: 18.4M input
 and 0.10M output tokens over the sweep, which at the same list rates would add
 $1.23 (11%). The saved session logs hold no record of the observer's own
 sessions, so the model behind those calls is not recorded call by call. The
-structure-only traces at
+full traces at
 https://github.com/morganlinton/vulcanbench-muse-ember11-traces show each one.
 
 ## Judges
@@ -249,3 +249,11 @@ Raw prompts and responses, submitted patches and reconstructed sources, the
 quirk answer keys (they describe hidden-test behaviour), reviewer session
 identifiers and usage receipts, solver event streams and Muse Code session
 records, and host binary paths.
+
+That list is about this bundle. The solver's side of every run is published
+separately, in full, at
+https://github.com/morganlinton/vulcanbench-muse-ember11-traces: the task
+prompt, every tool call with its input and output, the model's messages and
+reasoning summaries, and every model call with its tokens and timing, with
+host paths and names rewritten. The judges' prompts and responses are not
+published.

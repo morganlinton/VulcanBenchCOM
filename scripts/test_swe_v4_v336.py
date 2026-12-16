@@ -414,6 +414,10 @@ class EmberPageTests(unittest.TestCase):
         self.assertNotIn(".pdf", self.page_html)
         self.assertEqual(self.page_html.count(TRACES), 3)  # resource tile, helper-call note and withheld note
         self.assertIn("not recorded call by call", self.text)
+        self.assertIn("GitHub, all 115 runs, full content", self.page_html)
+        self.assertIn("published separately, in full", self.text)
+        self.assertNotIn("tructure only", self.page_html)
+        self.assertNotIn("structure-only", self.page_html)
         for target in ("https://github.com/morganlinton/VulcanBench", "https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md",
                        "https://github.com/morganlinton/VulcanBench/blob/main/harness/agent/muse_code.py",
                        "https://github.com/morganlinton/VulcanBench/blob/main/docs/judging/maintenance-v3-operations.md",
@@ -634,6 +638,8 @@ class EmberSiteTests(unittest.TestCase):
         self.assertIn('href="muse-wonder-full.html"', markup)  # the other Meta model on the board
         self.assertEqual(markup.count(TRACES), 1)
         self.assertIn("vulcanbench-muse-ember11-traces", markup)
+        self.assertIn("Full agent traces: Muse Ember 1.1 on Frontier v4", markup)
+        self.assertNotIn("tructure only", markup)
         for e in EFFORTS:
             self.assertIn(f'{groups[e]["combined_33"]["mean"]:.2f} at {label(e)}', text, e)
         for value in ("judged n=23, 22, 23, 23, 22", "78.00 at Medium with its one 3-hour timeout counted as 0", "one Max run has no published Code quality score",
