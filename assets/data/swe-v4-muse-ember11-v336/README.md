@@ -142,9 +142,15 @@ host slept are excluded. The sweep stamped each run at those rates at run
 time; the export recomputes every run's cost from its usage record and
 refuses to write on any mismatch. All 115 runs are priced, the timeout
 included; the sweep comes to $11.31, or about $0.10 per task, at about 17.9M
-raw tokens per task, 97 to 98% of them cached input. `model_calls` includes
-Muse Code's goal and verify reminder observers, which version 1.4.28 runs on
-the main model.
+raw tokens per task, 97 to 98% of them cached input. `model_calls` and every token
+figure are the main agent's. Muse Code 1.4.28 also made 134 goal-reminder
+observer calls and 17 context-compaction calls of its own, which its session
+log meters apart and the harness's usage record does not count: 18.4M input
+and 0.10M output tokens over the sweep, which at the same list rates would add
+$1.23 (11%). The saved session logs hold no record of the observer's own
+sessions, so the model behind those calls is not recorded call by call. The
+structure-only traces at
+https://github.com/morganlinton/vulcanbench-muse-ember11-traces show each one.
 
 ## Judges
 

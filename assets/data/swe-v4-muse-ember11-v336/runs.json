@@ -30,7 +30,7 @@
   "token_fields": {
     "raw_tokens": "Muse Code raw total: input (cached included) plus output",
     "token_usage.reasoning_output_tokens": "the part of output Muse Code reports as reasoning",
-    "model_calls": "model calls Muse Code made in the run, reminder observers included (1.4.28 runs them on the main model)"
+    "model_calls": "model calls the main agent made in the run; Muse Code's own goal-reminder observer and context-compaction calls are metered apart in its session log and are not counted here or in the token fields"
   },
   "model_identity": "provider-reported: Muse Code reports the model it served, and every run reports muse-ember-1.1",
   "discarded_attempts": [

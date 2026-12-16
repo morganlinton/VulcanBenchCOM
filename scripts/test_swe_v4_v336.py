@@ -18,6 +18,7 @@ PAGE = ROOT / "benchmarks" / f"{SLUG}.html"
 MODEL_PAGE = ROOT / "models/muse-ember-1-1.html"
 URL = f"https://vulcanbench.com/benchmarks/{SLUG}.html"
 MODEL_URL = "https://vulcanbench.com/models/muse-ember-1-1.html"
+TRACES = "https://github.com/morganlinton/vulcanbench-muse-ember11-traces"
 EFFORTS = ("low", "medium", "high", "extra-high", "max")
 PANELS = ("sol", "grok")
 PLACEHOLDER = "{{" + "TBD:"  # spelled in two parts so this line does not count itself
@@ -411,7 +412,8 @@ class EmberPageTests(unittest.TestCase):
         self.assertIn("December 15, 2026", self.text)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)
-        self.assertNotIn("-traces", self.page_html)  # no public trace repository exists yet for this sweep
+        self.assertEqual(self.page_html.count(TRACES), 3)  # resource tile, helper-call note and withheld note
+        self.assertIn("not recorded call by call", self.text)
         for target in ("https://github.com/morganlinton/VulcanBench", "https://github.com/morganlinton/VulcanBench/blob/main/docs/DECISIONS.md",
                        "https://github.com/morganlinton/VulcanBench/blob/main/harness/agent/muse_code.py",
                        "https://github.com/morganlinton/VulcanBench/blob/main/docs/judging/maintenance-v3-operations.md",
@@ -576,7 +578,7 @@ class EmberPageTests(unittest.TestCase):
         cost = self.section("cost", "board")
         for needle in ("$0.07 input, $0.002 cached input and $0.35 output", "2026-12-10", "not bills", "nothing was billed per token", "$11.31",
                        "more at every step", "not one setting under five names", "128.4K at Extra-high", "93.0K at Max", "not priced twice",
-                       "reminder observers", "runs on the main model"):
+                       "134 goal-reminder observer calls and 17 context-compaction calls", "does not count them", "would add $1.23, or 11%", "session traces show each one"):
             self.assertIn(needle, cost, needle)
         cq = self.section("code-quality", "judges")
         gaps = [self.groups[e]["by_panel"]["sol"]["mean"] - self.groups[e]["by_panel"]["grok"]["mean"] for e in EFFORTS]
@@ -630,7 +632,8 @@ class EmberSiteTests(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{MODEL_URL}">', markup)
         self.assertIn("Model results &middot; Meta", markup)
         self.assertIn('href="muse-wonder-full.html"', markup)  # the other Meta model on the board
-        self.assertNotIn("-traces", markup)  # no public trace repository exists yet for this sweep
+        self.assertEqual(markup.count(TRACES), 1)
+        self.assertIn("vulcanbench-muse-ember11-traces", markup)
         for e in EFFORTS:
             self.assertIn(f'{groups[e]["combined_33"]["mean"]:.2f} at {label(e)}', text, e)
         for value in ("judged n=23, 22, 23, 23, 22", "78.00 at Medium with its one 3-hour timeout counted as 0", "one Max run has no published Code quality score",
