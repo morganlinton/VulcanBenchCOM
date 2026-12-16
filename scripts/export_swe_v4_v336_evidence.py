@@ -173,7 +173,7 @@ def code_quality_of(reviewed, intent):
 
 
 def muse_usage(run_dir):
-    """The run's one muse_usage record. Muse Code 1.4.28 runs its reminder observers on the main model, so there is no auxiliary usage."""
+    """The run's one muse_usage record: the main agent's calls. No call reported a second model, so there is no auxiliary usage; Muse Code's own goal-reminder and compaction calls are metered apart in the session log and are not in this record."""
     found = [json.loads(line) for line in (run_dir / "trace.jsonl").read_text().splitlines() if '"muse_usage"' in line]
     (event,) = [e for e in found if e.get("type") == "muse_usage"]
     assert not event["data"].get("auxiliary"), run_dir.name
@@ -535,8 +535,8 @@ def main():  # noqa: PLR0912, PLR0915, one linear export
                                          "subscription sign-in, so nothing was billed per token"},
         "token_fields": {"raw_tokens": "Muse Code raw total: input (cached included) plus output",
                          "token_usage.reasoning_output_tokens": "the part of output Muse Code reports as reasoning",
-                         "model_calls": "model calls Muse Code made in the run, reminder observers included (1.4.28 runs them on the "
-                                        "main model)"},
+                         "model_calls": "model calls the main agent made in the run; Muse Code's own goal-reminder observer and context-compaction "
+                                        "calls are metered apart in its session log and are not counted here or in the token fields"},
         "model_identity": "provider-reported: Muse Code reports the model it served, and every run reports muse-ember-1.1",
         "discarded_attempts": [{
             "effort": "medium", "task": "legacy-lodgecore-binary-parity", "scored": False,
