@@ -1513,6 +1513,54 @@
       "best": false
     },
     {
+      "model": "Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "Muse Code",
+      "slug": "muse-ember-1-1",
+      "key": "ember11",
+      "effort": "high",
+      "n": 23,
+      "combined": 85.59161524562394,
+      "combined_se": 1.2531779005380546,
+      "code_quality": 70.92959165340588,
+      "passed": 15,
+      "passed_of": 23,
+      "combined_timeouts_zero": 85.59161524562394,
+      "minutes": 19.864963043478262,
+      "usd": 0.0934874347826087,
+      "raw_tokens": 16453195.956521738,
+      "output_tokens_median": 77473,
+      "output_tokens_mean": 128288.04347826086,
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "code-quality-maintenance-v3.36",
+      "rank": 64,
+      "best": true
+    },
+    {
+      "model": "Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "Muse Code",
+      "slug": "muse-ember-1-1",
+      "key": "ember11",
+      "effort": "extra-high",
+      "n": 23,
+      "combined": 85.43518162055335,
+      "combined_se": 1.6849848635895597,
+      "code_quality": 72.54910767756617,
+      "passed": 15,
+      "passed_of": 23,
+      "combined_timeouts_zero": 85.43518162055335,
+      "minutes": 29.31858623188406,
+      "usd": 0.1355842608695652,
+      "raw_tokens": 24443461.304347824,
+      "output_tokens_median": 79674,
+      "output_tokens_mean": 188648.95652173914,
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "code-quality-maintenance-v3.36",
+      "rank": 65,
+      "best": false
+    },
+    {
       "model": "Amazon Ergo",
       "lab": "Amazon",
       "harness": "Kiro CLI 3.8.1",
@@ -1533,8 +1581,56 @@
       "output_tokens_mean": null,
       "report": "benchmarks/swe-v4-amazon-ergo-v335.html",
       "protocol": "code-quality-maintenance-v3.35",
-      "rank": 64,
+      "rank": 66,
       "best": true
+    },
+    {
+      "model": "Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "Muse Code",
+      "slug": "muse-ember-1-1",
+      "key": "ember11",
+      "effort": "max",
+      "n": 22,
+      "combined": 84.58484334302061,
+      "combined_se": 2.589392287752075,
+      "code_quality": 74.42960792650874,
+      "passed": 18,
+      "passed_of": 23,
+      "combined_timeouts_zero": 84.58484334302061,
+      "minutes": 25.22464420289855,
+      "usd": 0.09934195652173913,
+      "raw_tokens": 17437229.652173914,
+      "output_tokens_median": 100207,
+      "output_tokens_mean": 136682.34782608695,
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "code-quality-maintenance-v3.36",
+      "rank": 67,
+      "best": false
+    },
+    {
+      "model": "Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "Muse Code",
+      "slug": "muse-ember-1-1",
+      "key": "ember11",
+      "effort": "low",
+      "n": 23,
+      "combined": 84.53030101637492,
+      "combined_se": 2.4099704448830983,
+      "code_quality": 73.64728239481204,
+      "passed": 15,
+      "passed_of": 23,
+      "combined_timeouts_zero": 84.53030101637492,
+      "minutes": 16.131563768115942,
+      "usd": 0.07893469565217391,
+      "raw_tokens": 15679582.869565217,
+      "output_tokens_median": 51941,
+      "output_tokens_mean": 98193.26086956522,
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "code-quality-maintenance-v3.36",
+      "rank": 68,
+      "best": false
     },
     {
       "model": "Haiku 5.5",
@@ -1557,7 +1653,7 @@
       "output_tokens_mean": 147480.08695652173,
       "report": "benchmarks/swe-v4-haiku55-v324.html",
       "protocol": "code-quality-maintenance-v3.24",
-      "rank": 65,
+      "rank": 69,
       "best": false
     },
     {
@@ -1581,7 +1677,7 @@
       "output_tokens_mean": 20130.347826086956,
       "report": "benchmarks/swe-v4-gemini4-neon-v332.html",
       "protocol": "code-quality-maintenance-v3.32",
-      "rank": 66,
+      "rank": 70,
       "best": false
     },
     {
@@ -1605,7 +1701,7 @@
       "output_tokens_mean": 110535.30434782608,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 67,
+      "rank": 71,
       "best": true
     },
     {
@@ -1629,7 +1725,7 @@
       "output_tokens_mean": 69085.82608695653,
       "report": "benchmarks/swe-v4-sonnet55-v323.html",
       "protocol": "code-quality-maintenance-v3.23",
-      "rank": 68,
+      "rank": 72,
       "best": false
     },
     {
@@ -1653,7 +1749,7 @@
       "output_tokens_mean": 173660.13043478262,
       "report": "benchmarks/swe-v4-haiku55-v324.html",
       "protocol": "code-quality-maintenance-v3.24",
-      "rank": 69,
+      "rank": 73,
       "best": false
     },
     {
@@ -1677,7 +1773,7 @@
       "output_tokens_mean": 12930.652173913044,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 70,
+      "rank": 74,
       "best": false
     },
     {
@@ -1701,7 +1797,7 @@
       "output_tokens_mean": 52972.565217391304,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 71,
+      "rank": 75,
       "best": false
     },
     {
@@ -1725,7 +1821,7 @@
       "output_tokens_mean": 45157.47826086957,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 72,
+      "rank": 76,
       "best": false
     },
     {
@@ -1749,7 +1845,7 @@
       "output_tokens_mean": 25212.434782608696,
       "report": "benchmarks/swe-v4-sol-v37.html",
       "protocol": "code-quality-maintenance-v3.7",
-      "rank": 73,
+      "rank": 77,
       "best": false
     },
     {
@@ -1773,7 +1869,31 @@
       "output_tokens_mean": 67281.17391304347,
       "report": "benchmarks/swe-v4-sonnet55-v323.html",
       "protocol": "code-quality-maintenance-v3.23",
-      "rank": 74,
+      "rank": 78,
+      "best": false
+    },
+    {
+      "model": "Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "Muse Code",
+      "slug": "muse-ember-1-1",
+      "key": "ember11",
+      "effort": "medium",
+      "n": 22,
+      "combined": 81.55031484651711,
+      "combined_se": 3.2023466644454004,
+      "code_quality": 73.64819237236591,
+      "passed": 13,
+      "passed_of": 23,
+      "combined_timeouts_zero": 78.00464898362506,
+      "minutes": 22.873752898550723,
+      "usd": 0.0844605652173913,
+      "raw_tokens": 15491817.47826087,
+      "output_tokens_median": 66077,
+      "output_tokens_mean": 114143.04347826086,
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "code-quality-maintenance-v3.36",
+      "rank": 79,
       "best": false
     },
     {
@@ -1797,7 +1917,7 @@
       "output_tokens_mean": 78868.63157894737,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 75,
+      "rank": 80,
       "best": false
     },
     {
@@ -1821,7 +1941,7 @@
       "output_tokens_mean": 32666.17391304348,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 76,
+      "rank": 81,
       "best": false
     },
     {
@@ -1845,7 +1965,7 @@
       "output_tokens_mean": 7896.260869565217,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 77,
+      "rank": 82,
       "best": false
     },
     {
@@ -1869,7 +1989,7 @@
       "output_tokens_mean": 7152,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 78,
+      "rank": 83,
       "best": false
     },
     {
@@ -1893,7 +2013,7 @@
       "output_tokens_mean": 68218.17391304347,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 79,
+      "rank": 84,
       "best": false
     },
     {
@@ -1917,7 +2037,7 @@
       "output_tokens_mean": 107518.85714285714,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 80,
+      "rank": 85,
       "best": true
     },
     {
@@ -1941,7 +2061,7 @@
       "output_tokens_mean": 52640.47826086957,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 81,
+      "rank": 86,
       "best": true
     },
     {
@@ -1965,7 +2085,7 @@
       "output_tokens_mean": 33233.391304347824,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 82,
+      "rank": 87,
       "best": false
     },
     {
@@ -1989,7 +2109,7 @@
       "output_tokens_mean": 5475.260869565217,
       "report": "benchmarks/swe-v4-gpt61-terra-v329.html",
       "protocol": "code-quality-maintenance-v3.29",
-      "rank": 83,
+      "rank": 88,
       "best": false
     },
     {
@@ -2013,7 +2133,7 @@
       "output_tokens_mean": 56749.17391304348,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 84,
+      "rank": 89,
       "best": false
     },
     {
@@ -2037,7 +2157,7 @@
       "output_tokens_mean": 45403.82608695652,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 85,
+      "rank": 90,
       "best": false
     },
     {
@@ -2061,7 +2181,7 @@
       "output_tokens_mean": 19983.478260869564,
       "report": "benchmarks/swe-v4-sol-v37.html",
       "protocol": "code-quality-maintenance-v3.7",
-      "rank": 86,
+      "rank": 91,
       "best": false
     },
     {
@@ -2085,7 +2205,7 @@
       "output_tokens_mean": 21682.869565217392,
       "report": "benchmarks/swe-v4-gpt6-sol-v317.html",
       "protocol": "code-quality-maintenance-v3.17",
-      "rank": 87,
+      "rank": 92,
       "best": false
     },
     {
@@ -2109,7 +2229,7 @@
       "output_tokens_mean": 20601.217391304348,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 88,
+      "rank": 93,
       "best": false
     },
     {
@@ -2133,7 +2253,7 @@
       "output_tokens_mean": 86908.91304347826,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 89,
+      "rank": 94,
       "best": true
     },
     {
@@ -2157,7 +2277,7 @@
       "output_tokens_mean": 115760.69565217392,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 90,
+      "rank": 95,
       "best": false
     },
     {
@@ -2181,7 +2301,7 @@
       "output_tokens_mean": 29336.043478260868,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 91,
+      "rank": 96,
       "best": false
     },
     {
@@ -2205,7 +2325,7 @@
       "output_tokens_mean": 16828.304347826088,
       "report": "benchmarks/swe-v4-terra-v36.html",
       "protocol": "code-quality-maintenance-v3.6",
-      "rank": 92,
+      "rank": 97,
       "best": false
     },
     {
@@ -2229,7 +2349,7 @@
       "output_tokens_mean": 35920.30434782609,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 93,
+      "rank": 98,
       "best": false
     },
     {
@@ -2253,7 +2373,7 @@
       "output_tokens_mean": 42268.260869565216,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 94,
+      "rank": 99,
       "best": false
     },
     {
@@ -2277,7 +2397,7 @@
       "output_tokens_mean": 19703.91304347826,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 95,
+      "rank": 100,
       "best": false
     },
     {
@@ -2301,7 +2421,7 @@
       "output_tokens_mean": 19643.739130434784,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 96,
+      "rank": 101,
       "best": false
     },
     {
@@ -2325,7 +2445,7 @@
       "output_tokens_mean": 5445.782608695652,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 97,
+      "rank": 102,
       "best": false
     },
     {
@@ -2349,7 +2469,7 @@
       "output_tokens_mean": 8520.565217391304,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 98,
+      "rank": 103,
       "best": false
     },
     {
@@ -2373,7 +2493,7 @@
       "output_tokens_mean": 6406.826086956522,
       "report": "benchmarks/swe-v4-gpt55-luna-v35.html",
       "protocol": "code-quality-maintenance-v3.5",
-      "rank": 99,
+      "rank": 104,
       "best": false
     },
     {
@@ -2397,7 +2517,7 @@
       "output_tokens_mean": 10815.04347826087,
       "report": "benchmarks/swe-v4-gpt6-luna-v316.html",
       "protocol": "code-quality-maintenance-v3.16",
-      "rank": 100,
+      "rank": 105,
       "best": false
     },
     {
@@ -2421,7 +2541,7 @@
       "output_tokens_mean": 2326.3478260869565,
       "report": "benchmarks/swe-v4-beam-v328.html",
       "protocol": "code-quality-maintenance-v3.28",
-      "rank": 101,
+      "rank": 106,
       "best": false
     }
   ],
@@ -2712,6 +2832,21 @@
           "Kiro CLI 3.8.1",
           "amazon-ergo",
           "Amazon"
+        ]
+      }
+    },
+    {
+      "bundle": "swe-v4-muse-ember11-v336",
+      "report": "benchmarks/swe-v4-muse-ember11-v336.html",
+      "protocol": "v3.36",
+      "pass_over_all_runs": true,
+      "judges": "GPT-6.1 Sol and Grok 4.6",
+      "models": {
+        "ember11": [
+          "Muse Ember 1.1",
+          "Muse Code",
+          "muse-ember-1-1",
+          "Meta"
         ]
       }
     }
@@ -3314,6 +3449,41 @@
         "usd_vs_best": 0.7919775994218672,
         "minutes_vs_best": 0.8533808039962124,
         "passed": 18,
+        "n": 23
+      }
+    },
+    "ember11": {
+      "model": "Muse Ember 1.1",
+      "best_effort": "high",
+      "best_combined": 85.59161524562394,
+      "spread": 1.061314229249021,
+      "shape": "flat",
+      "basis": "cost then time",
+      "critical": {
+        "effort": "high",
+        "combined": 85.59161524562394,
+        "gap": 0.0,
+        "usd_vs_best": 1.0,
+        "minutes_vs_best": 1.0,
+        "passed": 15,
+        "n": 23
+      },
+      "routine": {
+        "effort": "low",
+        "combined": 84.53030101637492,
+        "gap": 1.061314229249021,
+        "usd_vs_best": 0.8443348117928892,
+        "minutes_vs_best": 0.8120611013878524,
+        "passed": 15,
+        "n": 23
+      },
+      "rough": {
+        "effort": "low",
+        "combined": 84.53030101637492,
+        "gap": 1.061314229249021,
+        "usd_vs_best": 0.8443348117928892,
+        "minutes_vs_best": 0.8120611013878524,
+        "passed": 15,
         "n": 23
       }
     },

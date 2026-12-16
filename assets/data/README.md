@@ -77,6 +77,14 @@ GPT-6.2 Sol report under Code quality protocol v3.31, exported by
 Cursor usage-limit pause and list-price cost. `swe-v4-gpt62-sol-v331-scores.csv`
 holds its five effort aggregates.
 
+`swe-v4-muse-ember11-v336/` is the public record of the December 15, 2026
+Muse Ember 1.1 report under Code quality protocol v3.36, exported by
+`scripts/export_swe_v4_v336_evidence.py`; its README explains the judge panel
+(GPT-6.1 Sol and Grok 4.6, because Muse Spark 1.3 cannot judge a Meta model),
+the Muse Code settings, the Medium timeout, the unpublished Max run, the
+one-judge row, the two judging stops and API-equivalent cost.
+`swe-v4-muse-ember11-v336-scores.csv` holds its five effort aggregates.
+
 `swe-v4-amazon-ergo-v335/` is the public record of the December 9, 2026
 Amazon Ergo report under Code quality protocol v3.35, exported by
 `scripts/export_swe_v4_v335_evidence.py`; its README explains the judge panel

@@ -273,7 +273,9 @@ class ErgoPageTests(unittest.TestCase):
     def test_comparison_matches_the_board(self):
         board = board_rows()
         ergo = board["Amazon Ergo", "default"]
-        self.assertEqual((ergo["rank"], ergo["n"], ergo["passed"]), ("64", "19", "14"))
+        # The page describes the board as published on December 9, 2026: columns added later (Muse Ember 1.1) are set aside and ranks recounted.
+        earlier = sorted((r for r in board.values() if r["model"] != "Muse Ember 1.1"), key=lambda r: int(r["rank"]))
+        self.assertEqual((earlier.index(ergo) + 1, len(earlier), ergo["n"], ergo["passed"]), (64, 101, "19", "14"))
         comparison = self.page_html[self.page_html.index('id="comparison"'):self.page_html.index('id="credits"')]
         for model, effort, name, key in COMPARATORS:
             b = board[model, effort]
@@ -350,7 +352,7 @@ class ErgoSiteTests(unittest.TestCase):
         leaderboard = (ROOT / "leaderboard.html").read_text()
         self.assertIn('<a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo</a>', leaderboard)
         self.assertEqual(len(re.findall(r'"key":"ergo","effort":"default"', leaderboard)), 1)
-        self.assertIn("Amazon Ergo, run on request, was added on 2026-12-09", leaderboard)
+        self.assertIn("Amazon Ergo and Muse Ember 1.1, run on request, were added on 2026-12-09 and 2026-12-15", leaderboard)
         index = (ROOT / "benchmarks.html").read_text()
         self.assertLess(index.index("swe-v4-amazon-ergo-v335.html"), index.index("swe-v4-gpt62-astra-v333.html"))
         home = (ROOT / "index.html").read_text()

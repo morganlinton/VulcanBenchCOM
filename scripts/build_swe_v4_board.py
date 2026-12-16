@@ -107,6 +107,13 @@ SOURCES = [
     {"bundle": "swe-v4-amazon-ergo-v335", "report": "benchmarks/swe-v4-amazon-ergo-v335.html", "protocol": "v3.35", "pass_over_all_runs": True,
      "zero_field": "combined_unjudged_zero", "judges": "GPT-6.1 Sol and Grok 4.6",
      "models": {"ergo": ("Amazon Ergo", "Kiro CLI 3.8.1", "amazon-ergo", "Amazon")}},
+    # Muse Ember 1.1 is judged by GPT-6.1 Sol and Grok 4.6 under v3.36 (Muse Spark 1.3 is not neutral for Meta). One timeout at
+    # medium, so passes count over all 23 runs and that cell carries the timeouts-as-0 figure. Max codeccore is unpublished (Grok's
+    # probe has no valid response; marked invalid by hand) and extra-high tallycore is scored from Sol alone. $/task is
+    # API-equivalent at Meta's list price for Ember; the runs used a subscription sign-in.
+    {"bundle": "swe-v4-muse-ember11-v336", "report": "benchmarks/swe-v4-muse-ember11-v336.html", "protocol": "v3.36", "pass_over_all_runs": True,
+     "judges": "GPT-6.1 Sol and Grok 4.6",
+     "models": {"ember11": ("Muse Ember 1.1", "Muse Code", "muse-ember-1-1", "Meta")}},
 ]
 FOOTNOTES = {
     "fable": "Fable 5.1 runs include 11 disclosed Opus 4.8 fallbacks across the sweep; they stay in the population.",
@@ -224,6 +231,15 @@ FOOTNOTES = {
              "Kiro's 300-request cap and {nochange} changed no source file, so they count as failed and the combined score with them as "
              "0 is {zero:.2f}. Hedgecore was run twice: its first attempt ended on an ungraded output-limit stop. Kiro reports plan "
              "credits ({credits:.1f} per task), not tokens, so $/task and tokens are unavailable."),
+    "ember11": ("Muse Ember 1.1 (Meta) ran in Muse Code 1.4.28 on a subscription sign-in in Standard mode and is judged by GPT-6.1 Sol "
+                "and Grok 4.6 under v3.36, both passing calibration on every gate, because Muse Spark 1.3 cannot judge a Meta model; "
+                "Sol rates Ember's code about {gap:.0f} points above Grok does. Medium is judged on {med_n} of 23 tasks: lodgecore "
+                "reached the 3-hour bound (the rerun of an attempt the host's sleep broke), and with it as 0 the combined score is "
+                "{med_zero:.2f}. Max is judged on {max_n} of 23: on codeccore, Grok 4.6's intent probe had no valid response on either "
+                "attempt and was marked invalid by hand, so the protocol publishes no Code quality score for that run, which passed "
+                "and is priced. At extra-high, tallycore has Code quality from Sol alone: Grok 4.6's review quoted code the submission "
+                "does not contain. The judging round stopped twice and resumed on the same calls. $/task is API-equivalent at Meta's "
+                "list price."),
     "sol": "GPT-5.6 Sol at max is judged on 22 of 23 tasks: on codeccore, Grok 4.6's intent probe quoted an excerpt absent from the code on both attempts, so the v3.7 protocol publishes no Code quality score for that run; the run passed its tests and is priced.",
 }
 
@@ -284,7 +300,7 @@ def rows():
     return out
 
 
-COLORS = {"fable": "#E8590C", "opus55": "#A61E4D", "astra": "#0CA678", "terra": "#1098AD", "luna": "#E64980", "gpt55": "#6B7280", "sol": "#C77C02", "gpt6luna": "#9C36B5", "gpt6sol": "#8F9A00", "gpt61sol": "#2B8A3E", "grok47cursor": "#3B5BDB", "sonnet55": "#C92A2A", "haiku55": "#8B4513", "musewonderfull": "#0866FF", "dsflash": "#5786FE", "beam": "#212529", "gpt61terra": "#330099", "fable52": "#5F0F40", "gpt62sol": "#1864AB", "neon": "#A142F4", "gpt62astra": "#2D6A4F", "ergo": "#F08C00"}  # one distinct hue per model, dark enough to read on the white chart and page; Anthropic in warm reds
+COLORS = {"fable": "#E8590C", "opus55": "#A61E4D", "astra": "#0CA678", "terra": "#1098AD", "luna": "#E64980", "gpt55": "#6B7280", "sol": "#C77C02", "gpt6luna": "#9C36B5", "gpt6sol": "#8F9A00", "gpt61sol": "#2B8A3E", "grok47cursor": "#3B5BDB", "sonnet55": "#C92A2A", "haiku55": "#8B4513", "musewonderfull": "#0866FF", "dsflash": "#5786FE", "beam": "#212529", "gpt61terra": "#330099", "fable52": "#5F0F40", "gpt62sol": "#1864AB", "neon": "#A142F4", "gpt62astra": "#2D6A4F", "ergo": "#F08C00", "ember11": "#66A80F"}  # one distinct hue per model, dark enough to read on the white chart and page; Anthropic in warm reds
 
 
 TOLERANCES = {"critical": 1.0, "routine": 3.0, "rough": 5.0}
@@ -347,6 +363,8 @@ def mark(r):
         return "&Dagger;&Dagger;&Dagger;"
     if r["key"] == "ergo":
         return "&sect;&sect;&sect;"
+    if r["key"] == "ember11":
+        return "&para;&para;&para;"
     return {"grok47cursor": "&loz;", "sonnet55": "&dagger;&dagger;", "haiku55": "&Dagger;&Dagger;", "musewonderfull": "&sect;&sect;",
             "dsflash": "&para;&para;", "beam": "&loz;&loz;", "fable52": "&Vert;&Vert;"}.get(r["key"], "")
 
@@ -431,6 +449,19 @@ def ergo_footnote(board):
                                     zero=cell["combined_timeouts_zero"], credits=g["kiro_credits"]["mean"])
 
 
+def ember11_footnote(board):
+    cells = {r["effort"]: r for r in board if r["key"] == "ember11"}
+    groups = {g["effort"]: g for g in read("swe-v4-muse-ember11-v336/groups.json")}
+    assert set(cells) == set(groups) == {"low", "medium", "high", "extra-high", "max"} and all(r["passed_of"] == 23 for r in cells.values())
+    assert [e for e, g in groups.items() if g["timeouts"]] == ["medium"] and [e for e, g in groups.items() if g["unpublished_runs"]] == ["max"]
+    assert [e for e, g in groups.items() if g["one_panel_runs"]] == ["extra-high"]
+    assert all(cells[e]["n"] == 23 and cells[e]["combined_timeouts_zero"] == cells[e]["combined"] for e in ("low", "high", "extra-high"))
+    assert cells["max"]["combined_timeouts_zero"] == cells["max"]["combined"]
+    gap = statistics.mean(g["by_panel"]["sol"]["mean"] - g["by_panel"]["grok"]["mean"] for g in groups.values())
+    return FOOTNOTES["ember11"].format(gap=gap, med_n=cells["medium"]["n"], med_zero=cells["medium"]["combined_timeouts_zero"],
+                                       max_n=cells["max"]["n"])
+
+
 def fable52_footnote(board):
     groups = read("swe-v4-fable52-v330/groups.json")
     assert all(r["n"] == r["passed_of"] == r["passed"] == 23 for r in board if r["key"] == "fable52")
@@ -464,7 +495,7 @@ def render(board):
              ("&Dagger;&Dagger;", haiku55_footnote(board)), ("&sect;&sect;", musewonder_footnote(board)), ("&para;&para;", dsflash_footnote(board)),
              ("&loz;&loz;", beam_footnote(board)), ("**", gpt61terra_footnote(board)), ("&Vert;&Vert;", fable52_footnote(board)), ("***", gpt62sol_footnote(board)),
              ("&dagger;&dagger;&dagger;", neon_footnote(board)), ("&Dagger;&Dagger;&Dagger;", gpt62astra_footnote(board)),
-             ("&sect;&sect;&sect;", ergo_footnote(board))]
+             ("&sect;&sect;&sect;", ergo_footnote(board)), ("&para;&para;&para;", ember11_footnote(board))]
     return (f"{START}\n"
             f"<script>window.VB_V4 = {payload};</script>\n"
             '<div id="v4app" class="v4app" aria-live="polite"></div>\n'
@@ -472,10 +503,10 @@ def render(board):
             '<details class="lb-notes"><summary>Notes on the board and on individual columns</summary>\n'
             f'<p>{len(models)} models, {len(board)} model&times;effort columns, {runs:,} runs. Combined score is 50% functional '
             "correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 "
-            "under one frozen protocol (v3.4 to v3.7, v3.15 to v3.18, v3.20, v3.23, v3.24, v3.26, v3.27 to v3.29, v3.30.2, v3.30.3, v3.31 to v3.33 and v3.35 apply the same rubric, controls and gates to each population; v3.20 "
+            "under one frozen protocol (v3.4 to v3.7, v3.15 to v3.18, v3.20, v3.23, v3.24, v3.26, v3.27 to v3.29, v3.30.2, v3.30.3, v3.31 to v3.33, v3.35 and v3.36 apply the same rubric, controls and gates to each population; v3.20 "
             "seats GPT-6.1 Sol in place of Grok 4.6 to judge Grok 4.7, see &loz;; v3.23 and v3.24 judge Grok 4.6 through a newer Cursor CLI, see &dagger;&dagger; and &Dagger;&Dagger;; "
             "v3.26 to v3.26.5 seat Claude Opus 5.5 and GPT-6.1 Sol to judge Muse Wonder Full, see &sect;&sect;; "
-            "v3.27 and v3.28 seat GPT-6.1 Sol in place of Grok 4.6 to judge DeepSeek V4.1 Flash and Reflection Beam, see &para;&para; and &loz;&loz;; v3.30.2 and v3.30.3 seat GPT-6.1 Sol after Grok 4.6 failed its exam, to judge Claude Fable 5.2, see &Vert;&Vert;; v3.35 seats GPT-6.1 Sol in place of Muse Spark 1.3 to judge Amazon Ergo, see &sect;&sect;&sect;). The shaded top-left corner of the chart is the quadrant to focus on: levels that score 80 or more for less than the median cost (or tokens, or minutes) of the plotted levels. "
+            "v3.27 and v3.28 seat GPT-6.1 Sol in place of Grok 4.6 to judge DeepSeek V4.1 Flash and Reflection Beam, see &para;&para; and &loz;&loz;; v3.30.2 and v3.30.3 seat GPT-6.1 Sol after Grok 4.6 failed its exam, to judge Claude Fable 5.2, see &Vert;&Vert;; v3.35 and v3.36 seat GPT-6.1 Sol in place of Muse Spark 1.3 to judge Amazon Ergo and Muse Ember 1.1, see &sect;&sect;&sect; and &para;&para;&para;). The shaded top-left corner of the chart is the quadrant to focus on: levels that score 80 or more for less than the median cost (or tokens, or minutes) of the plotted levels. "
             "Completion tokens are the model's own output per task, reasoning included. $/task is API-equivalent at list rates from the solver receipts; every model here ran on a subscription except DeepSeek V4.1 Flash, "
             "which ran on a metered DeepSeek API key and is shown at DeepSeek&rsquo;s off-peak list price, see &para;&para;. "
             "Grok 4.7 and Reflection Beam have no list price, so their $/task is unavailable and they appear on the Tokens and Minutes views only. "
@@ -489,7 +520,7 @@ def render(board):
             '<a href="benchmarks/swe-v4-astra-fable51-v34.html">Astra vs. Fable 5.1</a>, '
             '<a href="benchmarks/swe-v4-gpt55-luna-v35.html">GPT-5.5 vs. Luna</a>, <a href="benchmarks/swe-v4-terra-v36.html">Terra</a>, '
             '<a href="benchmarks/swe-v4-sol-v37.html">Sol</a>, <a href="benchmarks/swe-v4-opus55-v315.html">Opus 5.5</a>, '
-            '<a href="benchmarks/swe-v4-gpt6-luna-v316.html">GPT-6 Luna</a>, <a href="benchmarks/swe-v4-gpt6-sol-v317.html">GPT-6 Sol</a>, <a href="benchmarks/swe-v4-gpt61-sol-v318.html">GPT-6.1 Sol</a>, <a href="benchmarks/swe-v4-grok47-cursor-v320.html">Grok 4.7</a>, <a href="benchmarks/swe-v4-sonnet55-v323.html">Sonnet 5.5</a>, <a href="benchmarks/swe-v4-haiku55-v324.html">Haiku 5.5</a>, <a href="benchmarks/swe-v4-musewonder-full-v326.html">Muse Wonder Full</a>, <a href="benchmarks/swe-v4-deepseek-flash-v327.html">DeepSeek V4.1 Flash</a>, <a href="benchmarks/swe-v4-beam-v328.html">Reflection Beam</a>, <a href="benchmarks/swe-v4-gpt61-terra-v329.html">GPT-6.1 Terra</a>, <a href="benchmarks/swe-v4-fable52-v330.html">Claude Fable 5.2</a>, <a href="benchmarks/swe-v4-gpt62-sol-v331.html">GPT-6.2 Sol</a>, <a href="benchmarks/swe-v4-gemini4-neon-v332.html">Gemini 4 Neon</a>, <a href="benchmarks/swe-v4-gpt62-astra-v333.html">GPT-6.2 Astra</a>, <a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo</a>. '
+            '<a href="benchmarks/swe-v4-gpt6-luna-v316.html">GPT-6 Luna</a>, <a href="benchmarks/swe-v4-gpt6-sol-v317.html">GPT-6 Sol</a>, <a href="benchmarks/swe-v4-gpt61-sol-v318.html">GPT-6.1 Sol</a>, <a href="benchmarks/swe-v4-grok47-cursor-v320.html">Grok 4.7</a>, <a href="benchmarks/swe-v4-sonnet55-v323.html">Sonnet 5.5</a>, <a href="benchmarks/swe-v4-haiku55-v324.html">Haiku 5.5</a>, <a href="benchmarks/swe-v4-musewonder-full-v326.html">Muse Wonder Full</a>, <a href="benchmarks/swe-v4-deepseek-flash-v327.html">DeepSeek V4.1 Flash</a>, <a href="benchmarks/swe-v4-beam-v328.html">Reflection Beam</a>, <a href="benchmarks/swe-v4-gpt61-terra-v329.html">GPT-6.1 Terra</a>, <a href="benchmarks/swe-v4-fable52-v330.html">Claude Fable 5.2</a>, <a href="benchmarks/swe-v4-gpt62-sol-v331.html">GPT-6.2 Sol</a>, <a href="benchmarks/swe-v4-gemini4-neon-v332.html">Gemini 4 Neon</a>, <a href="benchmarks/swe-v4-gpt62-astra-v333.html">GPT-6.2 Astra</a>, <a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo</a>, <a href="benchmarks/swe-v4-muse-ember11-v336.html">Muse Ember 1.1</a>. '
             '<a href="assets/data/swe-v4-board.csv" download>Download the board as CSV</a>.</p>\n'
             "</details>\n"
             f"{END}")
