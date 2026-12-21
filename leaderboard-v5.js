@@ -167,11 +167,11 @@
           var env = envOf(l[0], t[0]), top = ceiling.indexOf(env) >= 0;
           if (!env) return '<td class="v5cell empty">n/a</td>';
           var won = (r.solved_envs || {})[env] || 0, n = r.n_runs, all = won === n;
-          var shade = (0.05 + 0.45 * won / n).toFixed(3);
+          var shade = (0.05 + 0.3 * won / n).toFixed(3);
           var dots = r.runs.map(function (x) { return solvedIn[r.ref + "|" + x.run + "|" + env] ? "&#9679;" : "&#9675;"; }).join(" ");
           var said = won ? "solved in " + (all && n > 1 ? "all " + n + " runs" : won + " of " + plural(n, "run", "runs")) : "not solved in any run";
           var big = won + '<span class="v5of"> / ' + n + "</span>";
-          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '" style="background:rgba(66,123,88,' + shade + ')" title="' + esc(env) + ": " + said + '">' +
+          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '"' + (all ? "" : ' style="background:rgba(11,11,11,' + shade + ')"') + ' title="' + esc(env) + ": " + said + '">' +
             '<span class="v5env">' + esc(short(env)) + (top ? ' <span class="v5ceil" title="Ceiling reached in calibration">&#9650;</span>' : "") + "</span>" +
             "<b>" + big + "</b>" + (n > 1 ? '<span class="v5runs">' + dots + "</span>" : "") + "</td>";
         }).join("") + "</tr>";
@@ -179,7 +179,7 @@
       return '<figure class="v5map"><figcaption>' + modelCell(r, plural(r.n_runs, "run", "runs") + " &middot; " + count(r.envs_solved_mean) + " of " + num(r.envs_total) + " solved per run") + "</figcaption>" +
         '<table><thead><tr><th></th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead><tbody>' + grid + "</tbody></table></figure>";
     }).join("");
-    return section("grid", "The grid", "For each environment, how many of a model&rsquo;s runs fully solved it, with one mark per run (&#9679; solved, &#9675; not solved). Shading follows the share of runs that solved it, and a heavy outline marks an environment solved in every run. " +
+    return section("grid", "The grid", "For each environment, how many of a model&rsquo;s runs fully solved it, with one mark per run (&#9679; solved, &#9675; not solved). Shading follows the share of runs that solved it, and solid black marks an environment solved in every run. " +
       "&#9650; marks the " + plural(ceiling.length, "environment", "environments") + " where a calibration model reached the ceiling.") +
       '<div class="v5maps">' + cards + "</div>";
   }
@@ -191,9 +191,9 @@
   }
 
   // Charts at the top: one bar chart per measure, then score against cost with the Pareto frontier.
-  var LAB_COLORS = { Anthropic: "#c4622d", OpenAI: "#2f2c28", DeepSeek: "#3d6fb6" };
+  var LAB_COLORS = { Anthropic: "#D97757", OpenAI: "#10A37F", DeepSeek: "#5786FE" };
   var SVGNS = 'xmlns="http://www.w3.org/2000/svg"';
-  function labColor(r) { return LAB_COLORS[model(r.model).lab] || "#6f6a62"; }
+  function labColor(r) { return LAB_COLORS[model(r.model).lab] || "#5f5f5f"; }
   function nameLines(r) { var n = model(r.model).name, i = n.indexOf(" "); return i < 0 ? [n] : [n.slice(0, i), n.slice(i + 1)]; }
   function niceStep(span) {
     var raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
@@ -247,7 +247,7 @@
   function charts(rows) {
     var labs = [], prov = rows.some(function (r) { return r.provisional; });
     rows.forEach(function (r) { var l = model(r.model).lab; if (l && labs.indexOf(l) < 0) labs.push(l); });
-    var legend = labs.map(function (l) { return '<span><i style="background:' + (LAB_COLORS[l] || "#6f6a62") + '"></i>' + esc(l) + "</span>"; }).join("") +
+    var legend = labs.map(function (l) { return '<span><i style="background:' + (LAB_COLORS[l] || "#5f5f5f") + '"></i>' + esc(l) + "</span>"; }).join("") +
       (prov ? '<span><i class="hatched"></i>* Provisional: fewer than three whole runs</span>' : "");
     return '<div class="v5charts">' +
       barChart(rows, { id: "score", title: "Score", sub: "Environments fully solved, mean share of 12 per run, &plusmn;1 standard error",
@@ -302,8 +302,8 @@
       out.push("<g><title>" + esc(model(r.model).name) + ": score " + pct(r.solved_rate) + ", " + usd(r.cost_per_run_usd) + " per run" +
         (r.provisional ? " (provisional)" : "") + (frontier.indexOf(r) >= 0 ? ", on the frontier" : "") + "</title>" +
         '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + (r.provisional ? "#fff" : col) + '" stroke="' + col + '" stroke-width="' + (r.provisional ? 3 : 1.5) + '"/>' +
-        txt(px + dx, py - 2, esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
-        txt(px + dx, py + 12, pct(r.solved_rate) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
+        txt(px + dx, py + (left ? -24 : 19), esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
+        txt(px + dx, py + (left ? -9 : 34), pct(r.solved_rate) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
     });
     var aria = "Score against cost per run: " + pts.map(function (r) { return model(r.model).name + " " + pct(r.solved_rate) + " at " + usd(r.cost_per_run_usd); }).join(", ") +
       ". On the Pareto frontier: " + frontier.map(function (r) { return model(r.model).name; }).join(", ") + ".";

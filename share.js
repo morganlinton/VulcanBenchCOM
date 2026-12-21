@@ -2,13 +2,13 @@
 (function () {
   "use strict";
 
-  var PAPER   = "#f7f4ee";
-  var INK     = "#1c1a17";
-  var SOFT    = "#3a362f";
-  var FAINT   = "#6f6a62";
-  var EMBER   = "#b4490c";
-  var LINE    = "#1c1a17";
-  var EVEN_BG = "#f1eee8";
+  var PAPER   = "#ffffff";
+  var INK     = "#0b0b0b";
+  var SOFT    = "#3b3b3b";
+  var FAINT   = "#5f5f5f";
+  var EMBER   = "#0b0b0b";
+  var LINE    = "#0b0b0b";
+  var EVEN_BG = "#f4f4f4";
 
   var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
   var SERIF   = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
@@ -132,7 +132,7 @@
     ctx.fillStyle = EMBER;
     ctx.fillRect(0, 0, cardW, ACCENT);
 
-    ctx.strokeStyle = "rgba(28,26,23,0.12)";
+    ctx.strokeStyle = "rgba(11,11,11,0.12)";
     ctx.lineWidth = 1;
     ctx.strokeRect(0.5, ACCENT + 0.5, cardW - 1, cardH - ACCENT - 1);
 

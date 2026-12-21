@@ -11,5 +11,6 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for regression test
 including the Frontier v4 bundle and report page checks.
 Run the matching `python3 scripts/verify_swe_v4_v3N_pdf.py` (needs pypdf) after regenerating a PDF.
 Run `python3 scripts/build_swe_v4_board.py --check` after touching any Frontier v4 bundle; the leaderboard block is generated from them.
+Run `python3 scripts/build_home.py` after either board changes; the home page results are generated from frontier-v5-board.json and assets/data/swe-v4-board.json, and CI checks they are current.
 Run `python3 scripts/check_writing.py --base origin/main` before committing.
 Keep the current preview PR unmerged until the user approves a merge.

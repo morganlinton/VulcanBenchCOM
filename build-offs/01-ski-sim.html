@@ -35,7 +35,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -53,10 +53,10 @@
   "publisher": {"@id": "https://vulcanbench.com/#org"}
 }
 </script>
-<link rel="stylesheet" href="../style.css?v=35">
-<link rel="stylesheet" href="../analysis.css?v=1">
-<link rel="stylesheet" href="../reports.css?v=1">
-<link rel="stylesheet" href="../build-offs.css?v=1">
+<link rel="stylesheet" href="../style.css?v=40">
+<link rel="stylesheet" href="../analysis.css?v=2">
+<link rel="stylesheet" href="../reports.css?v=2">
+<link rel="stylesheet" href="../build-offs.css?v=2">
 </head>
 <body>
 
@@ -66,7 +66,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -211,7 +212,7 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 <script src="../build-off-vote.js?v=1" defer></script>
 </body>
 </html>

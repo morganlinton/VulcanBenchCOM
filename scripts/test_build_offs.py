@@ -37,7 +37,7 @@ class BuildOffTests(unittest.TestCase):
                 continue
             text = page.read_text()
             rel = page.relative_to(ROOT).as_posix()
-            nav = re.search(r'<nav class="nav">.*?</nav>', text, re.S)
+            nav = re.search(r'<nav class="nav" id="site-nav" aria-label="Main">.*?</nav>', text, re.S)
             self.assertIsNotNone(nav, rel)
             self.assertNotIn("build-offs.html", nav.group(0), rel)
             self.assertNotRegex(text, r'(?:id|class)="promo|vb-promo-hidden', rel)

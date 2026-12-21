@@ -92,7 +92,7 @@
       if (split === null) return T + (1 - (v - lo) / (hi - lo)) * h;
       return v >= split ? T + (1 - (v - split) / (hi - split)) * h * SHARE : T + h * SHARE + (split - v) / (split - lo) * h * (1 - SHARE);
     }
-    var INK = "#1c1a17", SOFT = "#6f6a62", GRID = "#1c1a17", BG = "#ffffff";
+    var INK = "#0b0b0b", SOFT = "#5f5f5f", GRID = "#0b0b0b", BG = "#ffffff";
     var yaxis = '<rect x="0" y="0" width="' + L + '" height="' + H + '" fill="' + BG + '"/>';
     var g = '<defs><clipPath id="v4clip"><rect x="0" y="' + (T - 10) + '" width="' + PW + '" height="' + (H - T - B + 16) + '"/></clipPath></defs>' +
       '<rect x="0" y="0" width="' + PW + '" height="' + H + '" fill="' + BG + '"/>';
@@ -115,7 +115,7 @@
       '<polyline fill="none" stroke="' + QINK + '" stroke-opacity="0.85" stroke-width="1.5" stroke-dasharray="5 4" points="' + qx.toFixed(1) + "," + T + " " + qx.toFixed(1) + "," + qy.toFixed(1) + " 0," + qy.toFixed(1) + '"/>' +
       '<text x="' + (P + 6) + '" y="' + (T + 16) + '" font-size="12" font-weight="700" fill="' + QINK + '">' + qlabel + "</text>";
     g += '<text x="' + P + '" y="' + (T - 14) + '" font-size="13" font-weight="600" fill="' + INK + '">VulcanBench Frontier v4 score' + (zoom === "top" ? ", " + lo + " and up" : "") + "</text>";
-    g += '<text x="' + ((VIEW - room) / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" fill="#3d3a35">' + esc(ax.label) + "</text>";
+    g += '<text x="' + ((VIEW - room) / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" fill="#3b3b3b">' + esc(ax.label) + "</text>";
 
     var boxes = [{ x: P, y: T - 27, w: 40 * 13 * 0.62, h: 18 }, { x: P + 6, y: T + 4, w: qlabel.length * 12 * 0.62, h: 15 }], edge = cap ? VIEW - 4 : PW;  // labels stay inside the first view, off the title and off the quadrant's name
     function hits(b, set) { return b.x < 0 || b.x + b.w > edge || b.y < T - 12 || b.y + b.h > H - B + 4 || set.some(function (q) { return b.x < q.x + q.w && b.x + b.w > q.x && b.y < q.y + q.h && b.y + b.h > q.y; }); }
@@ -247,7 +247,7 @@
     var on = plotted(), gone = hidden().map(function (m) { return m.key; }), any = Object.keys(pinned).length;
     return '<div class="v4legend" role="group" aria-label="Pick out a model">' + MODELS.map(function (m) {
       var off = !on.some(function (r) { return r.key === m.key; }) || gone.indexOf(m.key) >= 0;
-      return '<button type="button" class="v4key' + (pinned[m.key] ? " on" : "") + '" data-m="' + m.key + '" aria-pressed="' + (pinned[m.key] ? "true" : "false") + '"' + (off ? " disabled" : "") + '><span class="v4dot" style="background:' + (COLORS[m.key] || "#1c1a17") + '"></span>' + esc(m.name) + "</button>";
+      return '<button type="button" class="v4key' + (pinned[m.key] ? " on" : "") + '" data-m="' + m.key + '" aria-pressed="' + (pinned[m.key] ? "true" : "false") + '"' + (off ? " disabled" : "") + '><span class="v4dot" style="background:' + (COLORS[m.key] || "#0b0b0b") + '"></span>' + esc(m.name) + "</button>";
     }).join("") + (any ? '<button type="button" class="v4key v4clear" data-clear="1">Show all</button>' : "") + "</div>";
   }
 
