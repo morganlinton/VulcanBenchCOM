@@ -105,7 +105,7 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>Identical scores, different weak spots.</h2>
-    <table class="data"><caption class="sr-only">Identical scores, different weak spots</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Identical scores, different weak spots</caption>
       <thead><tr><th>Model (effort)</th><th>Score</th><th>Cost</th><th>Time</th><th>Steps</th><th>Tokens</th></tr></thead>
       <tbody>
         <tr><td class="model">Claude Fable 5 (low)</td><td>14/15</td><td>$5.99</td><td>27 min</td><td>66</td><td>0.40 M</td></tr>
@@ -113,7 +113,7 @@
         <tr><td class="model">Claude Opus 4.8 (high)</td><td>14/15</td><td class="win">$5.00</td><td>27 min</td><td>96</td><td>0.71 M</td></tr>
         <tr><td class="model">GPT-5.5 (high)</td><td>14/15</td><td>$20.43</td><td>71 min</td><td>195</td><td>2.97 M</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <div class="findings-list">
       <div class="finding"><div class="fn">1.</div><p><strong>The single misses differ.</strong> Fable (both efforts) and Opus fail only <span style="font-family:var(--mono);font-size:15px;">flask-teardown-robust</span>, the multi-site redesign that has stopped every Anthropic model to date. GPT-5.5 is the first model to solve it, but is the only one to fail <span style="font-family:var(--mono);font-size:15px;">sqlglot-iso8601-nanos</span>, a SQL dialect transpile the others pass easily. The suite now separates these models by <em>what kind</em> of task they miss.</p></div>
@@ -155,6 +155,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -165,6 +166,6 @@
 </footer>
 
 <script src="../site.js?v=16" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../share.js?v=3" defer></script>
 </body>
 </html>

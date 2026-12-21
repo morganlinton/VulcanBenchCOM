@@ -107,13 +107,13 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>Capability and dependability are different leaderboards.</h2>
-    <table class="data"><caption class="sr-only">Capability and dependability are different leaderboards</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Capability and dependability are different leaderboards</caption>
       <thead><tr><th>Model</th><th>pass@k (&ge;1)</th><th>pass@1</th><th>pass^k (all)</th><th>Flaky tasks</th><th>Runs</th><th>Cost</th></tr></thead>
       <tbody>
         <tr><td class="model">Claude Opus 4.8 (low)</td><td>0.667</td><td>0.600</td><td>0.533</td><td>2</td><td>71</td><td>$46.98</td></tr>
         <tr><td class="model">Claude Haiku 4.5</td><td>0.667</td><td class="win">0.667</td><td class="win">0.667</td><td class="win">0</td><td>64</td><td class="win">$32.49</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">Per-task repeats: Opus n=5 (two shortfalls noted under Method); Haiku n=5 on anchors, n=3 on the hard tier by design. <em>pass^k</em> requires solving a task in every attempt: the dependability number.</p>
 
     <div class="findings-list">
@@ -159,6 +159,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -169,6 +170,6 @@
 </footer>
 
 <script src="../site.js?v=16" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../share.js?v=3" defer></script>
 </body>
 </html>

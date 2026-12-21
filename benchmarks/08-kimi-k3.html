@@ -103,7 +103,7 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>Grok 4.5 tops the field on accuracy and cost; Kimi K3 lands mid-pack.</h2>
-    <table class="data"><caption class="sr-only">Grok 4.5 tops the field on accuracy and cost; Kimi K3 lands mid-pack</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Grok 4.5 tops the field on accuracy and cost; Kimi K3 lands mid-pack</caption>
       <thead><tr><th>Model (effort)</th><th>Score</th><th>pass@1</th><th>Cost</th><th>Tokens/task</th><th>Time/task</th><th>$/solved</th></tr></thead>
       <tbody>
         <tr><td class="model">Grok 4.5 (medium)</td><td class="win">21/23</td><td class="win">91.3%</td><td>$6.67</td><td>106 K</td><td>3.9 min</td><td class="win">$0.32</td></tr>
@@ -118,7 +118,7 @@
         <tr><td class="model">GPT-5.6 Sol (low)</td><td>18/23</td><td>78.3%</td><td>$3.85</td><td>23 K</td><td>1.5 min</td><td>$0.21</td></tr>
         <tr><td class="model">Kimi K3 (max, 30-min budget)</td><td>17/23</td><td>73.9%</td><td>$16.84</td><td>134 K</td><td>18.1 min</td><td>$0.99</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;"><sup>&Dagger;</sup> 2-hour row: the five tasks that did not finish within the 30-minute budget were re-run with exact budgets of 2 h / 400 steps / $4 per run (runs marked <span style="font-family:var(--mono);font-size:15px;">budget_override</span>); the other 18 runs are unchanged. It is an ablation, not a leaderboard config: every other model ran under the standard budget. <sup>&dagger;</sup> Fable 5 ran with Opus 4.8 refusal fallback (see Report 07). Grok/Fable/Sol rows reproduced from Report 07. Tokens are billed tokens; time is sandbox wall-clock.</p>
 
     <div class="findings-list">
@@ -131,7 +131,7 @@
   <section style="padding-top:8px;">
     <div class="section-label">Extended-budget ablation</div>
     <h2>Three more solves under the extended budget.</h2>
-    <table class="data"><caption class="sr-only">Three more solves under the extended budget</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Three more solves under the extended budget</caption>
       <thead><tr><th>Task</th><th>30-min budget</th><th>2-h budget</th><th>Time</th><th>Cost</th></tr></thead>
       <tbody>
         <tr><td class="model">aiohttp-upgrade-deferred</td><td>&times; did not finish</td><td>&#10003; solved</td><td>64 min</td><td>$2.66</td></tr>
@@ -141,7 +141,7 @@
         <tr><td class="model">sqlglot-canonicalize-internal-names</td><td>&times; did not finish</td><td>partial (0.17), $4 cap</td><td>94 min</td><td>$4.12</td></tr>
         <tr><td class="model">sqlglot-iso8601-nanos</td><td>partial (0.7)</td><td>, not re-run</td><td>, </td><td>, </td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">The two remaining tasks ended at the $4 per-run cost cap with partial progress.</p>
   </section>
 
@@ -171,6 +171,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -181,6 +182,6 @@
 </footer>
 
 <script src="../site.js?v=16" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../share.js?v=3" defer></script>
 </body>
 </html>

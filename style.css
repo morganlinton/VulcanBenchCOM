@@ -21,7 +21,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--text); font-size: 17px; line-height: 1.6;
   background: var(--paper); color: var(--ink);
-  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -31,7 +31,9 @@ p a:not(.btn), li a:not(.btn), td a, figcaption a, .story-link {
 p a:not(.btn):hover, li a:not(.btn):hover, td a:hover, figcaption a:hover { text-decoration-thickness: 2px; }
 b, strong { font-weight: 600; }
 ::selection { background: var(--ink); color: var(--paper); }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.topline :focus-visible, footer :focus-visible { outline-color: #fff; }
+.nav a:focus-visible { outline-offset: -4px; }
 
 .wrap, .wrap-wide { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .wrap p, .wrap li, .wrap-wide p, .wrap-wide li { max-width: 76ch; }
@@ -81,7 +83,7 @@ b, strong { font-weight: 600; }
 /* ---- home: the current result, white on black like the mark ---- */
 .topline { background: var(--ink); color: #fff; }
 .topline .wrap-wide { padding-top: 68px; padding-bottom: 60px; }
-.topline h1 { font-family: var(--display); font-size: clamp(38px, 6.1vw, 80px); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.topline h1 { font-family: var(--display); font-size: clamp(37px, 5.1vw, 70px); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
 .topline h1 span { display: block; }
 .topline-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: end; margin-top: 26px; }
 .topline-row p { max-width: 62ch; margin: 0; font-size: 19px; line-height: 1.55; color: #d6d6d6; }
@@ -97,13 +99,14 @@ b, strong { font-weight: 600; }
 .solve col.cost { width: 104px; }
 .solve th { font-weight: 400; text-align: left; }
 .solve thead th { padding: 0 3px 10px; font-size: 14px; line-height: 1.35; color: #b5b5b5; vertical-align: bottom; }
-.solve thead .tier th { color: #fff; font-family: var(--display); font-size: 16px; font-weight: 500; padding-bottom: 6px; }
-.solve thead .tier th small { font-family: var(--text); font-size: 14px; font-weight: 400; color: #b5b5b5; margin-left: 6px; }
+.solve thead .sizes th { color: #fff; font-family: var(--display); font-size: 16px; font-weight: 500; padding-bottom: 6px; }
+.solve thead .sizes th small { font-family: var(--text); font-size: 14px; font-weight: 400; color: #b5b5b5; margin-left: 6px; }
 .solve thead .num, .solve tbody .num { text-align: right; }
 .solve tbody th { padding: 9px 12px 9px 0; }
 .solve tbody th b { display: block; font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.25; }
 .solve tbody th span { display: block; font-size: 14px; line-height: 1.4; color: #b5b5b5; }
 .solve .short { display: none; }
+.solve tbody .num small.short { display: none; }
 .solve tbody td { padding: 5px 3px; }
 .runs { display: flex; gap: 2px; height: 50px; }
 .runs i { flex: 1; background: #3a3a3a; }
@@ -124,12 +127,14 @@ b, strong { font-weight: 600; }
   .solve, .solve thead, .solve tbody { display: block; }
   .solve colgroup, .solve thead .num, .solve thead .who, .solve .gap { display: none; }
   .solve tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) 10px repeat(6, minmax(0, 1fr)); }
-  .solve thead .tier th { grid-column: span 6; font-size: 15px; }
-  .solve thead .tier .larger { grid-column: 8 / span 6; }
-  .solve thead .tier th small { display: block; margin: 0; font-size: 13px; }
+  .solve thead .sizes th { font-size: 15px; padding: 0 0 8px; }
+  .solve thead .sizes th { grid-row: 1; grid-column: 1 / span 6; }
+  .solve thead .sizes .larger { grid-column: 8 / span 6; }
+  .solve thead .sizes th small { display: block; margin: 0; font-size: 13px; }
   .solve thead .lang th { padding: 0 0 6px; font-size: 13px; text-align: center; }
   .solve .full { display: none; }
   .solve .short { display: inline; }
+  .solve tbody .num small.short { display: block; }
   .solve thead .lang th.l0, .solve tbody td.l0 { grid-column: 8; }
   .solve tbody tr { padding: 14px 0 16px; border-top: 1px solid #3a3a3a; }
   .solve tbody th { grid-row: 1; grid-column: 1 / span 7; padding: 0 0 10px; }
@@ -677,7 +682,8 @@ section[id] { scroll-margin-top: 90px; }
 .v4key:hover, .v4key:focus-visible { border-color: #0b0b0b; }
 .v4key.on { background: #0b0b0b; color: #fff; border-color: #0b0b0b; }
 .v4key.on .v4dot { box-shadow: 0 0 0 2px #fff; }
-.v4key[disabled] { opacity: 0.4; cursor: default; }
+.v4key[disabled] { border-style: dashed; color: var(--faint); cursor: default; }
+.v4key[disabled] .v4dot { opacity: 0.4; }
 .v4key.v4clear { border-style: dashed; color: #5f5f5f; }
 .v4plotwrap { position: relative; }
 .v4frame { display: flex; align-items: flex-start; }
@@ -697,6 +703,11 @@ section[id] { scroll-margin-top: 90px; }
 .v4tip span { color: #d8d3c8; }
 .v4chart figcaption span { color: #5f5f5f; }
 .v4app .v4group { margin-top: 4px; }
+@media (max-width: 760px) {
+  /* the chart keeps a readable size and pans sideways inside its box */
+  .v4plotwrap { overflow-x: auto; }
+  .v4frame { width: 860px; }
+}
 @media (max-width: 760px) {
   .v4grid, .v4strip { grid-template-columns: 1fr; }
   .v4card .bc-row { grid-template-columns: 1fr; }
@@ -861,6 +872,7 @@ figure.v5map tbody th { font-family: var(--display); font-size: 13px; font-weigh
   table.v5head tbody td, table.v5head tbody tr:last-child td { display: grid; grid-template-columns: 104px 1fr; gap: 10px; text-align: left; padding: 6px 0; border: 0; }
   table.v5head tbody tr td:first-child { display: block; padding-bottom: 8px; }
   table.v5head tbody td:not(:first-child)::before { content: attr(data-label); font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--soft); padding-top: 5px; }
+  table.v5head tbody tr:first-child { border-top: 0; }
   table.v5head tbody tr:last-child { border-bottom: 1.5px solid var(--line); }
   .v5draft { padding: 14px 16px; }
   .v5note, .v5pending { padding: 12px 16px; }

@@ -176,8 +176,8 @@
     var nameBoxes = [];
     names.sort(function (a, b) { return a.y - b.y; }).forEach(function (n) {
       var w = n.text.length * 13 * 0.62, tries = [];
-      [0, -16, 16, -32, 32, -48, 48, -66, 66, -86, 86, -108, 108].forEach(function (dy) { tries.push([12, dy + 4], [-w - 12, dy + 4]); });
-      [40, 72].forEach(function (dx) { [-24, 24, -48, 48, -72, 72].forEach(function (dy) { tries.push([dx, dy + 4], [-w - dx, dy + 4]); }); });
+      [0, -16, 16, -32, 32, -48, 48, -66, 66, -86, 86, -108, 108, -140, 140, -175, 175, 210, 245].forEach(function (dy) { tries.push([12, dy + 4], [-w - 12, dy + 4]); });
+      [40, 72, 110, 150].forEach(function (dx) { [-24, 24, -48, 48, -72, 72].forEach(function (dy) { tries.push([dx, dy + 4], [-w - dx, dy + 4]); }); });
       edge = n.far ? PW : cap ? VIEW - 4 : PW;
       var at = place(n.x, n.y, n.text, 13, tries, "start", boxes, true);
       var s = "";

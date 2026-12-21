@@ -16,10 +16,14 @@
   /* ---- phone menu ---- */
   var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var set = function (open) {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? "Close" : "Menu";
+    };
+    toggle.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { set(false); toggle.focus(); }
     });
   }
 })();

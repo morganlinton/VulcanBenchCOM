@@ -11,7 +11,7 @@
   var EVEN_BG = "#f4f4f4";
 
   var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
-  var SERIF   = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+  var TEXT    = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
 
   var DPR    = 2;
   var PAD    = 48;
@@ -79,10 +79,10 @@
     var ctx    = canvas.getContext("2d");
 
     var fH   = "600 12px "        + DISPLAY;
-    var fC   = "17px "            + SERIF;
-    var fCI  = "italic 17px "     + SERIF;
-    var fCB  = "700 17px "        + SERIF;
-    var fCBI = "italic 700 17px " + SERIF;
+    var fC   = "17px "            + TEXT;
+    var fCI  = "italic 17px "     + TEXT;
+    var fCB  = "700 17px "        + TEXT;
+    var fCBI = "italic 700 17px " + TEXT;
     var fT   = "600 30px "  + DISPLAY;
     var fR   = "500 12px "  + DISPLAY;
     var fSH  = "600 20px "  + DISPLAY;

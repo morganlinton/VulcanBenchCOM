@@ -290,20 +290,20 @@
     }
     out.push(txt(L + pw / 2, H - 6, W < 520 ? "Cost per run, USD (log scale)" : "Cost per run, USD at list price (log scale)", "ax", "middle"));
     out.push('<text class="ax" text-anchor="middle" transform="translate(13 ' + (T + ph / 2) + ') rotate(-90)">Score</text>');
-    out.push(txt(L + 8, T + 14, "&#8598; better: higher score, lower cost", "hint", ""));
+    if (W >= 520) out.push(txt(L + 8, T + 14, "&#8598; better: higher score, lower cost", "hint", ""));
     var byCost = pts.slice().sort(function (a, b) { return a.cost_per_run_usd - b.cost_per_run_usd || b.solved_rate - a.solved_rate; });
     var best = -1, frontier = byCost.filter(function (r) { if (r.solved_rate > best) { best = r.solved_rate; return true; } return false; });
     if (frontier.length > 1) {
       out.push('<polyline class="front" points="' + frontier.map(function (r) { return x(r.cost_per_run_usd).toFixed(1) + "," + y(r.solved_rate).toFixed(1); }).join(" ") + '"/>');
     }
     pts.forEach(function (r) {
-      var px = x(r.cost_per_run_usd), py = y(r.solved_rate), col = labColor(r), left = px > L + pw * 0.62;
+      var px = x(r.cost_per_run_usd), py = y(r.solved_rate), col = labColor(r), left = px > L + pw * 0.62, dy = left ? [-24, -9] : py + 40 > T + ph ? [3, 17] : [19, 33];
       var dx = left ? -12 : 12, anchor = left ? "end" : "start";
       out.push("<g><title>" + esc(model(r.model).name) + ": score " + pct(r.solved_rate) + ", " + usd(r.cost_per_run_usd) + " per run" +
         (r.provisional ? " (provisional)" : "") + (frontier.indexOf(r) >= 0 ? ", on the frontier" : "") + "</title>" +
         '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + (r.provisional ? "#fff" : col) + '" stroke="' + col + '" stroke-width="' + (r.provisional ? 3 : 1.5) + '"/>' +
-        txt(px + dx, py + (left ? -24 : 19), esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
-        txt(px + dx, py + (left ? -9 : 34), pct(r.solved_rate) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
+        txt(px + dx, py + dy[0], esc(model(r.model).name) + (r.provisional ? "*" : ""), "nm lbl", anchor) +
+        txt(px + dx, py + dy[1], pct(r.solved_rate) + " &middot; " + usd(r.cost_per_run_usd), "lbl", anchor) + "</g>");
     });
     var aria = "Score against cost per run: " + pts.map(function (r) { return model(r.model).name + " " + pct(r.solved_rate) + " at " + usd(r.cost_per_run_usd); }).join(", ") +
       ". On the Pareto frontier: " + frontier.map(function (r) { return model(r.model).name; }).join(", ") + ".";

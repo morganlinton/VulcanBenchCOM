@@ -104,7 +104,7 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>Grok owns the efficiency frontier; only Sol climbs with effort.</h2>
-    <table class="data"><caption class="sr-only">Grok owns the efficiency frontier; only Sol climbs with effort</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Grok owns the efficiency frontier; only Sol climbs with effort</caption>
       <thead><tr><th>Model (effort)</th><th>Score</th><th>pass@1</th><th>Cost</th><th>Tokens/task</th><th>Time/task</th><th>$/solved</th></tr></thead>
       <tbody>
         <tr><td class="model">Grok 4.5 (medium)</td><td class="win">21/23</td><td class="win">91.3%</td><td>$6.67</td><td>106 K</td><td>3.9 min</td><td class="win">$0.32</td></tr>
@@ -117,7 +117,7 @@
         <tr><td class="model">Claude Fable 5 (medium)<sup>&dagger;</sup></td><td>19/23</td><td>82.6%</td><td>$16.32</td><td>36 K</td><td>3.7 min</td><td>$0.86</td></tr>
         <tr><td class="model">GPT-5.6 Sol (low)</td><td>18/23</td><td>78.3%</td><td>$3.85</td><td>23 K</td><td>1.5 min</td><td>$0.21</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;"><sup>&dagger;</sup> Fable 5 ran with Opus 4.8 refusal fallback: 6 of 69 runs (8.7%) were declined by the API safety classifier (category <em>cyber</em>; the same three tasks at every effort) and served end-to-end by Opus 4.8; all six passed. Tokens are billed tokens; time is sandbox wall-clock.</p>
 
     <div class="findings-list">
@@ -131,7 +131,7 @@
   <section style="padding-top:8px;">
     <div class="section-label">Failure map</div>
     <h2>Seven tasks that separated the field.</h2>
-    <table class="data"><caption class="sr-only">Seven tasks that separated the field</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Seven tasks that separated the field</caption>
       <thead><tr><th>Task</th><th>Grok l/m/h</th><th>Fable l/m/h</th><th>Sol l/m/h</th></tr></thead>
       <tbody>
         <tr><td class="model">pennylane-trotter-fragmented</td><td>&times; &times; &times;</td><td>&times; &times; &times;</td><td>&times; &times; &times;</td></tr>
@@ -142,7 +142,7 @@
         <tr><td class="model">networkx-leiden-communities</td><td>&#10003; &#10003; &#10003;</td><td>&#10003; &times; &times;</td><td>&#10003; &#10003; &#10003;</td></tr>
         <tr><td class="model">sqlglot-iso8601-nanos</td><td>&#10003; &#10003; &#10003;</td><td>&#10003; &times; &#10003;</td><td>&#10003; &#10003; &#10003;</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">The remaining 16 tasks passed everywhere. <sup>&dagger;</sup> Fable cells on <span style="font-family:var(--mono);font-size:15px;">aiohttp-upgrade-deferred</span> were served by the Opus 4.8 refusal fallback.</p>
   </section>
 
@@ -172,6 +172,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -182,6 +183,6 @@
 </footer>
 
 <script src="../site.js?v=16" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../share.js?v=3" defer></script>
 </body>
 </html>

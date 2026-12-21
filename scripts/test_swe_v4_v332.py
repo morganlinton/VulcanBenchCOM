@@ -241,7 +241,7 @@ class Gemini4NeonPageTests(unittest.TestCase):
             self.assertTrue((ROOT / "models" / link.split("#")[0].split("?")[0]).resolve().is_file(), link)
         self.assertIn(f'<link rel="canonical" href="{URL}">', self.page_html)
         self.assertIn("intent/post?text=Gemini%204%20Neon%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4", self.page_html)
-        self.assertEqual(self.page_html.count('<script src="/share.js?v=2" defer></script>'), 1)
+        self.assertEqual(self.page_html.count('<script src="/share.js?v=3" defer></script>'), 1)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)
         self.assertNotIn("analysis.html", self.page_html)
