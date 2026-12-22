@@ -23,15 +23,15 @@ PAGE = ROOT / "blog/report-02-how-gemini-4-neon-thinks.html"
 LEVELS = ["low", "medium", "high", "extra-high"]
 LEVEL_NAMES = {"low": "Low", "medium": "Medium", "high": "High", "extra-high": "Extra-high", "max": "Max"}
 MODELS = {
-    "neon": ("Gemini 4 Neon", "#A142F4"),
+    "neon": ("Gemini 4 Neon", "#B56CFF"),
     "fable52": ("Claude Fable 5.2", "#D97757"),
 }
 GROUPS = [
-    ("reading", "Reading code and binary", "#3F6BA8"),
-    ("probing", "Probing the binary", "#D9A21B"),
-    ("editing", "Editing the module", "#6B4FA0"),
-    ("testing", "Testing", "#16967F"),
-    ("wrapup", "Wrap-up", "#B5654A"),
+    ("reading", "Reading code and binary", "#6E9BDB"),
+    ("probing", "Probing the binary", "#E3B341"),
+    ("editing", "Editing the module", "#A58BE0"),
+    ("testing", "Testing", "#35BFA5"),
+    ("wrapup", "Wrap-up", "#DB8B6E"),
 ]
 ACT_GROUP = {"orient": "reading", "inspect": "reading", "probe": "probing", "edit": "editing",
              "harness": "testing", "test": "testing", "review": "wrapup", "report": "wrapup"}
@@ -145,7 +145,7 @@ def chart_split(d):
                        f"{escape(name.lower())}</title></rect>")
             if share >= 0.07:
                 out.append(f'<text x="{x + (w - 2) / 2:.1f}" y="{y + 16.5}" text-anchor="middle" class="seg" '
-                           f'fill="{"#1c1a17" if g == "probing" else "#fff"}">{round(100 * share)}%</text>')
+                           f'fill="{"#0a0b0d" if g == "probing" else "#0a0b0d"}">{round(100 * share)}%</text>')
             x += w
     out.append("</svg>")
     return legend([(n, c) for _, n, c in GROUPS]) + '<div class="an-scroll">' + "".join(out) + "</div>"
@@ -169,7 +169,7 @@ def chart_deciles(d):
             a = min(1.0, v / 0.27)
             ink = "#fff" if a > 0.55 else "var(--ink)"
             out.append(f'<rect x="{left + cw * i:.0f}" y="{y}" width="{cw - 2}" height="{rh - 2}" rx="3" '
-                       f'fill="#A142F4" fill-opacity="{0.08 + 0.92 * a:.2f}"><title>{LEVEL_NAMES[e]}: '
+                       f'fill="#B56CFF" fill-opacity="{0.08 + 0.92 * a:.2f}"><title>{LEVEL_NAMES[e]}: '
                        f"{round(100 * v)}% of thinking in the {i * 10} to {i * 10 + 10}% slice of the run</title></rect>")
             out.append(f'<text x="{left + cw * i + (cw - 2) / 2:.0f}" y="{y + 18}" text-anchor="middle" class="seg" '
                        f'fill="{ink}">{round(100 * v)}%</text>')

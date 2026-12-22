@@ -300,7 +300,7 @@ def rows():
     return out
 
 
-COLORS = {"fable": "#E8590C", "opus55": "#A61E4D", "astra": "#0CA678", "terra": "#1098AD", "luna": "#E64980", "gpt55": "#6B7280", "sol": "#C77C02", "gpt6luna": "#9C36B5", "gpt6sol": "#8F9A00", "gpt61sol": "#2B8A3E", "grok47cursor": "#3B5BDB", "sonnet55": "#C92A2A", "haiku55": "#8B4513", "musewonderfull": "#0866FF", "dsflash": "#5786FE", "beam": "#212529", "gpt61terra": "#330099", "fable52": "#5F0F40", "gpt62sol": "#1864AB", "neon": "#A142F4", "gpt62astra": "#2D6A4F", "ergo": "#F08C00", "ember11": "#66A80F"}  # one distinct hue per model, dark enough to read on the white chart and page; Anthropic in warm reds
+COLORS = {"fable": "#FF7A33", "opus55": "#F0507F", "astra": "#12C48B", "terra": "#25B5CB", "luna": "#F783AC", "gpt55": "#98A2AE", "sol": "#E0A030", "gpt6luna": "#D06FE8", "gpt6sol": "#BDCB2E", "gpt61sol": "#51CF66", "grok47cursor": "#7C95FF", "sonnet55": "#FF5C5C", "haiku55": "#C98A5A", "musewonderfull": "#2F8BFF", "dsflash": "#9DB6FF", "beam": "#E3E7EB", "gpt61terra": "#8F7BFF", "fable52": "#FFB199", "gpt62sol": "#4DABF7", "neon": "#C58BFF", "gpt62astra": "#8FE3B8", "ergo": "#FFB020", "ember11": "#94D82D"}  # one distinct hue per model, light enough to read on the dark chart and page; Anthropic in warm reds
 
 
 TOLERANCES = {"critical": 1.0, "routine": 3.0, "rough": 5.0}

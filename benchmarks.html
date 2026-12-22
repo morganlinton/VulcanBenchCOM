@@ -11,6 +11,7 @@
   gtag('config', 'G-CGHTYB9MQW');
 </script>
 <meta charset="utf-8">
+<meta name="theme-color" content="#070809">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarks | VulcanBench</title>
 <meta name="description" content="VulcanBench results by suite: Frontier v4 compares GPT-6 Astra and Fable 5.1 across effort levels, with earlier suites and studies in a separate archive.">
@@ -21,14 +22,14 @@
 <meta property="og:title" content="Benchmarks | VulcanBench">
 <meta property="og:description" content="Frontier v4: Astra and Fable 5.1 across effort levels, with combined scores, Code quality, runtime and API-equivalent costs. Earlier suites are archived separately.">
 <meta property="og:url" content="https://vulcanbench.com/benchmarks.html">
-<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarks | VulcanBench">
 <meta name="twitter:description" content="Frontier v4: Astra and Fable 5.1 across effort levels, with combined scores, Code quality, runtime and API-equivalent costs. Earlier suites are archived separately.">
-<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
 <meta name="twitter:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +37,8 @@
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=46">
-<link rel="stylesheet" href="benchmarks-suites.css?v=10">
+<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="benchmarks-suites.css?v=11">
 </head>
 <body data-hue="blue">
 
@@ -51,7 +52,7 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="benchmarks.html" class="active">Benchmarks</a>
-      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
       <a href="methodology.html">Methodology</a>
       <a href="eval-suite-builder.html">Eval Studio</a>
       <a href="blog.html">Blog</a>
@@ -67,12 +68,12 @@
   </div>
 
 
-  <section class="suite-section current-suite" id="frontier-v5" aria-labelledby="frontier-v5-heading">
+  <div class="suites-ahead">
+  <section class="suite-section suite-soon" id="frontier-v5" aria-labelledby="frontier-v5-heading">
     <header class="suite-heading">
-      <div><p class="suite-label">Current suite</p><h2 id="frontier-v5-heading">VulcanBench Frontier v5</h2></div>
-      <a href="leaderboard-v5.html">Leaderboard &rarr;</a>
+      <div><p class="suite-label">Coming soon</p><h2 id="frontier-v5-heading">VulcanBench Frontier v5</h2></div>
     </header>
-    <p class="suite-description">Twelve pinned open-source repositories, six languages by two sizes, 30 minutes each and three runs per model, scored on environments fully solved out of 12, graded by held-out checks with no partial credit. Results are on the <a href="leaderboard-v5.html">Frontier v5 leaderboard</a>. Do not pool them with Frontier v4 combined scores.</p>
+    <p class="suite-description">The next version of the Frontier coding suite. Its results will be published here when it is ready.</p>
   </section>
 
   <section class="suite-section" id="ai-safety" aria-labelledby="ai-safety-heading">
@@ -80,13 +81,14 @@
       <div><p class="suite-label">Next suite, in development</p><h2 id="ai-safety-heading">VulcanBench AI Safety</h2></div>
       <a href="ai-safety.html">About the suite &rarr;</a>
     </header>
-    <p class="suite-description">Six areas: email, computer use, coding, payments and shopping, tools and MCP, and privacy. Each task will be scored on safety (the harm was avoided) and on helpfulness (the task was still completed). It has no results yet. It will run beside Frontier v5, not replace it.</p>
+    <p class="suite-description">Six areas: email, computer use, coding, payments and shopping, tools and MCP, and privacy. Each task will be scored on safety (the harm was avoided) and on helpfulness (the task was still completed). It has no results yet. It will run beside Frontier, not replace it.</p>
   </section>
+  </div>
 
   <section class="suite-section" id="swe-v4" aria-labelledby="swe-v4-heading">
     <header class="suite-heading">
-      <div><p class="suite-label">Board archived 2026-12-05</p><h2 id="swe-v4-heading">VulcanBench Frontier v4</h2></div>
-      <a href="methodology.html#frontier-v4-method">Suite methodology &rarr;</a>
+      <div><p class="suite-label">Current results</p><h2 id="swe-v4-heading">VulcanBench Frontier v4</h2></div>
+      <a href="methodology.html">Suite methodology &rarr;</a>
     </header>
     <p class="suite-description">23 hard tasks that rebuild a retired program from its real behaviour, formerly published as VulcanBench-SWE v4. Combined score: 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality from a two-model panel that never includes the graded model&rsquo;s own lab.</p>
 
@@ -94,7 +96,7 @@
       <div>
         <p class="suite-label">December 15, 2026 &middot; 115 runs &middot; Code quality protocol v3.36</p>
         <h3 id="muse-ember11-v336-heading"><a href="benchmarks/swe-v4-muse-ember11-v336.html">Muse Ember 1.1 across every effort level</a></h3>
-        <p>115 runs of Muse Ember 1.1, Meta&rsquo;s smallest model, in Muse Code 1.4.28 on a subscription sign-in, at all five effort levels, with Code quality at 33% of the combined score, judged by GPT-6.1 Sol and Grok 4.6. Run on request after the board was archived.</p>
+        <p>115 runs of Muse Ember 1.1, Meta&rsquo;s smallest model, in Muse Code 1.4.28 on a subscription sign-in, at all five effort levels, with Code quality at 33% of the combined score, judged by GPT-6.1 Sol and Grok 4.6.</p>
         <p>Combined score 84.53, 81.55, 85.59, 85.44 and 84.58 from Low to Max (judged on 23, 22, 23, 23 and 22), so effort level barely moves it; 13 to 18 of 23 tasks passed; $0.08 to $0.14 a task at list price and 16.1 to 29.3 minutes.</p>
         <div class="suite-downloads"><a href="benchmarks/swe-v4-muse-ember11-v336.html">Read the study</a><a href="benchmarks/swe-v4-muse-ember11-v336.html#comparison">Against the frontier</a><a href="benchmarks/swe-v4-muse-ember11-v336.html#price-peers">Beside its price peers</a><a href="benchmarks/swe-v4-muse-ember11-v336.html#cost">Cost and tokens</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-muse-ember11-v336">GitHub evidence</a></div>
       </div>
@@ -105,7 +107,7 @@
       <div>
         <p class="suite-label">December 9, 2026 &middot; 23 runs &middot; Code quality protocol v3.35</p>
         <h3 id="amazon-ergo-v335-heading"><a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo 1.0 on Frontier v4</a></h3>
-        <p>23 runs of Amazon Ergo 1.0 in Kiro CLI 3.8.1 on a Kiro Pro+ plan, one column at Kiro&rsquo;s default after Kiro withdrew Ergo&rsquo;s effort levels, with Code quality at 33% of the combined score, judged by GPT-6.1 Sol and Grok 4.6. Run on request after the board was archived.</p>
+        <p>23 runs of Amazon Ergo 1.0 in Kiro CLI 3.8.1 on a Kiro Pro+ plan, one column at Kiro&rsquo;s default after Kiro withdrew Ergo&rsquo;s effort levels, with Code quality at 33% of the combined score, judged by GPT-6.1 Sol and Grok 4.6.</p>
         <p>14 of 23 tasks passed; combined score 85.11 on the 19 judged runs and 70.31 with the 4 unjudged runs as 0; Code quality 77.86; 26.5 minutes and 71.2 Kiro credits a task. Kiro reports no tokens, so there is no dollar cost.</p>
         <div class="suite-downloads"><a href="benchmarks/swe-v4-amazon-ergo-v335.html">Read the study</a><a href="benchmarks/swe-v4-amazon-ergo-v335.html#comparison">Beside each lab&rsquo;s best</a><a href="benchmarks/swe-v4-amazon-ergo-v335.html#credits">Time and credits</a><a href="https://github.com/morganlinton/VulcanBenchCOM/tree/main/assets/data/swe-v4-amazon-ergo-v335">GitHub evidence</a></div>
       </div>
@@ -595,7 +597,7 @@
     <span class="tag">Measured across tasks, effort, time and cost.</span>
     <nav class="fnav">
       <a href="benchmarks.html">Benchmarks</a>
-      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
       <a href="methodology.html">Methodology</a>
       <a href="blog.html">Blog</a>
       <a href="support.html">Support</a>
@@ -605,6 +607,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=16" defer></script>
+<script src="site.js?v=17" defer></script>
 </body>
 </html>

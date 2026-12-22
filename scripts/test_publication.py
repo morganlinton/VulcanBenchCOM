@@ -39,12 +39,26 @@ class PublicationTests(unittest.TestCase):
         page = (ROOT / "eval-suite-builder.html").read_text()
         self.assertIn('action="/api/waitlist"', page)
         self.assertIn('name="email"', page)
-        self.assertIn("VulcanBench Frontier v5", page)
+        self.assertIn("VulcanBench Frontier v4", page)
         self.assertNotIn("SWE v4", page)
         function = (ROOT / "api" / "waitlist.js").read_text()
         self.assertIn("BLOB_READ_WRITE_TOKEN", function)
         self.assertIn('access: "private"', function)
         self.assertIn("SLACK_WAITLIST_WEBHOOK", function)
+
+    def test_frontier_v5_is_only_announced(self):
+        # Frontier v5 is off the site until it is ready: no board, data, method or scores, only that it is coming.
+        for gone in ("leaderboard-v5.html", "leaderboard-v5.js", "frontier-v5-board.json", "blog/04-building-frontier-v5.html"):
+            self.assertFalse((ROOT / gone).exists(), gone)
+        redirects = {r["source"]: r["destination"] for r in json.loads((ROOT / "vercel.json").read_text())["redirects"]}
+        self.assertEqual(redirects["/leaderboard-v5.html"], "/leaderboard.html")
+        self.assertEqual(redirects["/blog/04-building-frontier-v5.html"], "/blog.html")
+        for page in [*ROOT.rglob("*.html"), ROOT / "llms.txt", ROOT / "feed.xml", ROOT / "sitemap.xml"]:
+            if {".git", "node_modules"} & set(page.parts) or page.is_relative_to(ROOT / "build-offs" / "play"):
+                continue
+            text = page.read_text()
+            for word in ("leaderboard-v5", "building-frontier-v5", "environments fully solved"):
+                self.assertNotIn(word, text, page)
 
     def test_home_lists_the_five_newest_reports(self):
         # The home page shows the five newest Benchmarks entries, newest first; Benchmarks carries every report.

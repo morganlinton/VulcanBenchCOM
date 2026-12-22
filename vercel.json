@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/assets/og-image.png",
+      "destination": "/assets/og-image.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/leaderboard-v5.html",
+      "destination": "/leaderboard.html",
+      "permanent": false
+    },
+    {
+      "source": "/blog/04-building-frontier-v5.html",
+      "destination": "/blog.html",
+      "permanent": false
+    },
+    {
       "source": "/benchmark-your-stack.html",
       "destination": "/eval-suite-builder.html",
       "permanent": true
