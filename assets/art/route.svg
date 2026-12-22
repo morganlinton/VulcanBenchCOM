@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1774 887" fill="none">
+  <defs>
+    <pattern id="grid" width="166" height="166" x="43" y="147" patternUnits="userSpaceOnUse">
+      <path d="M0 0H166M0 0V166" stroke="#25251e" stroke-width="2" stroke-opacity=".17" stroke-dasharray="4 5"/>
+      <path d="M0 8V0H8M158 0H166V8M0 158V166H8M166 158V166H158" stroke="#25251e" stroke-width="3" stroke-opacity=".54"/>
+    </pattern>
+    <linearGradient id="cloth">
+      <stop stop-color="#151514"/><stop offset=".4" stop-color="#323231"/>
+      <stop offset=".68" stop-color="#10100f"/><stop offset="1" stop-color="#262625"/>
+    </linearGradient>
+    <path id="route" d="M256 839 541 699 707 657 873 496 1039 457 1205 313"/>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h1774v887H0z"/>
+  <path d="M1205 313V64" stroke="#161615" stroke-width="6" stroke-linecap="round"/>
+  <path fill="url(#cloth)" d="M1205 71c80-34 125 34 211 2l-18 67 18 64c-86 32-131-36-211-2z"/>
+  <g transform="translate(1231 62) skewY(7) scale(1.45)" fill="white">
+    <path d="M21 24h17l20.45 35.5L50 74.2 26.1 32.8h6.8L50 62.5l1.74-3-17.24-29.7H24.4z"/>
+    <path d="M41.38 24h6.79l12 20.8L72.12 24H79L60.23 56.52z"/>
+  </g>
+  <use href="#route" stroke="white" stroke-width="8"/>
+  <g stroke="#ff521b" stroke-width="5">
+    <use href="#route"/>
+    <g fill="white">
+      <circle cx="541" cy="699" r="9"/><circle cx="707" cy="657" r="9"/>
+      <circle cx="873" cy="496" r="9"/><circle cx="1039" cy="457" r="9"/>
+    </g>
+    <circle cx="1205" cy="313" r="23" stroke-width="2"/>
+    <circle cx="1205" cy="313" r="13" fill="#ff521b" stroke="white"/>
+  </g>
+</svg>

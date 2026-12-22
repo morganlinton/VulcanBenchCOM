@@ -13,12 +13,37 @@
     });
   });
 
-  /* ---- home: the masthead is clear over the steel and solid below it ---- */
-  var head = document.querySelector(".at-home .masthead");
-  if (head) {
-    var solid = function () { head.classList.toggle("solid", window.scrollY > window.innerHeight * 0.55); };
-    window.addEventListener("scroll", solid, { passive: true });
-    solid();
+  // Leave both trace summaries readable if scripts are disabled.
+  var views = document.querySelector("#trace .views");
+  if (views) {
+    var buttons = views.querySelectorAll("button");
+    function showView(active) {
+      buttons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button === active));
+        document.getElementById(button.getAttribute("aria-controls")).hidden = button !== active;
+      });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () { showView(button); });
+    });
+    showView(buttons[0]);
+    views.hidden = false;
+  }
+
+  var copy = document.querySelector(".terminal .copy");
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", async function () {
+      var commands = document.getElementById("commands");
+      try {
+        await navigator.clipboard.writeText(commands.textContent);
+        copy.textContent = "Copied";
+      } catch (error) {
+        window.getSelection().selectAllChildren(commands);
+        copy.textContent = "Selected for manual copy";
+      }
+      setTimeout(function () { copy.textContent = "Copy commands"; }, 2500);
+    });
   }
 
   /* ---- phone menu ---- */

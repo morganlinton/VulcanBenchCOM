@@ -14,7 +14,7 @@
 .suite-feature h3 { font-family: var(--display); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.3; margin: 10px 0; }
 .suite-feature header > p:last-child { font-size: 18px; color: var(--soft); }
 .suite-card { margin: 24px 0 18px; text-align: left; }
-.suite-card img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); box-shadow: none; border-radius: 0; }
+.suite-card img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); box-shadow: none; border-radius: 9px; }
 .suite-card img:hover { box-shadow: none; }
 .suite-card figcaption { font-size: 15px; color: var(--soft); margin-top: 12px; line-height: 1.6; }
 .suite-card figcaption a, .suite-notes a { text-decoration: underline; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -59,7 +59,7 @@
 .benchmark-report [id] { scroll-margin-top: 120px; }
 .benchmark-report .suite-feature { margin-top: 0; }
 .wrap-wide .suite-feature > header > .suite-label, .wrap-wide .suite-feature-head > .suite-label { max-width: none; margin: 0; padding-top: 22px; }
-.benchmark-report h1 { position: relative; min-height: 190px; margin: 0 0 32px; padding: 10px 38% 48px 0; font-size: clamp(33px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; }
+.benchmark-report h1 { max-width: 920px; margin: 12px 0 28px; font-size: clamp(33px, 4.4vw, 54px); line-height: 1.07; font-weight: 650; letter-spacing: -.05em; }
 .report-section { margin: 44px 0; padding-top: 22px; border-top: 2px solid var(--hue); }
 .report-section h2 { font-family: var(--display); font-size: 28px; margin: 0 0 18px; }
 .report-section > p { font-size: 18px; margin: 16px 0; }
@@ -95,12 +95,12 @@
 }
 
 /* Report page: a boxed "how the test works" flow, four steps left to right */
-.how-it-works { margin: 28px 0 6px; padding: 24px 26px 22px; border: 0; border-radius: 0; background: var(--paper-2); }
+.how-it-works { margin: 28px 0 6px; padding: 24px 26px 22px; border: 0; border-radius: 9px; background: var(--paper-2); }
 .how-it-works h2 { font-family: var(--display); font-size: 24px; margin: 0 0 18px; }
 .how-it-works .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
 .how-it-works .flow li { position: relative; }
 .how-it-works .flow li:not(:last-child)::after { content: "\2192"; position: absolute; top: 3px; right: -27px; font-family: var(--mono); font-size: 20px; color: var(--soft); }
-.how-it-works .flow-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; background: var(--hue); color: #0a0b0d; border-radius: 50%; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.how-it-works .flow-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; background: var(--hue); color: white; border-radius: 50%; font-family: var(--mono); font-size: 14px; font-weight: 500; }
 .how-it-works h3 { font-family: var(--display); font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
 .how-it-works .flow p { font-size: 15.5px; line-height: 1.5; margin: 0; color: var(--soft); }
 .how-it-works > p { font-size: 16px; line-height: 1.55; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); }
@@ -115,7 +115,7 @@
 }
 
 /* A boxed status note, used where a card is withheld while results are updated */
-.status-box { margin: 24px 0 18px; padding: 22px 24px; border: 1px dashed var(--ink); border-radius: 0; background: var(--paper-2); }
+.status-box { margin: 24px 0 18px; padding: 22px 24px; border: 1px dashed var(--ink); border-radius: 9px; background: var(--paper-2); }
 .status-box .status-label { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 13px; color: var(--soft); }
 .status-box h3 { font-family: var(--display); font-size: 20px; margin: 0 0 8px; }
 .status-box p { font-size: 16px; line-height: 1.55; margin: 0; }
@@ -125,8 +125,8 @@
 .benchmark-index .suite-preview { grid-template-columns: 1fr 280px; gap: 28px; }
 .benchmark-index .suite-feature { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hairline); }
 .benchmark-index .suite-feature h3 { font-size: clamp(21px, 2.2vw, 25px); margin: 6px 0 8px; }
-.benchmark-index .suite-preview img { filter: brightness(0.88); transition: filter 0.2s; }
-.benchmark-index .suite-preview > a:hover img { filter: none; }
+.benchmark-index .suite-preview img { border: 1px solid var(--hairline); transition: filter 0.2s; }
+.benchmark-index .suite-preview > a:hover img { filter: brightness(.96); }
 .benchmark-index .suite-takeaway { font-size: 17px; color: var(--soft); margin: 0 0 12px; }
 .benchmark-index .suite-preview .suite-downloads { gap: 8px 20px; }
 .benchmark-index .suite-preview .suite-downloads a { font-size: 14.5px; }
@@ -135,17 +135,6 @@
 @media (max-width: 760px) {
   .benchmark-index .suite-preview { grid-template-columns: 1fr; }
   .benchmark-index .suite-preview > a { max-width: 320px; }
-}
-
-/* the report's own head: the steel sits behind the title, as in .article-head */
-.benchmark-report .suite-feature-head > *, .benchmark-report .suite-feature > header > *, .report-back { position: relative; z-index: 1; }
-.benchmark-report h1::after { top: -130px; z-index: -1; }
-@media (max-width: 760px) {
-  .benchmark-report { position: relative; padding-top: 42vw; }
-  .benchmark-report h1 { min-height: 0; padding: 4px 0 6px; }
-  .benchmark-report h1::after { content: none; }
-  .benchmark-report::before { content: ""; position: absolute; top: -20px; left: 0; right: 0; height: 60vw; background: var(--art) 50% 50% / cover no-repeat;
-    -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
 }
 
 /* the suites that have no results yet, side by side above the ones that do */
