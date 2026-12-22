@@ -73,7 +73,9 @@ domain changes.**
 
 While the mountain is in view, the homepage checks `/api/tahoe-snow` every five minutes. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It chooses the station with the stronger snowfall from their latest reports, breaking ties by recency. These are regional readings. Reports expire after 90 minutes.
 
-The flag follows the same station's [wind speed and peak gust](https://aviationweather.gov/help/data/) in knots. Strong winds lift the cloth and speed up the waves. Gust timing is simulated and animation speed is capped at 50 knots. Reported calm lets the flag settle. Without wind data the flag uses a gentle fallback breeze. Hover over the motion button for wind in mph, snow intensity, station and observation time. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
+The flag follows the same station's [wind speed, peak gust and direction](https://aviationweather.gov/help/data/). Strong winds lift the cloth and speed up the waves. Gust timing is simulated and animation speed is capped at 50 knots. Reported calm lets the flag settle. Without wind data the flag uses a gentle fallback breeze.
+
+NOAA gives the direction the wind comes from in degrees clockwise from true north. The flag and snow move downwind in the terrain's 297° view. The animation keeps some cloth visible when the wind blows toward or away from the viewer. For variable or missing directions the flag keeps its last orientation, starting on the right. Hover over the motion button for wind speed in mph, direction when available, snow intensity, station and observation time. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
 
 ## Waitlist
 The eval suite builder page posts to `api/waitlist.js`, a Vercel serverless function. It validates the address, ignores honeypot submissions and writes one private JSON record per signup to the
