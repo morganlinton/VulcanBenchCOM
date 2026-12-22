@@ -10,13 +10,13 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets/art"
 # page color: (light tone, dark tone, accent, second accent)
 HUES = {
-    "gold": ("#ffd766", "#eda90f", "#ffffff", "#fff0c2"),
-    "blue": ("#3f79f3", "#1346b5", "#ffc42e", "#9ad7ff"),
-    "teal": ("#17949a", "#005a5f", "#ffc42e", "#94e6d4"),
-    "violet": ("#8052dc", "#4c209c", "#ffc42e", "#ff9cc2"),
-    "ember": ("#ea5a34", "#a62705", "#ffc42e", "#ffb8a3"),
-    "rose": ("#e04a7e", "#970d3e", "#ffc42e", "#ffb3cf"),
-    "plum": ("#4b2670", "#1f0a30", "#ffc42e", "#b79ae6"),
+    "gold": ("#fdeab8", "#ecc566", "#ffffff", "#fff6df"),
+    "blue": ("#3f79f3", "#1346b5", "#fbdd8e", "#9ad7ff"),
+    "teal": ("#17949a", "#005a5f", "#fbdd8e", "#94e6d4"),
+    "violet": ("#8052dc", "#4c209c", "#fbdd8e", "#ff9cc2"),
+    "ember": ("#ea5a34", "#a62705", "#fbdd8e", "#ffb8a3"),
+    "rose": ("#e04a7e", "#970d3e", "#fbdd8e", "#ffb3cf"),
+    "plum": ("#4b2670", "#1f0a30", "#fbdd8e", "#b79ae6"),
     "mono": ("#ffffff38", "#0000002b", "#ffffff", "#ffffff8c"),
 }
 # which tone each arm takes, outermost chevron first: (left arm, right arm)

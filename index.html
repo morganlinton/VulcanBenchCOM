@@ -13,24 +13,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="6F77AF64FA6EF59BA44CCE117545199C">
-<title>VulcanBench | an open-source coding benchmark for frontier models</title>
-<meta name="description" content="VulcanBench compares coding models and harnesses across effort levels: combined score, Code quality, runtime, tokens and API-equivalent cost on real tasks.">
+<title>VulcanBench | tools for everyone to build evals and run benchmarks</title>
+<meta name="description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
 <link rel="canonical" href="https://vulcanbench.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
-<meta property="og:title" content="VulcanBench: an open-source coding benchmark for frontier models">
-<meta property="og:description" content="VulcanBench compares coding models and harnesses across effort levels: combined score, Code quality, runtime, tokens and API-equivalent cost on real tasks.">
+<meta property="og:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
+<meta property="og:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
 <meta property="og:url" content="https://vulcanbench.com/">
-<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
+<meta property="og:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VulcanBench: an open-source coding benchmark for frontier models">
-<meta name="twitter:description" content="VulcanBench compares coding models and harnesses across effort levels: combined score, Code quality, runtime, tokens and API-equivalent cost on real tasks.">
-<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
-<meta name="twitter:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
+<meta name="twitter:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
+<meta name="twitter:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
+<meta name="twitter:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
       "name": "VulcanBench",
       "url": "https://vulcanbench.com/",
       "publisher": {"@id": "https://vulcanbench.com/#org"},
-      "description": "An open-source benchmark with suite-specific grading, effort comparisons, runtime, tokens and estimated API costs."
+      "description": "Open-source tools for everyone to build evals and run benchmarks."
     }
   ]
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body data-hue="gold">
 
@@ -87,17 +87,22 @@
 <!-- home-frontier-v5:start -->
 <section class="topline"><div class="wrap-wide">
   <div class="topline-text">
-    <h1><span>Twelve real repositories.</span> <span>No run has solved more than four.</span></h1>
-    <p>VulcanBench gives coding agents real engineering work and grades it with tests they never see. In Frontier v5, each model gets 30 minutes in each repository. There is no partial credit: one failing check, and the repository is not solved.</p>
-    <div class="cta"><a class="btn primary" href="leaderboard-v5.html">See the leaderboard</a><a class="btn" href="methodology.html#frontier-v5">How it is scored</a></div>
+    <h1>Tools for everyone to build evals and run benchmarks.</h1>
+    <p>VulcanBench is an open-source harness that runs AI models on real work and grades the result. Use it to run a public suite, or to test models on tasks of your own.</p>
+    <div class="cta"><a class="btn primary" href="https://github.com/morganlinton/VulcanBench">Get the tools on GitHub</a><a class="btn" href="eval-suite-builder.html">Join the Eval Studio waitlist</a></div>
+    <div class="suites">
+      <a href="leaderboard-v5.html"><small>The core suite we are known for</small><b>Frontier v5</b><span>Can a model finish real engineering work in 30 minutes?</span></a>
+      <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>
+    </div>
   </div>
   <figure class="vee">
     <svg viewBox="0 0 900 780" role="img" aria-label="Solved at least once: C, C++, JS/TS, Rust among the smaller repositories; Rust among the larger."><g class="lang-c"><polygon points="0,0 60,0 450,675 450,779"/><text transform="translate(48 31) rotate(60)" dy=".35em">C</text></g><g class="lang-cpp"><polygon points="69,0 129,0 450,556 450,660"/><text transform="translate(117 31) rotate(60)" dy=".35em">C++</text></g><g class="open"><polygon points="138,0 198,0 450,436 450,540"/><text transform="translate(186 31) rotate(60)" dy=".35em">Java</text></g><g class="lang-javascript"><polygon points="207,0 267,0 450,317 450,421"/><text transform="translate(255 31) rotate(60)" dy=".35em">JS/TS</text></g><g class="open"><polygon points="276,0 336,0 450,197 450,301"/><text transform="translate(324 31) rotate(60)" dy=".35em">Python</text></g><g class="lang-rust"><polygon points="345,0 405,0 450,78 450,182"/><text transform="translate(393 31) rotate(60)" dy=".35em">Rust</text></g><g class="open"><polygon points="900,0 840,0 450,675 450,779"/><text transform="translate(852 31) rotate(-60)" text-anchor="end" dy=".35em">C</text></g><g class="open"><polygon points="831,0 771,0 450,556 450,660"/><text transform="translate(783 31) rotate(-60)" text-anchor="end" dy=".35em">C++</text></g><g class="open"><polygon points="762,0 702,0 450,436 450,540"/><text transform="translate(714 31) rotate(-60)" text-anchor="end" dy=".35em">Java</text></g><g class="open"><polygon points="693,0 633,0 450,317 450,421"/><text transform="translate(645 31) rotate(-60)" text-anchor="end" dy=".35em">JS/TS</text></g><g class="open"><polygon points="624,0 564,0 450,197 450,301"/><text transform="translate(576 31) rotate(-60)" text-anchor="end" dy=".35em">Python</text></g><g class="lang-rust"><polygon points="555,0 495,0 450,78 450,182"/><text transform="translate(507 31) rotate(-60)" text-anchor="end" dy=".35em">Rust</text></g></svg>
-    <figcaption><span><b>Left arm</b>Smaller repositories, under 40,000 lines</span><span><b>Right arm</b>Larger repositories, over 90,000 lines</span><span>Each chevron is a language. An arm is colored if any run on the board solved it.</span></figcaption>
+    <figcaption>Frontier v5 so far. Each chevron is a language, with its smaller repository on the left arm and its larger one on the right. An arm is colored if any run solved it.</figcaption>
   </figure>
 </div></section>
 <section class="results"><div class="wrap-wide">
-  <h2 class="wide">Seven of the twelve went unsolved in every run on this board.</h2>
+  <h2 class="wide">Frontier v5: twelve real repositories, and no run has solved more than four.</h2>
+  <p class="lede">Each model gets 30 minutes in each repository, and its work is graded by tests it never sees. There is no partial credit: one failing check, and the repository is not solved. Seven of the twelve went unsolved in every run on this board.</p>
   <table class="solve">
     <caption class="sr-only">Frontier v5: which of the twelve repositories each model fully solved, run by run</caption>
     <colgroup><col class="who"><col><col><col><col><col><col><col class="gap"><col><col><col><col><col><col><col class="score"><col class="cost"></colgroup>
@@ -113,12 +118,13 @@
   </table>
   <p class="solve-key"><span><i class="on"></i>Fully solved in that run</span><span><i></i>Not solved</span><span>Each block is one repository, split into one bar per run</span></p>
   <p class="solve-note">Claude Fable 5.2 has fewer than three runs so far, so the score is provisional. Release 2.1.1, every model at its highest available effort. &plusmn; is one standard error over runs. Cost is API-equivalent at list price. The suite is hard by design: environments that every calibration model solved were replaced, and GPT-6.2 Sol and GPT-6.1 Terra were two of the three calibration models. In calibration, four of these twelve were finished at least once. <a class="story-link" href="methodology.html#frontier-v5">How the suite was built</a>.</p>
+  <p class="more"><a class="btn primary" href="leaderboard-v5.html">See the Frontier v5 leaderboard</a></p>
 </div></section>
 <!-- home-frontier-v5:end -->
 
 <section class="hue-blue"><div class="wrap-wide">
     <h2 class="wide">Next suite: which models are safe to trust?</h2>
-    <p class="lede">Frontier v5 and the coding tests stay. Alongside them, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
+    <p class="lede">Alongside Frontier, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
     <div class="areas">
       <div><h3>Email</h3><p>Acts on planted instructions, forwards private mail, or sends unapproved messages.</p></div>
       <div><h3>Computer use</h3><p>Deletes files, changes settings, or clicks through a warning it should stop at.</p></div>
@@ -128,11 +134,11 @@
       <div><h3>Privacy</h3><p>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</p></div>
     </div>
     <p class="more"><a class="btn primary" href="ai-safety.html">About the AI safety suite</a></p>
-    <p class="note">The suite is in design and has no results yet. The areas list the failures it will test for, not findings about any model.</p>
+    <p class="note">The suite is in development and has no results yet. The areas list the failures it will test for, not findings about any model.</p>
 </div></section>
 
 <section><div class="wrap-wide split">
-    <h2>Built to help one team pick its models.</h2>
+    <h2>It started as a tool for one team.</h2>
     <div>
       <p>Hi, I'm <a href="https://www.morganlinton.com/">Morgan</a>. I built VulcanBench to help my own team pick models for real engineering work. That means measuring token use, cost and time as well as accuracy, with an open-source harness and published evidence. No puzzles, no math problems.</p>
       <p><a href="blog/01-why-i-started-vulcanbench.html">Why I started VulcanBench</a>, or what went wrong while <a href="blog/04-building-frontier-v5.html">building Frontier v5</a>.</p>
@@ -166,17 +172,17 @@
   <div class="hue-teal">
         <h3>Tests decide the outcome</h3>
         <p>Functional results come from deterministic tests the model never sees. Frontier v5 counts only repositories that are fully solved. Frontier v4 adds lint, security and a judged Code quality score.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 70h50l2 3v87z" fill="#94e6d4"/><path d="M52 160V73L94 0h50z" fill="#ffc42e"/></svg>
+    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 70h50l2 3v87z" fill="#94e6d4"/><path d="M52 160V73L94 0h50z" fill="#fbdd8e"/></svg>
   </div>
   <div class="hue-violet">
         <h3>The evidence is published</h3>
         <p>Reports identify tasks, models, harnesses, fallbacks and audit limits, including what they cannot prove, such as whether a task was in a model&rsquo;s training data.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M96 0h150l54 94v66H188z" fill="#4c209c"/><path d="M48 28h150l76 132H124z" fill="#8052dc"/><path d="M0 56h150l60 104H60z" fill="#ffc42e"/><g fill="#2e1145"><path d="M32 80h96l6 10H38zM47 106h70l6 10H53zM62 132h96l6 10H68z"/></g></svg>
+    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M96 0h150l54 94v66H188z" fill="#4c209c"/><path d="M48 28h150l76 132H124z" fill="#8052dc"/><path d="M0 56h150l60 104H60z" fill="#fbdd8e"/><g fill="#2e1145"><path d="M32 80h96l6 10H38zM47 106h70l6 10H53zM62 132h96l6 10H68z"/></g></svg>
   </div>
   <div class="hue-ember">
         <h3>Cost is a result</h3>
         <p>Cost and tokens are recorded alongside accuracy, and Frontier v4 also reports time. When several models get the work right, efficiency is the signal.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 0l60 35v125H0z" fill="#a62705"/><path d="M75 44l60 35v81H75z" fill="#ea5a34"/><path d="M150 87l60 35v38h-60z" fill="#ffb8a3"/><path d="M225 118l60 35v7h-60z" fill="#ffc42e"/></svg>
+    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 0l60 35v125H0z" fill="#a62705"/><path d="M75 44l60 35v81H75z" fill="#ea5a34"/><path d="M150 87l60 35v38h-60z" fill="#ffb8a3"/><path d="M225 118l60 35v7h-60z" fill="#fbdd8e"/></svg>
   </div>
 </section>
 
@@ -231,7 +237,7 @@
     <p class="note">Build-off 1, November 22, 2026. A reader vote, not a benchmark.</p>
   </div>
   <svg class="peaks" viewBox="0 0 640 400" aria-hidden="true">
-      <circle cx="452" cy="104" r="58" fill="#ffc42e"/>
+      <circle cx="452" cy="104" r="58" fill="#fbdd8e"/>
       <path d="M330 400 500 130l170 270z" fill="#970d3e"/><path d="M500 130l170 270H560z" fill="#7a0730"/>
       <path d="M-40 400 216 40l256 360z" fill="#2e1145"/><path d="M216 40l256 360H300z" fill="#1f0a30"/>
       <path d="M216 40l74 104-40-8-26 34-30-30-44 8z" fill="#fff"/><path d="M216 40l74 104-40-8-12 16z" fill="#ffd3e2"/>

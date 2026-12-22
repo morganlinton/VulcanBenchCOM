@@ -24,7 +24,7 @@ STAMP = ROOT / "scripts/og-image.sha256"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # the same six language colors as style.css
 COLORS = {"c": "#1b5be0", "cpp": "#6531c4", "java": "#c91a57", "javascript": "#d2380f", "python": "#00757b", "rust": "#2e1145"}
-OPEN = "#eda90f"
+OPEN = "#ecc566"
 
 
 def page(board):
@@ -38,7 +38,7 @@ def page(board):
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@500&display=block" rel="stylesheet">
 <style>
 * {{ margin: 0; box-sizing: border-box; }}
-body {{ position: relative; width: 1200px; height: 630px; overflow: hidden; background: #ffc42e; color: #1a0a24; font-family: "Chakra Petch"; font-weight: 600; }}
+body {{ position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fbdd8e; color: #1a0a24; font-family: "Chakra Petch"; font-weight: 600; }}
 .v {{ position: absolute; top: 0; right: 28px; width: 640px; }}
 .brand {{ position: absolute; left: 60px; top: 56px; display: flex; align-items: center; gap: 18px; font-size: 40px; }}
 .brand img {{ width: 68px; height: 68px; border-radius: 22%; }}
@@ -47,7 +47,7 @@ p {{ position: absolute; left: 60px; bottom: 54px; font: 500 30px/1.2 "IBM Plex 
 </style>
 <svg class="v" viewBox="0 0 900 780">{arms}</svg>
 <div class="brand"><img src="data:image/png;base64,{logo}">VulcanBench</div>
-<h1>Independent<br>benchmarks<br>for coding and<br>AI safety.</h1>
+<h1>Tools for<br>everyone to<br>build evals and<br>run benchmarks.</h1>
 <p>Open source, at vulcanbench.com</p>
 """
 

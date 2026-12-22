@@ -60,19 +60,23 @@ def frontier_v5(board):
              f'<span class="sr-only">{html.escape(task)}</span></th>' for i, task in enumerate(order)]
     out = ['<section class="topline"><div class="wrap-wide">',
            '  <div class="topline-text">',
-           f"    <h1><span>Twelve real repositories.</span> <span>No run has solved more than {word(best)}.</span></h1>",
-           "    <p>VulcanBench gives coding agents real engineering work and grades it with tests they never see. In Frontier v5, each model gets "
-           "30 minutes in each repository. There is no partial credit: one failing check, and the repository is not solved.</p>",
-           '    <div class="cta"><a class="btn primary" href="leaderboard-v5.html">See the leaderboard</a><a class="btn" href="methodology.html#frontier-v5">How it is scored</a></div>',
+           "    <h1>Tools for everyone to build evals and run benchmarks.</h1>",
+           "    <p>VulcanBench is an open-source harness that runs AI models on real work and grades the result. Use it to run a public suite, or to test models on tasks of your own.</p>",
+           '    <div class="cta"><a class="btn primary" href="https://github.com/morganlinton/VulcanBench">Get the tools on GitHub</a><a class="btn" href="eval-suite-builder.html">Join the Eval Studio waitlist</a></div>',
+           '    <div class="suites">',
+           '      <a href="leaderboard-v5.html"><small>The core suite we are known for</small><b>Frontier v5</b><span>Can a model finish real engineering work in 30 minutes?</span></a>',
+           '      <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>',
+           "    </div>",
            "  </div>",
            '  <figure class="vee">',
            "    " + chevrons(order, unsolved),
-           '    <figcaption><span><b>Left arm</b>Smaller repositories, under 40,000 lines</span><span><b>Right arm</b>Larger repositories, over 90,000 lines</span>'
-           "<span>Each chevron is a language. An arm is colored if any run on the board solved it.</span></figcaption>",
+           "    <figcaption>Frontier v5 so far. Each chevron is a language, with its smaller repository on the left arm and its larger one on the right. An arm is colored if any run solved it.</figcaption>",
            "  </figure>",
            "</div></section>",
            '<section class="results"><div class="wrap-wide">',
-           f'  <h2 class="wide">{word(len(unsolved)).capitalize()} of the twelve went unsolved in every run on this board.</h2>',
+           f'  <h2 class="wide">Frontier v5: twelve real repositories, and no run has solved more than {word(best)}.</h2>',
+           "  <p class=\"lede\">Each model gets 30 minutes in each repository, and its work is graded by tests it never sees. There is no partial credit: one failing check, and the "
+           f"repository is not solved. {word(len(unsolved)).capitalize()} of the twelve went unsolved in every run on this board.</p>",
            '  <table class="solve">',
            '    <caption class="sr-only">Frontier v5: which of the twelve repositories each model fully solved, run by run</caption>',
            '    <colgroup><col class="who">' + "<col>" * 6 + '<col class="gap">' + "<col>" * 6 + '<col class="score"><col class="cost"></colgroup>',
@@ -104,6 +108,7 @@ def frontier_v5(board):
             "available effort. &plusmn; is one standard error over runs. Cost is API-equivalent at list price. The suite is hard by design: environments that every "
             "calibration model solved were replaced, and GPT-6.2 Sol and GPT-6.1 Terra were two of the three calibration models. In calibration, "
             f"{word(len(board['ceiling']))} of these twelve were finished at least once. <a class=\"story-link\" href=\"methodology.html#frontier-v5\">How the suite was built</a>.</p>",
+            '  <p class="more"><a class="btn primary" href="leaderboard-v5.html">See the Frontier v5 leaderboard</a></p>',
             "</div></section>"]
     return "\n".join(out)
 
