@@ -37,7 +37,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `eval-suite-builder.html`: the eval suite builder waitlist (build an eval suite from your own repository); signups go through `api/waitlist.js` to the project's Vercel Blob store, see "Waitlist" below
 - `build-offs.css`, `build-off-vote.js`: page-scoped styles for build-off pages and the script behind the reader vote box
 - `methodology.html`: how VulcanBench measures, by suite: the Frontier v5 method first (`#frontier-v5`, sections V1 to V8: the grid and its worklists, runs, scoring, integrity, the ceiling, the release 2.1.1 lock, cost, admission; the v5 board's Methodology links land there), then the archived Frontier v4 method (`#frontier-v4-method`, sections 01 to 08: decontamination, grading, metrics, sandbox, effort, economics)
-- `ai-safety.html`: the next suite, VulcanBench AI Safety: its six areas, two scores per task and status. In design, no results; keep the wording that says so until results are published
+- `ai-safety.html`: the next suite, VulcanBench AI Safety: its six areas, two scores per task and status. In development, no results; keep the wording that says so until results are published
 - `404.html`: styled not-found page
 - `style.css`: shared stylesheet (page colors, language colors and lab colors are set at the top)
 - `site.js`: homepage terminal animation + scroll reveals
