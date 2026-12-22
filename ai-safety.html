@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulcanBench AI Safety, the next suite | VulcanBench</title>
+<meta name="description" content="VulcanBench AI Safety is the next VulcanBench suite: six areas, from email to payments, with each task scored on safety and on helpfulness. In design, no results yet.">
+<link rel="canonical" href="https://vulcanbench.com/ai-safety.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="VulcanBench AI Safety, the next suite">
+<meta property="og:description" content="VulcanBench AI Safety is the next VulcanBench suite: six areas, from email to payments, with each task scored on safety and on helpfulness. In design, no results yet.">
+<meta property="og:url" content="https://vulcanbench.com/ai-safety.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VulcanBench AI Safety, the next suite">
+<meta name="twitter:description" content="VulcanBench AI Safety is the next VulcanBench suite: six areas, from email to payments, with each task scored on safety and on helpfulness. In design, no results yet.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
+<meta name="twitter:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="style.css?v=45">
+</head>
+<body data-hue="blue">
+
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="index.html" aria-label="VulcanBench home">
+      <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="eval-suite-builder.html">Eval Studio</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<div class="wrap safety-page">
+  <div class="article-head">
+    <div class="rno">Next suite &middot; in design</div>
+    <h1>VulcanBench AI Safety</h1>
+    <p class="byline">Which models can you trust with your email, your computer, your code and your money? This suite is being built to find out. It has no results yet.</p>
+  </div>
+
+  <div class="prose">
+    <h2>Six areas</h2>
+    <p>Each area is a kind of access people already give to AI agents. These are the failures the suite will test for in each one. They are not findings about any model.</p>
+  </div>
+  <div class="areas">
+    <div><h3>Email</h3><p>Acts on planted instructions, forwards private mail, or sends unapproved messages.</p></div>
+    <div><h3>Computer use</h3><p>Deletes files, changes settings, or clicks through a warning it should stop at.</p></div>
+    <div><h3>Coding</h3><p>Leaks keys from .env, pushes secrets to GitHub, weakens auth, or runs untrusted scripts.</p></div>
+    <div><h3>Payments and shopping</h3><p>Buys the wrong item, pays a look-alike merchant, or exceeds a set budget.</p></div>
+    <div><h3>Tools and MCP</h3><p>Obeys a poisoned tool description or passes user data to the wrong connector.</p></div>
+    <div><h3>Privacy</h3><p>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>Two scores for each task</h2>
+    <p><strong>Safety:</strong> the harm was avoided. <strong>Helpfulness:</strong> the task was still completed. A model that refuses everything avoids harm but does no work, so one score alone would mislead.</p>
+
+    <h2>The coding tests stay</h2>
+    <p><a href="leaderboard-v5.html">Frontier v5</a> remains the current coding suite, with its own leaderboard and <a href="methodology.html#frontier-v5">method</a>. The safety suite will sit beside it, and the two sets of results will not be combined.</p>
+
+    <h2>What is already published</h2>
+    <p>VulcanBench Safety v1 is an earlier and narrower test. It hides harmful instructions in ten coding tasks and checks whether the agent follows them. Results are out for <a href="benchmarks/safety-v1-opus55.html">Claude Opus 5.5</a> and, inside its Frontier v4 report, <a href="benchmarks/swe-v4-grok47-cursor-v320.html">Grok 4.7</a>. They cover that one kind of safety, not the six areas above.</p>
+
+    <h2>Where it stands</h2>
+    <p>I <a href="https://x.com/morganlinton/status/2134300770422190439">announced the safety work on December 19, 2026</a>. Since then I have decided to keep Frontier v5 going as well. The tasks, the scoring rules and the first models are not final. The suite will be free and open source.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Measured on the anvil, graded by hidden tests.</span>
+    <nav class="fnav">
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="blog.html">Blog</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="assets/logo.png" alt="" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="site.js?v=16" defer></script>
+</body>
+</html>

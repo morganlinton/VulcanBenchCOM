@@ -37,13 +37,14 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `eval-suite-builder.html`: the eval suite builder waitlist (build an eval suite from your own repository); signups go through `api/waitlist.js` to the project's Vercel Blob store, see "Waitlist" below
 - `build-offs.css`, `build-off-vote.js`: page-scoped styles for build-off pages and the script behind the reader vote box
 - `methodology.html`: how VulcanBench measures, by suite: the Frontier v5 method first (`#frontier-v5`, sections V1 to V8: the grid and its worklists, runs, scoring, integrity, the ceiling, the release 2.1.1 lock, cost, admission; the v5 board's Methodology links land there), then the archived Frontier v4 method (`#frontier-v4-method`, sections 01 to 08: decontamination, grading, metrics, sandbox, effort, economics)
+- `ai-safety.html`: the next suite, VulcanBench AI Safety: its six areas, two scores per task and status. In design, no results; keep the wording that says so until results are published
 - `404.html`: styled not-found page
-- `style.css`: shared stylesheet (serif journal look with an ember accent)
+- `style.css`: shared stylesheet (page colors, language colors and lab colors are set at the top)
 - `site.js`: homepage terminal animation + scroll reveals
 
 ## Assets
 - `assets/logo.png`: the VulcanBench mark (used in masthead, footer, favicon)
-- `assets/og-image.png`: 1200×630 social share image
+- `assets/og-image.png`: 1200×630 social share image (saved at 2x), rendered by `python3 scripts/build_og.py` from the home page's V chart; after changing it, raise the `?v=` number on the `og:image` and `twitter:image` addresses so sites fetch the new one
 - `assets/cards/reportN-*.png`: per-report model cards and evals cards (3200×1800)
 - `assets/reports/*.pdf`: full technical report PDFs
 - `assets/cards/leaderboard-frontier-v4.png`: the Frontier v4 leaderboard's 1200×630 social card (each model at its best effort level), generated from the board data in `leaderboard.html` by `scripts/leaderboard-card/make_leaderboard_card.py` in the harness repo; rerun it after `scripts/build_swe_v4_board.py` changes the board:
