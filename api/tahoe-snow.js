@@ -24,9 +24,13 @@ function selectReport(reports, now) {
     const observed = report.obsTime * 1000;
     if (observed > now + 60000 || observed + lifetime <= now) continue;
     if (latest.get(report.icaoId)?.observed >= observed) continue;
+    // A reported zero means calm. Keep missing wind distinct from calm.
+    const windKnots = Number.isInteger(report.wspd) && report.wspd >= 0 ? report.wspd : null;
+    const gustKnots = windKnots !== null && Number.isInteger(report.wgst) && report.wgst > windKnots
+      ? report.wgst : null;
     latest.set(report.icaoId, {
       station: report.icaoId, observed, expires: observed + lifetime,
-      level: intensity(report.wxString ?? ""),
+      level: intensity(report.wxString ?? ""), windKnots, gustKnots,
     });
   }
   return [...latest.values()].sort((a, b) => b.level - a.level || b.observed - a.observed)[0];

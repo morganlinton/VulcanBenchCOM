@@ -96,14 +96,31 @@
     return stop;
   });
 
-  function flag(time) {
-    const phase = 3.4*time + 0.5*Math.sin(1.4*time);
-    const gust = 0.87 + 0.13*Math.sin(1.7*time);
+  // Ease into new observations. Integrating the phase keeps the fabric moving
+  // continuously as the wind picks up or drops, even on a long-open page.
+  const fallbackBreeze = 7;
+  let speed = fallbackBreeze, phase = 0;
+  function flag(t, dt) {
+    const steady = report?.windKnots ?? fallbackBreeze;
+    const peak = report?.gustKnots ?? steady;
+    // METAR gives the peak gust, not its timing. Space out brief surges.
+    const surge = Math.max(0, 0.7*Math.sin(1.3*t) + 0.3*Math.sin(0.57*t + 1)) ** 2;
+    const target = Math.min(50, steady + (peak - steady)*surge);
+    if (speed === 0 && target === 0) return;
+    speed += (target - speed) * (1 - Math.exp(-3*dt));
+    if (speed < 0.01) speed = 0;
+    const lift = 1 - Math.exp(-speed/6);
+    phase += dt * (2*lift + 0.23*speed) * (1 + 0.14*Math.sin(1.4*t));
+    const slack = 1 - lift;
+    const flutter = lift * (1 + 0.12*Math.sin(1.7*t));
     function project([u, v]) {
       const wave = 7.2*u - phase + 0.24*v;
       const ripple = 15*u - 1.65*phase;
-      const x = 1205 + 211*u + u*(4*Math.cos(wave) - 4 + 2*Math.sin(ripple));
-      const y = 71 + 131*v + 6*u + gust*(17*u*Math.sin(wave) + 5*u*u*Math.sin(ripple));
+      // The loose end sags and tucks under more than the cloth near the pole.
+      const x = 1205 + 211*u - slack*u*u*(56 + 22*v)
+        + u*(4*Math.cos(wave) - 4 + 2*Math.sin(ripple));
+      const y = 71 + 131*v + slack*u*(0.35 + 0.65*u)*(71 - 12*v)
+        + u*((4 + 16*flutter)*Math.sin(wave) + 7*u*flutter*Math.sin(ripple));
       return x.toFixed(2) + "," + y.toFixed(2);
     }
     banner.setAttribute("d", "M" + outline.map(project).join(" ") + "Z");
@@ -114,8 +131,7 @@
     });
   }
 
-  // NOAA reports no snow, light, moderate or heavy snow. Keep the flag
-  // independent so it still flies when the sky is clear or a report is late.
+  // Snow intensity and wind speed come from the same observation.
   const snowLayer = document.createElementNS(art.namespaceURI, "g");
   snowLayer.setAttribute("id", "snow");
   art.insertBefore(snowLayer, banner);
@@ -145,11 +161,17 @@
     const action = (paused ? "Play" : "Pause") + " flag and snow";
     toggle.setAttribute("aria-label", action);
     toggle.title = action;
+    toggle.removeAttribute("aria-description");
     if (report) {
       const localTime = new Date(report.observed).toLocaleTimeString("en-US", {
         timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", timeZoneName: "short",
       });
-      toggle.title += "\n" + levels[level] + " · " + stations[report.station] + " · " + localTime + " (NOAA)";
+      const mph = knots => Math.round(knots * 1.15078) + " mph";
+      let wind = report.windKnots == null ? "Wind unavailable" : "Wind " + mph(report.windKnots);
+      if (report.gustKnots) wind += ", gusts to " + mph(report.gustKnots);
+      const details = levels[level] + " · " + wind + "\n" + stations[report.station] + " · " + localTime + " (NOAA)";
+      toggle.title += "\n" + details;
+      toggle.setAttribute("aria-description", details);
     }
   }
 
@@ -197,7 +219,7 @@
       const dt = Math.min(now-previous, 75)/1000;
       time += dt;
       previous = now;
-      flag(time);
+      flag(time, dt);
       snow(time, dt);
     }
     frame = requestAnimationFrame(draw);
@@ -226,7 +248,7 @@
       update();
     }).observe(art);
   }
-  flag(0);
+  flag(0, 0);
   update();
   toggle.hidden = false;
 })();
