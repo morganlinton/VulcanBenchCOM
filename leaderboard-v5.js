@@ -163,15 +163,15 @@
     function short(env) { return env.split("-").slice(2).join("-"); }  // c-smaller-libjwt -> libjwt
     var cards = data.rows.map(function (r) {
       var grid = LANGS.map(function (l) {
-        return '<tr><th scope="row">' + (l[2] || l[1]) + "</th>" + TIERS.map(function (t) {
+        return '<tr class="lang-' + l[0] + '"><th scope="row">' + (l[2] || l[1]) + "</th>" + TIERS.map(function (t) {
           var env = envOf(l[0], t[0]), top = ceiling.indexOf(env) >= 0;
           if (!env) return '<td class="v5cell empty">n/a</td>';
           var won = (r.solved_envs || {})[env] || 0, n = r.n_runs, all = won === n;
-          var shade = (0.05 + 0.3 * won / n).toFixed(3);
+          var shade = (6 + 34 * won / n).toFixed(0);
           var dots = r.runs.map(function (x) { return solvedIn[r.ref + "|" + x.run + "|" + env] ? "&#9679;" : "&#9675;"; }).join(" ");
           var said = won ? "solved in " + (all && n > 1 ? "all " + n + " runs" : won + " of " + plural(n, "run", "runs")) : "not solved in any run";
           var big = won + '<span class="v5of"> / ' + n + "</span>";
-          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '"' + (all ? "" : ' style="background:rgba(11,11,11,' + shade + ')"') + ' title="' + esc(env) + ": " + said + '">' +
+          return '<td class="v5cell' + (won ? " solved" : "") + (all ? " all" : "") + '"' + (all ? "" : ' style="background:color-mix(in srgb,var(--c) ' + shade + '%,#fff)"') + ' title="' + esc(env) + ": " + said + '">' +
             '<span class="v5env">' + esc(short(env)) + (top ? ' <span class="v5ceil" title="Ceiling reached in calibration">&#9650;</span>' : "") + "</span>" +
             "<b>" + big + "</b>" + (n > 1 ? '<span class="v5runs">' + dots + "</span>" : "") + "</td>";
         }).join("") + "</tr>";
@@ -179,7 +179,7 @@
       return '<figure class="v5map"><figcaption>' + modelCell(r, plural(r.n_runs, "run", "runs") + " &middot; " + count(r.envs_solved_mean) + " of " + num(r.envs_total) + " solved per run") + "</figcaption>" +
         '<table><thead><tr><th></th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead><tbody>' + grid + "</tbody></table></figure>";
     }).join("");
-    return section("grid", "The grid", "For each environment, how many of a model&rsquo;s runs fully solved it, with one mark per run (&#9679; solved, &#9675; not solved). Shading follows the share of runs that solved it, and solid black marks an environment solved in every run. " +
+    return section("grid", "The grid", "For each environment, how many of a model&rsquo;s runs fully solved it, with one mark per run (&#9679; solved, &#9675; not solved). Each language has its own color. The tint deepens with the share of runs that solved the environment, and a solid cell marks one solved in every run. " +
       "&#9650; marks the " + plural(ceiling.length, "environment", "environments") + " where a calibration model reached the ceiling.") +
       '<div class="v5maps">' + cards + "</div>";
   }

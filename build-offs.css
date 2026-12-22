@@ -12,7 +12,7 @@
 .bo-made td.l { width: 42%; }
 .bo-made td.l:first-child { width: 16%; font-family: var(--mono); font-size: 13px; color: var(--faint); white-space: nowrap; }
 
-.bo-vote { margin: 22px 0 6px; border: 1px solid var(--hairline); border-radius: 0; background: rgba(255, 255, 255, 0.55); padding: 20px 20px 16px; }
+.bo-vote { margin: 22px 0 6px; border: 1px solid var(--hairline); border-radius: 0; background: #fff; padding: 20px 20px 16px; }
 .bo-vote-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .bo-vote-choices .btn { text-align: center; padding-left: 12px; padding-right: 12px; }
 .bo-vote-choices .btn:disabled { opacity: 0.55; cursor: default; transform: none; }
@@ -24,7 +24,7 @@
 .bo-vote-name { font-family: var(--display); font-weight: 600; font-size: 15.5px; }
 .bo-vote-row.mine .bo-vote-name::after { content: " (your vote)"; font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--faint); white-space: nowrap; }
 .bo-vote-track { display: block; height: 10px; border-radius: 5px; background: var(--hairline-soft); overflow: hidden; }
-.bo-vote-fill { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--ink); transition: width 0.4s ease; }
+.bo-vote-fill { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--hue); transition: width 0.4s ease; }
 .bo-vote-num { font-family: var(--mono); font-size: 13px; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @media (max-width: 560px) {

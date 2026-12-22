@@ -28,7 +28,7 @@ class BuildOffTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<a class="report-row" href="(build-offs/[^"]+)"', index), [f"build-offs/{p.name}" for p in reversed(PAGES)])
 
     def test_home_links_the_newest_build_off(self):
-        self.assertIn(f'<a class="report-row" href="build-offs/{PAGES[-1].name}"', (ROOT / "index.html").read_text())
+        self.assertIn(f'href="build-offs/{PAGES[-1].name}"', (ROOT / "index.html").read_text())
 
     def test_no_page_carries_the_retired_nav_link_or_promo_bar(self):
         # The masthead nav is copied into every site page. Build-offs left it, and the bar promoting the newest one was retired.

@@ -11,6 +11,8 @@ import json
 import sys
 from pathlib import Path
 
+from build_art import BAR, GAP, arm
+
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "index.html"
 V5 = ROOT / "frontier-v5-board.json"
@@ -31,6 +33,20 @@ def plural(n, noun):
     return f"{n} {noun}" + ("" if n == 1 else "s")
 
 
+def chevrons(order, unsolved):
+    """The logo's V as a chart: a chevron per language, smaller repository on the left arm, larger on the right."""
+    out = []
+    for i, task in enumerate(order):
+        k, right = i % 6, i >= 6
+        x, y = k * (BAR + GAP) + BAR / 2 + 18, 18 * 3 ** 0.5
+        key, name, _ = LANGS[k]
+        out.append(f'<g class="{"open" if task in unsolved else "lang-" + key}"><polygon points="{arm(k, right)}"/>'
+                   f'<text transform="translate({900 - x if right else x:.0f} {y:.0f}) rotate({-60 if right else 60})"{" text-anchor=" + chr(34) + "end" + chr(34) if right else ""} dy=".35em">{html.escape(name)}</text></g>')
+    left, right = ([LANGS[i % 6][1] for i, t in enumerate(order) if t not in unsolved and (i >= 6) == side] for side in (False, True))
+    said = f"Solved at least once: {', '.join(left) or 'none'} among the smaller repositories; {', '.join(right) or 'none'} among the larger."
+    return f'<svg viewBox="0 0 900 780" role="img" aria-label="{html.escape(said)}">' + "".join(out) + "</svg>"
+
+
 def frontier_v5(board):
     if board["draft"]:
         raise SystemExit("frontier-v5-board.json is draft data; the home page shows published results only")
@@ -42,13 +58,21 @@ def frontier_v5(board):
     best = max(run["envs_solved"] for r in rows for run in r["runs"])
     names = [f'<th scope="col" class="l{i % 6 if i >= 6 else i + 1}"><span class="full" aria-hidden="true">{html.escape(LANGS[i % 6][1])}</span><span class="short" aria-hidden="true">{LANGS[i % 6][2]}</span>'
              f'<span class="sr-only">{html.escape(task)}</span></th>' for i, task in enumerate(order)]
-    out = ['<div class="topline"><div class="wrap-wide">',
-           f"  <h1><span>Twelve real repositories.</span> <span>No run has solved more than {word(best)}.</span></h1>",
-           '  <div class="topline-row">',
+    out = ['<section class="topline"><div class="wrap-wide">',
+           '  <div class="topline-text">',
+           f"    <h1><span>Twelve real repositories.</span> <span>No run has solved more than {word(best)}.</span></h1>",
            "    <p>VulcanBench gives coding agents real engineering work and grades it with tests they never see. In Frontier v5, each model gets "
            "30 minutes in each repository. There is no partial credit: one failing check, and the repository is not solved.</p>",
            '    <div class="cta"><a class="btn primary" href="leaderboard-v5.html">See the leaderboard</a><a class="btn" href="methodology.html#frontier-v5">How it is scored</a></div>',
            "  </div>",
+           '  <figure class="vee">',
+           "    " + chevrons(order, unsolved),
+           '    <figcaption><span><b>Left arm</b>Smaller repositories, under 40,000 lines</span><span><b>Right arm</b>Larger repositories, over 90,000 lines</span>'
+           "<span>Each chevron is a language. An arm is colored if any run on the board solved it.</span></figcaption>",
+           "  </figure>",
+           "</div></section>",
+           '<section class="results"><div class="wrap-wide">',
+           f'  <h2 class="wide">{word(len(unsolved)).capitalize()} of the twelve went unsolved in every run on this board.</h2>',
            '  <table class="solve">',
            '    <caption class="sr-only">Frontier v5: which of the twelve repositories each model fully solved, run by run</caption>',
            '    <colgroup><col class="who">' + "<col>" * 6 + '<col class="gap">' + "<col>" * 6 + '<col class="score"><col class="cost"></colgroup>',
@@ -64,7 +88,7 @@ def frontier_v5(board):
         for i, task in enumerate(order):
             marks = [solved[r["ref"], task, n] for n in runs]
             text = f"solved in {sum(marks)} of {plural(len(marks), 'run')}"
-            cells.append(f'<td class="l{i % 6 if i >= 6 else i + 1}" title="{html.escape(task)}: {text}"><span class="runs" aria-hidden="true">'
+            cells.append(f'<td class="l{i % 6 if i >= 6 else i + 1} lang-{LANGS[i % 6][0]}" title="{html.escape(task)}: {text}"><span class="runs" aria-hidden="true">'
                          + "".join('<i class="on"></i>' if m else "<i></i>" for m in marks) + f'</span><span class="sr-only">{text}</span></td>')
         sub = "one run, provisional" if r["n_runs"] == 1 else f"mean of {r['n_runs']} runs" + (", provisional" if r["provisional"] else "")
         spread = plural(r["n_runs"], "run") if r["solved_rate_se"] is None else f"&plusmn;{r['solved_rate_se'] * 100:.1f}<span class=\"full\"> points</span>"
@@ -76,11 +100,11 @@ def frontier_v5(board):
     caveat = f" {' and '.join(early)} {'has' if len(early) == 1 else 'have'} fewer than three runs so far, so the score is provisional." if early else ""
     out += ["    </tbody>", "  </table>",
             '  <p class="solve-key"><span><i class="on"></i>Fully solved in that run</span><span><i></i>Not solved</span><span>Each block is one repository, split into one bar per run</span></p>',
-            f'  <p class="solve-note">{word(len(unsolved)).capitalize()} of the twelve went unsolved in every run on this board.{caveat} Release {html.escape(board["release"])}, every model at its highest '
+            f'  <p class="solve-note">{caveat.strip()}{" " if caveat else ""}Release {html.escape(board["release"])}, every model at its highest '
             "available effort. &plusmn; is one standard error over runs. Cost is API-equivalent at list price. The suite is hard by design: environments that every "
             "calibration model solved were replaced, and GPT-6.2 Sol and GPT-6.1 Terra were two of the three calibration models. In calibration, "
             f"{word(len(board['ceiling']))} of these twelve were finished at least once. <a class=\"story-link\" href=\"methodology.html#frontier-v5\">How the suite was built</a>.</p>",
-            "</div></div>"]
+            "</div></section>"]
     return "\n".join(out)
 
 
@@ -94,10 +118,12 @@ def frontier_v4(board):
     unpriced = sorted({c["model"] for c in full} - set(priced))
     total = len({c["model"] for c in board["columns"]})
     top = rows[-1]["usd"]
+    labs = list(dict.fromkeys(c["lab"] for c in rows))
     out = [f'<h2 class="wide">{word(len(rows)).capitalize()} models can pass every Frontier v4 task. The cheapest does it for ${rows[0]["usd"]:.2f} a task, the dearest for ${top:.2f}.</h2>',
+           '<p class="lab-key">' + "".join(f'<span class="lab-{lab.lower()}"><i></i>{html.escape(lab)}</span>' for lab in labs) + "</p>",
            '<div class="price" role="list">']
     for c in rows:
-        out.append(f'  <div class="price-row" role="listitem"><span>{html.escape(c["model"])} <small>{EFFORTS[c["effort"]]}</small></span>'
+        out.append(f'  <div class="price-row lab-{c["lab"].lower()}" role="listitem"><span>{html.escape(c["model"])} <small>{EFFORTS[c["effort"]]}</small></span>'
                    f'<span class="price-bar"><i style="--w:{c["usd"] / top:.4f}"></i><b>${c["usd"]:.2f}</b></span></div>')
     out += ["</div>",
             f'<p class="note">Average API-equivalent cost per task at list price, at the cheapest effort level where the model passed the hidden tests on all 23 tasks (one run per task). '

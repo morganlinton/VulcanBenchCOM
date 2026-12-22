@@ -3,12 +3,12 @@
   "use strict";
 
   var PAPER   = "#ffffff";
-  var INK     = "#0b0b0b";
-  var SOFT    = "#3b3b3b";
-  var FAINT   = "#5f5f5f";
-  var EMBER   = "#0b0b0b";
-  var LINE    = "#0b0b0b";
-  var EVEN_BG = "#f4f4f4";
+  var INK     = "#1a0a24";
+  var SOFT    = "#43364c";
+  var FAINT   = "#655a6d";
+  var EMBER   = "#1b5be0";
+  var LINE    = "#1a0a24";
+  var EVEN_BG = "#edf3ff";
 
   var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
   var TEXT    = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';

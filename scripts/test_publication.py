@@ -51,12 +51,12 @@ class PublicationTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text()
         index = (ROOT / "benchmarks.html").read_text()
         newest = re.findall(r'<h3 id="[^"]+"><a href="(benchmarks/[^"]+)"', index)[:5]
-        self.assertEqual(re.findall(r'<a class="report-row" href="(benchmarks/[^"]+)"', home), newest)
+        self.assertEqual(re.findall(r'<a class="report-row[^"]*" href="(benchmarks/[^"]+)"', home), newest)
 
     def test_blog_lists_every_post_newest_first(self):
         # The Reports section moved into the blog: its two reports keep their dates and sit in date order with the posts.
         index = (ROOT / "blog.html").read_text()
-        rows = re.findall(r'<a class="report-row" href="(blog/[^"]+)">.*?<div class="meta">(\d{4}-\d{2}-\d{2}) ', index, re.S)
+        rows = re.findall(r'<a class="report-row[^"]*" href="(blog/[^"]+)">.*?<div class="meta">(\d{4}-\d{2}-\d{2}) ', index, re.S)
         self.assertEqual(sorted(href for href, _ in rows), sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "blog").glob("*.html")))
         dates = [date for _, date in rows]
         self.assertEqual(dates, sorted(dates, reverse=True))

@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=40">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-anthropic">
 
 <header class="masthead">
   <div class="inner">
@@ -86,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-haiku55-vs-frontier.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna</div>
         <div class="rsub">Claude Haiku 5.5 beside Sonnet 5.5 and two OpenAI models at every level. At Max the two Claude models are effectively tied (92.16 &plusmn; 0.37 against 92.02 &plusmn; 0.35), Haiku about 3.6 times cheaper per task; below Max Haiku rates higher on Code quality but solves fewer tasks.</div>
@@ -95,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-sonnet55-v323.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Sonnet 5.5 across every effort level</div>
         <div class="rsub">In Claude Code across five effort levels: combined score 81.63 at Low, 84.10 at Medium, 86.79 at High, 90.20 at Extra-high and 92.02 at Max. Tasks passed 15, 17, 20, 22 and 23 of 23; $2.39 to $5.52 a task. Judge versions and the pre-tagged-worktree sweep disclosed.</div>
@@ -104,7 +104,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-sonnet55-vs-frontier.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol</div>
         <div class="rsub">The three models side by side at every effort level on the same 23 tasks and judges: combined score with &plusmn;1 SE, Code quality, tasks solved, cost and minutes per task. Sonnet 5.5 solves 15 to 23 tasks at $2.39 to $5.52 a task.</div>
@@ -113,7 +113,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-sonnet55-v323.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">Claude Code&rsquo;s own list-price total per run, because Anthropic&rsquo;s page gives two cache-read prices for Sonnet 5.5. $2.88, $3.00, $2.39, $3.38 and $5.52 per task from Low to Max; the whole sweep priced at $394.77 for 115 runs.</div>
@@ -122,7 +122,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-sonnet55-v323.html#compared">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Beside Claude Opus 5.5 and Claude Fable 5.1</div>
         <div class="rsub">Combined score, tasks passed, Code quality, cost and minutes at every level for the three Claude columns on Frontier v4, each judged in its own protocol run with the same rubric and judges.</div>

@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=40">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -86,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-haiku55-vs-frontier.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna</div>
         <div class="rsub">Claude Haiku 5.5 beside GPT-6 Luna and two other models at every level, with Luna&rsquo;s timeouts-as-0 figures. Haiku 5.5 scores far higher at every level; GPT-6 Luna is 5 to 142 times cheaper per task.</div>
@@ -95,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt6-luna-v316.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-6 Luna across every effort level</div>
         <div class="rsub">In Codex across five effort levels: combined score 40.83 at Low, 45.72 at Medium, 57.35 at High, 78.79 at Extra-high and 81.42 at Max over judged runs. Six runs hit the 3-hour bound (2 at Extra-high, 4 at Max); counting them as 0 gives 71.94 at Extra-high and 67.26 at Max. Tasks passed 0, 0, 2, 11 and 12 of 23; Code quality 65.84 to 71.51; 3.6 to 60.5 minutes per task.</div>
@@ -104,7 +104,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt6-luna-v316.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$0.010 to $0.160 per priced task at list API rates and 0.40M to 8.47M raw tokens per task across the five effort levels; the whole sweep prices at $7.26 for 109 finished runs. The six timeouts are unpriced, not $0.</div>
