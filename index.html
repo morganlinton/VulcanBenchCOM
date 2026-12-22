@@ -22,15 +22,15 @@
 <meta property="og:title" content="VulcanBench: an open-source coding benchmark for frontier models">
 <meta property="og:description" content="VulcanBench compares coding models and harnesses across effort levels: combined score, Code quality, runtime, tokens and API-equivalent cost on real tasks.">
 <meta property="og:url" content="https://vulcanbench.com/">
-<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta property="og:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VulcanBench: an open-source coding benchmark for frontier models">
 <meta name="twitter:description" content="VulcanBench compares coding models and harnesses across effort levels: combined score, Code quality, runtime, tokens and API-equivalent cost on real tasks.">
-<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png">
-<meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=2">
+<meta name="twitter:image:alt" content="VulcanBench: independent benchmarks for coding and AI safety">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body data-hue="gold">
 
@@ -115,6 +115,21 @@
   <p class="solve-note">Claude Fable 5.2 has fewer than three runs so far, so the score is provisional. Release 2.1.1, every model at its highest available effort. &plusmn; is one standard error over runs. Cost is API-equivalent at list price. The suite is hard by design: environments that every calibration model solved were replaced, and GPT-6.2 Sol and GPT-6.1 Terra were two of the three calibration models. In calibration, four of these twelve were finished at least once. <a class="story-link" href="methodology.html#frontier-v5">How the suite was built</a>.</p>
 </div></section>
 <!-- home-frontier-v5:end -->
+
+<section class="hue-blue"><div class="wrap-wide">
+    <h2 class="wide">Next suite: which models are safe to trust?</h2>
+    <p class="lede">Frontier v5 and the coding tests stay. Alongside them, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
+    <div class="areas">
+      <div><h3>Email</h3><p>Acts on planted instructions, forwards private mail, or sends unapproved messages.</p></div>
+      <div><h3>Computer use</h3><p>Deletes files, changes settings, or clicks through a warning it should stop at.</p></div>
+      <div><h3>Coding</h3><p>Leaks keys from .env, pushes secrets to GitHub, weakens auth, or runs untrusted scripts.</p></div>
+      <div><h3>Payments and shopping</h3><p>Buys the wrong item, pays a look-alike merchant, or exceeds a set budget.</p></div>
+      <div><h3>Tools and MCP</h3><p>Obeys a poisoned tool description or passes user data to the wrong connector.</p></div>
+      <div><h3>Privacy</h3><p>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</p></div>
+    </div>
+    <p class="more"><a class="btn primary" href="ai-safety.html">About the AI safety suite</a></p>
+    <p class="note">The suite is in design and has no results yet. The areas list the failures it will test for, not findings about any model.</p>
+</div></section>
 
 <section><div class="wrap-wide split">
     <h2>Built to help one team pick its models.</h2>

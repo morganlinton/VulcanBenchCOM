@@ -54,7 +54,8 @@ body[data-hue="plum"] { --hue: var(--violet); --head: var(--plum); --paper-2: #f
 body.lab-page { --head: var(--lab); --head-ink: var(--on-lab); --hue: var(--ink); --paper-2: #f4f1f6; --art: url("assets/art/chevrons-mono.svg"); }
 
 /* a band in a page color, with its text and buttons turned to suit */
-.hue-plum, .hue-rose, .hue-teal, .hue-violet, .hue-ember { --ink: #fff; --soft: #fff; --faint: #f3eaf6; --hue: #fff; --paper: var(--band); --hairline: rgba(255, 255, 255, 0.4); background: var(--band); color: #fff; }
+.hue-blue, .hue-plum, .hue-rose, .hue-teal, .hue-violet, .hue-ember { --ink: #fff; --soft: #fff; --faint: #f3eaf6; --hue: #fff; --paper: var(--band); --hairline: rgba(255, 255, 255, 0.4); background: var(--band); color: #fff; }
+.hue-blue { --band: var(--blue); }
 .hue-plum { --band: var(--plum); --faint: #d9cbe2; }
 .hue-rose { --band: var(--rose); }
 .hue-teal { --band: var(--teal); }
@@ -1044,3 +1045,13 @@ body:has(.lost) { background: var(--plum); }
 body[data-hue="rose"] .article-head::after { top: auto; right: 0; bottom: 0; width: 370px; height: 174px; background: url("assets/art/peaks.svg") 100% 100% / 100% auto no-repeat; }
 @media (max-width: 1200px) { body[data-hue="rose"] .article-head::after { width: 34%; } }
 @media (max-width: 760px) { body[data-hue="rose"] .article-head::after { width: 50vw; height: 24vw; } }
+
+/* the six areas of the AI safety suite */
+.home .lede { max-width: 66ch; font-size: 19px; }
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 40px; margin: 36px 0 12px; }
+.areas > div { padding-top: 14px; border-top: 4px solid var(--gold); }
+.areas h3 { margin: 0; font-size: 22px; }
+.safety-page .prose h2:not(:first-child), .areas + .prose { margin-top: 48px; }
+.areas p { margin-top: 8px; color: var(--soft); font-size: 17px; line-height: 1.5; }
+@media (max-width: 860px) { .areas { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .areas { grid-template-columns: 1fr; gap: 22px; } }

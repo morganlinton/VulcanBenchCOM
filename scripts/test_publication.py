@@ -39,7 +39,7 @@ class PublicationTests(unittest.TestCase):
         page = (ROOT / "eval-suite-builder.html").read_text()
         self.assertIn('action="/api/waitlist"', page)
         self.assertIn('name="email"', page)
-        self.assertIn("VulcanBench Frontier v4", page)
+        self.assertIn("VulcanBench Frontier v5", page)
         self.assertNotIn("SWE v4", page)
         function = (ROOT / "api" / "waitlist.js").read_text()
         self.assertIn("BLOB_READ_WRITE_TOKEN", function)
