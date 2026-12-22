@@ -128,10 +128,72 @@ code { overflow-wrap: anywhere; }
 .home h2 { font-size: clamp(28px, 2.55vw, 36px); line-height: 1.18; letter-spacing: -.047em; font-weight: 640; }
 .home .hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; border-bottom: 1px solid var(--hairline); }
 .hero .wrap-wide { padding-block: clamp(58px, 5.3vw, 84px) clamp(64px, 5.8vw, 92px); }
-.landscape { position: absolute; bottom: 0; right: 0; z-index: -1; width: min(72%, 1080px); aspect-ratio: 2; }
+.landscape { z-index: -1; }
+.landscape, .peak-map { position: absolute; bottom: 0; right: 0; width: min(72%, 1080px); aspect-ratio: 2; }
 .landscape img, .landscape::before, .landscape svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
 .landscape img { mask-image: linear-gradient(to right, transparent 4%, black 33%); }
 .landscape svg { mask-image: linear-gradient(to right, transparent 25%, #000 42%); }
+
+/* The hit areas follow the slopes. Each label points to its route marker
+   in the artwork's 1774 by 887 coordinate system. */
+.peak-map { pointer-events: none; }
+.peak {
+  --offset: 80%;
+  --pin: calc(100% * (var(--x) - var(--west)) / (var(--east) - var(--west)));
+  position: absolute; left: calc(100% * var(--west) / 1774); right: calc(100% * (1774 - var(--east)) / 1774);
+  top: calc(100% * var(--y) / 887 - 20px); bottom: 0;
+  border: 0; background: transparent; appearance: none; cursor: pointer; pointer-events: auto;
+}
+.peak::before {
+  content: ""; position: absolute; top: 20px; left: var(--pin); width: 10px; height: 10px;
+  background: var(--orange); border: 2px solid white; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--orange), 0 0 0 6px #ff521b38;
+  transform: translate(-50%, -50%) scale(.75); opacity: 0; transition: transform .16s, opacity .16s;
+}
+.peak:last-child { --offset: 92%; }
+.peak-label {
+  position: absolute; bottom: 100%; left: var(--pin); width: max-content; padding: 10px 13px;
+  background: #fffffff5; color: var(--ink); border: 1px solid #1616151a; border-radius: 12px;
+  font: 640 14px/1.3 var(--text); letter-spacing: -.025em; text-align: left;
+  box-shadow: 0 4px 18px #0c14291c, 0 1px 3px #0c142912;
+  opacity: 0; pointer-events: none; transform: translate(calc(-1 * var(--offset)), 4px);
+  transition: opacity .15s, transform .15s;
+}
+.peak-label span {
+  display: block; margin-top: 3px; font: 500 11px/1.4 var(--mono); color: var(--soft); letter-spacing: 0;
+}
+.peak-label::after {
+  content: ""; position: absolute; left: var(--offset); bottom: -5px; width: 10px; height: 10px;
+  transform: translateX(-50%) rotate(45deg); background: inherit;
+}
+.peak[aria-expanded="true"] { z-index: 1; }
+.peak[aria-expanded="true"]::before { opacity: 1; transform: translate(-50%, -50%); }
+.peak[aria-expanded="true"] .peak-label { opacity: 1; transform: translate(calc(-1 * var(--offset)), 0); }
+.peak:focus-visible { outline: none; }
+.peak:focus-visible::before { outline: 2px solid var(--ink); outline-offset: 4px; opacity: 1; }
+.dusk .peak:focus-visible::before { outline-color: white; }
+@media (hover: hover) {
+  .peak[aria-expanded="true"] .peak-label { pointer-events: auto; }
+}
+@media (hover: none) {
+  .peak:not(:last-child)[aria-expanded="false"]::before {
+    opacity: 1; background: white; border-color: var(--orange); box-shadow: 0 0 0 2px #ffffffa6;
+  }
+}
+@media (min-width: 701px) and (max-width: 1200px) {
+  .peak:first-child { --offset: 28%; }
+  .peak:nth-child(2) { --offset: 63%; }
+  .peak:first-child .peak-label { top: 38px; bottom: auto; }
+  .peak:first-child .peak-label::after { top: -5px; bottom: auto; }
+}
+@media (max-width: 540px), (min-width: 701px) and (max-width: 980px) {
+  .peak-label { padding: 8px; font-size: 13px; border-radius: 9px; }
+  .peak-label span { font: 500 11px/1.4 var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+}
+@media (max-width: 540px) {
+  .peak:first-child { --offset: min(80%, 28.86vw - 8px); }
+}
+
 .motion-toggle {
   width: 36px; height: 36px;
   border-radius: 50%; border: 1px solid #16161533; background: #ffffffde; cursor: pointer;
@@ -233,15 +295,16 @@ code { overflow-wrap: anywhere; }
 }
 @media (min-width: 1560px) {
   .landscape img, .landscape::before, .landscape svg { width: auto; aspect-ratio: 2; max-width: none; left: auto; }
+  .peak-map { width: auto; height: 94%; }
   .landscape { width: 50%; height: 94%; mask-image: linear-gradient(to right, transparent, #000 23%); }
 }
 @media (max-width: 1140px) {
-  .landscape { width: 76%; right: -5%; }
+  .landscape, .peak-map { width: 76%; right: -5%; }
   .landscape img { mask-image: linear-gradient(to right, transparent 15%, black 42%); }
 }
 @media (max-width: 860px) {
   .home section { padding-block: 44px; }
-  .landscape { width: 87%; right: -13%; }
+  .landscape, .peak-map { width: 87%; right: -13%; }
   .landscape img, .landscape svg { mask-image: linear-gradient(to right, transparent 24%, black 48%); }
   .hero p { width: 56%; }
   .cta { gap: 8px; }
@@ -250,7 +313,7 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .hero .wrap-wide { padding-block: 42px 0; }
   .home .hero { padding-bottom: calc(58vw + 18px); }
-  .landscape { width: 116%; right: 0; }
+  .landscape, .peak-map { width: 116%; right: 0; }
   .landscape img, .landscape svg { mask-image: none; }
   .hero h1 { font-size: clamp(36px, 11.15vw, 64px); margin-top: 16px; }
   .hero p { width: 100%; margin-top: 18px; font-size: 16px; }
@@ -1034,7 +1097,7 @@ body:has(.finder[open]) { overflow: hidden; }
 }
 
 /* A second light for the summit */
-.summit-controls { position: absolute; right: 18px; bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.summit-controls { position: absolute; z-index: 2; right: 18px; bottom: 16px; display: flex; align-items: center; gap: 6px; }
 .summit-controls button { backdrop-filter: blur(10px); transition: background .2s, border-color .2s; }
 .light-toggle:not([hidden]) {
   display: flex; justify-content: center; align-items: center; gap: 6px;

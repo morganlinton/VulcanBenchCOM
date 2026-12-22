@@ -26,6 +26,17 @@ class HomeTests(unittest.TestCase):
         self.assertIn('class="motion-toggle"', self.page)
         self.assertIn('class="light-toggle"', self.page)
 
+    def test_peak_labels_match_visible_route_markers(self):
+        route = home.ROUTE.read_text()
+        peaks = re.findall(r'<button [^>]*class="peak".*?</button>', self.page, re.S)
+        self.assertEqual(len(peaks), 4)
+        for button, name in zip(peaks, ("Incline Peak", "Relay Peak", "Mount Houghton", "Mount Rose")):
+            with self.subTest(peak=name):
+                self.assertIn(name, button)
+                self.assertRegex(button, r"\d{1,2},\d{3} ft · \d,\d{3} m")
+                x, y = re.search(r"--x:(\d+); --y:(\d+)", button).groups()
+                self.assertIn(f'<circle cx="{x}" cy="{y}"', route)
+
     def test_trace_switch_matches_the_two_published_runs(self):
         with home.TRACES.open(newline="") as source:
             runs = [r for r in csv.DictReader(source) if r["model"] == "neon"
