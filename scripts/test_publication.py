@@ -22,6 +22,18 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("benchmarks/swe-v4-astra-fable51.html", home)
         self.assertNotIn("new eval suite is built", (ROOT / "leaderboard.html").read_text())
 
+    def test_site_branding(self):
+        for page in ROOT.rglob("*.html"):
+            if {".git", "node_modules"} & set(page.parts) or page.is_relative_to(ROOT / "build-offs" / "play"):
+                continue
+            with self.subTest(page=page):
+                text = page.read_text()
+                masthead, footer = text.split("<footer>", 1)
+                for section in (masthead, footer):
+                    self.assertRegex(section, r'<img class="mark" src="(?:\.\./|/)?assets/mark\.svg"')
+                self.assertNotIn("assets/logo.png", text)
+                self.assertIn('<span class="tag">Made with ❤️ in Lake Tahoe</span>', footer)
+
     def test_every_page_links_the_eval_suite_builder(self):
         # The masthead nav is copied into every page; the old For teams page is gone and only vercel.json may name it.
         for page in ROOT.rglob("*.html"):
