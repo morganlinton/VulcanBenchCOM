@@ -661,7 +661,7 @@ class EmberSiteTests(unittest.TestCase):
         leaderboard = (ROOT / "leaderboard.html").read_text()
         self.assertIn(f'<a href="benchmarks/{SLUG}.html">Muse Ember 1.1</a>', leaderboard)
         self.assertEqual(len(re.findall(r'"key":"ember11","effort":"[a-z-]+"', leaderboard)), 5)
-        self.assertIn("Muse Ember 1.1, run on request, were added on 2026-12-09 and 2026-12-15", leaderboard)
+        self.assertNotIn("Until then, Frontier v4 is the current board", leaderboard)
         index = (ROOT / "benchmarks.html").read_text()
         self.assertLess(index.index(f"{SLUG}.html"), index.index("swe-v4-amazon-ergo-v335.html"))
         home = (ROOT / "index.html").read_text()

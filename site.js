@@ -13,9 +13,8 @@
     });
   });
 
-  // Leave both trace summaries readable if scripts are disabled.
-  var views = document.querySelector("#trace .views");
-  if (views) {
+  // Each trace viewer works independently. Without scripts all panels stay readable.
+  document.querySelectorAll("#trace .views").forEach(function (views) {
     var buttons = views.querySelectorAll("button");
     function showView(active) {
       buttons.forEach(function (button) {
@@ -28,7 +27,7 @@
     });
     showView(buttons[0]);
     views.hidden = false;
-  }
+  });
 
   var copy = document.querySelector(".terminal .copy");
   if (copy && navigator.clipboard) {

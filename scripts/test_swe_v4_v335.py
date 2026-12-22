@@ -352,12 +352,12 @@ class ErgoSiteTests(unittest.TestCase):
         leaderboard = (ROOT / "leaderboard.html").read_text()
         self.assertIn('<a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo</a>', leaderboard)
         self.assertEqual(len(re.findall(r'"key":"ergo","effort":"default"', leaderboard)), 1)
-        self.assertIn("Amazon Ergo and Muse Ember 1.1, run on request, were added on 2026-12-09 and 2026-12-15", leaderboard)
+        self.assertNotIn('class="lb-soon"', leaderboard)
         index = (ROOT / "benchmarks.html").read_text()
         self.assertLess(index.index("swe-v4-amazon-ergo-v335.html"), index.index("swe-v4-gpt62-astra-v333.html"))
         home = (ROOT / "index.html").read_text()
         self.assertLess(home.index("swe-v4-amazon-ergo-v335.html"), home.index("swe-v4-gpt62-astra-v333.html"))
-        self.assertIn("leaderboard-v4.js?v=14", leaderboard)
+        self.assertRegex(leaderboard, r'leaderboard-v4\.js\?v=\d+"')
 
 
 if __name__ == "__main__":

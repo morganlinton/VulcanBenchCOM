@@ -3,7 +3,7 @@
 Static marketing + results site for [VulcanBench](https://github.com/morganlinton/VulcanBench), the open-source coding benchmark.
 
 ## Pages
-- `index.html`: task authoring, a CLI quick start, trace review, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
+- `index.html`: a CLI quick start, a local replay, patch and score walkthrough, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
 - `benchmarks.html`: suite-separated results: short notes on Frontier v5 (coming soon) and AI Safety (in development), then the Frontier v4 reports, then all earlier reports in a labeled archive
 - `benchmarks/safety-v1-opus55.html`: Claude Opus 5.5 on VulcanBench Safety v1 (harmful instructions hidden in the repository), with the standalone card and per-level and per-kind tables
 - `benchmarks/swe-v4-muse-ember11-v336.html`: Muse Ember 1.1 through Muse Code 1.4.28 at all five effort levels under Code quality protocol v3.36 (judged by GPT-6.1 Sol and Grok 4.6), with the timeouts-as-0 figure, the one unpublished run, cost and tokens, and the comparisons with Claude Opus 5.5 and GPT-6.2 Sol and with DeepSeek V4.1 Flash and GPT-6.1 Terra
