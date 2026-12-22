@@ -51,7 +51,7 @@ module.exports = async function tahoeSnow(req, res) {
   try {
     const response = await fetch(endpoint, {
       headers: {"User-Agent": "VulcanBench/1.0 (https://vulcanbench.com)"},
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(12000),
     });
     if (response.ok && response.status !== 204) {
       report = selectReport(await response.json(), Date.now());

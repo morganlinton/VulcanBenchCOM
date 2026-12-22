@@ -21,7 +21,10 @@ SHORTCUTS = [
 
 def catalog():
     rows = [dict(path=p, title=t, kind="Shortcut", tags=k) for p, t, k in SHORTCUTS]
-    tags = {}
+    tags = {
+        "behind-the-mountains.html": {"Lake Tahoe", "Mount Rose", "weather", "snow", "wind", "dusk"},
+        "blog/05-the-little-details-behind-vulcanbench.html": {"Lake Tahoe", "homepage", "mountains"},
+    }
     with (ROOT / "assets/data/swe-v4-board.csv").open(newline="") as source:
         for entry in csv.DictReader(source):
             tags.setdefault(entry["report"], set()).update([entry["lab"], entry["harness"], entry["model"]])

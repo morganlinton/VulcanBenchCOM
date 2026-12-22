@@ -59,7 +59,8 @@
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
 <link rel="stylesheet" href="style.css?v=55">
-<script src="summit.js?v=7" defer></script>
+<link rel="stylesheet" href="mountains.css?v=1">
+<script src="summit.js?v=8" defer></script>
 </head>
 <body class="at-home">
 
@@ -89,6 +90,7 @@
 
 <main class="home">
 <section class="hero">
+<!-- home-landscape:start -->
   <div class="landscape" role="img" aria-label="Snowy Incline Peak, Relay Peak, Mount Houghton and the VulcanBench flag on Mount Rose above Lake Tahoe">
     <img src="assets/art/summit.webp?v=2" width="1774" height="887" fetchpriority="high" alt="">
 <!-- home-route:start -->
@@ -124,6 +126,7 @@
     </svg>
 <!-- home-route:end -->
   </div>
+<!-- home-landscape:end -->
   <div class="wrap-wide">
     <div class="eyebrow">Open-source AI evaluation</div>
     <h1>Build your own<br>AI benchmarks<span>.</span></h1>
@@ -133,6 +136,7 @@
       <a class="btn" href="#trace">Review your traces</a>
     </div>
   </div>
+<!-- home-peaks:start -->
   <div class="peak-map" role="group" aria-label="Lake Tahoe summit elevations" hidden>
     <button type="button" class="peak" style="--x:686; --y:633; --west:583; --east:767">
       <span class="peak-label">Incline Peak<span>9,549 ft · 2,911 m</span></span>
@@ -147,6 +151,7 @@
       <span class="peak-label">Mount Rose<span>10,781 ft · 3,286 m</span></span>
     </button>
   </div>
+<!-- home-peaks:end -->
   <div class="summit-controls">
     <button class="light-toggle" type="button" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -156,8 +161,27 @@
       <span>Dusk</span>
     </button>
     <button class="motion-toggle" type="button" aria-label="Pause flag and snow" hidden></button>
+    <a class="summit-info" href="behind-the-mountains.html" aria-label="About the mountains and Tahoe weather" title="About the mountains and Tahoe weather">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4.5" r="1.65"/><path d="M7 8h4.3v7H14v1.6H7V15h2V9.6H7z"/></svg>
+    </a>
   </div>
 </section>
+
+<dialog class="tahoe-panel" aria-labelledby="panel-title">
+  <form method="dialog"><button aria-label="Close Tahoe details" autofocus>×</button></form>
+  <div class="panel-sky">
+    <div class="eyebrow">Lake Tahoe</div>
+    <h2 id="panel-title">Behind the<br>mountains</h2>
+  </div>
+  <div class="panel-copy">
+    <p>The sun sets here on Tahoe time. Tap a peak for its elevation. The snow and flag follow the latest airport weather near the lake.</p>
+    <div role="status">
+      <strong id="weather-mode">Checking Tahoe weather</strong>
+      <div id="observation"></div>
+    </div>
+    <a class="btn primary forward" href="behind-the-mountains.html">Explore the peaks and weather</a>
+  </div>
+</dialog>
 
 <section class="tools wrap-wide" aria-label="VulcanBench tools">
   <div>
@@ -474,6 +498,6 @@ vulcanbench run --suite my-bench \
   </div>
 </footer>
 
-<script src="site.js?v=22" defer></script>
+<script src="site.js?v=23" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Refresh the inline summit route and the homepage trace example from report 02."""
+"""Refresh the two summit scenes and the homepage trace example from report 02."""
 
 import argparse
 import csv
@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "index.html"
+MOUNTAINS = ROOT / "behind-the-mountains.html"
 TRACES = ROOT / "assets/data/report-02/runs-traces.csv"
 ROUTE = ROOT / "assets/art/route.svg"
 TASK = "legacy-blendcore-binary-parity"
@@ -58,18 +59,29 @@ def render(page):
     return replace_block(page, "traces", block)
 
 
+def render_mountains(page, home):
+    """Copy the shared artwork and peak buttons without the homepage controls."""
+    for name in ("landscape", "peaks"):
+        block = home.split(f"<!-- home-{name}:start -->\n", 1)[1].split(f"\n<!-- home-{name}:end -->", 1)[0]
+        page = replace_block(page, name, block)
+    return page
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail if index.html is not current")
+    parser.add_argument("--check", action="store_true", help="fail if a summit page is not current")
     args = parser.parse_args()
     page = HOME.read_text()
     built = render(page)
+    mountains = MOUNTAINS.read_text()
+    guide = render_mountains(mountains, built)
     if args.check:
-        if built != page:
-            sys.exit("index.html is not current; run python3 scripts/build_home.py")
-        print("Home page route and trace summaries are current")
+        if built != page or guide != mountains:
+            sys.exit("Run python3 scripts/build_home.py to refresh the summit pages")
+        print("Summit scenes and trace summaries are current")
         return
     HOME.write_text(built)
+    MOUNTAINS.write_text(guide)
 
 
 if __name__ == "__main__":

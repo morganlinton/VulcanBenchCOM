@@ -71,11 +71,13 @@ domain changes.**
 
 ## Tahoe weather
 
-While the mountain is in view, the homepage checks `/api/tahoe-snow` every five minutes. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It chooses the station with the stronger snowfall from their latest reports, breaking ties by recency. These are regional readings. Reports expire after 90 minutes.
+While the mountain is in view, the homepage and [Behind the mountains](behind-the-mountains.html) check `/api/tahoe-snow` every five minutes. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It chooses the station with the stronger snowfall from their latest reports, breaking ties by recency. These are regional readings. Reports expire after 90 minutes. When no fresh report is available, the page checks again after one minute.
 
 The flag follows the same station's [wind speed, peak gust and direction](https://aviationweather.gov/help/data/). Strong winds lift the cloth and speed up the waves. Gust timing is simulated and animation speed is capped at 50 knots. Reported calm lets the flag settle. Without wind data the flag uses a gentle fallback breeze.
 
 NOAA gives the direction the wind comes from in degrees clockwise from true north. The flag and snow move downwind in the terrain's 297° view. The animation keeps some cloth visible when the wind blows toward or away from the viewer. For variable or missing directions the flag keeps its last orientation, starting on the right. Hover over the motion button for wind speed in mph, direction when available, snow intensity, station and observation time. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
+
+The guide shares the homepage terrain and peak labels. Run `python3 scripts/build_home.py` to update both. Its snow, wind and light controls are local to that page. Try a blizzard sets heavy snow, dusk and a 42 mph wind from 235°. Back to live restores local light and the latest fresh observation. The [companion post](blog/05-the-little-details-behind-vulcanbench.html) includes a daylight and dusk comparison.
 
 ## Waitlist
 The eval suite builder page posts to `api/waitlist.js`, a Vercel serverless function. It validates the address, ignores honeypot submissions and writes one private JSON record per signup to the

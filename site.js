@@ -150,7 +150,7 @@
     if (!catalog) {
       status.textContent = "Loading pages...";
       try {
-        const response = await fetch(new URL("assets/search.json?v=2", root));
+        const response = await fetch(new URL("assets/search.json?v=3", root));
         if (!response.ok) throw new Error();
         catalog = (await response.json()).map(row => ({
           ...row, name: normalize(row.title), key: normalize([row.title, row.kind, row.tags, row.path].join(" "))
@@ -203,6 +203,14 @@
 
 // Give readers a short way home at the end of long pages.
 (function () {
+  const tag = document.querySelector("footer .tag");
+  if (tag) {
+    const link = document.createElement("a");
+    link.href = new URL("behind-the-mountains.html", document.currentScript.src);
+    link.title = "Behind the mountains";
+    link.textContent = tag.textContent;
+    tag.replaceChildren(link);
+  }
   const foot = document.querySelector("footer .fnav");
   if (!foot) return;
   const top = document.createElement("button");

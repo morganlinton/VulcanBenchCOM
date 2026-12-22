@@ -26,8 +26,14 @@
 
   const hero = document.querySelector(".hero");
   const light = hero.querySelector(".light-toggle");
+  const clock = document.querySelector(".tahoe-clock");
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit",
+  });
   let overrideUntil = 0;
-  try { overrideUntil = Number(sessionStorage.getItem("vb-light-until")); } catch {}
+  if (!clock) {
+    try { overrideUntil = Number(sessionStorage.getItem("vb-light-until")); } catch {}
+  }
   let timer;
   function update(switchLight = false) {
     const now = Date.now();
@@ -38,7 +44,9 @@
     const next = now < rise ? rise : now < set ? set : sunlight(midnight + day).rise;
     if (switchLight) {
       overrideUntil = overrideUntil === next ? 0 : next;
-      try { sessionStorage.setItem("vb-light-until", String(overrideUntil)); } catch {}
+      if (!clock) {
+        try { sessionStorage.setItem("vb-light-until", String(overrideUntil)); } catch {}
+      }
     }
     const manual = overrideUntil === next;
     const dark = manual ? !dusk : dusk;
@@ -47,9 +55,23 @@
     light.querySelector("span").textContent = label;
     light.title = manual ? "Return to Lake Tahoe " + label.toLowerCase()
       : "Switch to " + label.toLowerCase() + " until " + (dusk ? "sunrise" : "sunset") + " at Lake Tahoe";
+    if (clock) {
+      clock.textContent = format.format(now) + " PT";
+      document.querySelector("#sunrise").textContent = format.format(rise);
+      document.querySelector("#sunset").textContent = format.format(set);
+      hero.classList.toggle("manual-light", manual);
+    }
     clearTimeout(timer);
-    timer = setTimeout(update, next - now);
+    timer = setTimeout(update, clock ? Math.min(next - now, minute - now % minute) : next - now);
   }
+  document.querySelector("#restore")?.addEventListener("click", () => {
+    overrideUntil = 0;
+    update();
+  });
+  document.querySelector("#blizzard")?.addEventListener("click", event => {
+    const clear = event.currentTarget.hasAttribute("data-storm");
+    if (hero.classList.contains("dusk") === clear) update(true);
+  });
   light.addEventListener("click", () => update(true));
   window.addEventListener("pageshow", () => update());
   document.addEventListener("visibilitychange", () => {
@@ -114,13 +136,16 @@
   // continuously as the wind picks up or drops, even on a long-open page.
   const fallbackBreeze = 7;
   let speed = fallbackBreeze, phase = 0;
-  function flag(t, dt) {
+  function flag(t, dt, still = false) {
     const steady = report?.windKnots ?? fallbackBreeze;
     const peak = report?.gustKnots ?? steady;
     // METAR gives the peak gust, not its timing. Space out brief surges.
     const surge = Math.max(0, 0.7*Math.sin(1.3*t) + 0.3*Math.sin(0.57*t + 1)) ** 2;
     const target = Math.min(50, steady + (peak - steady)*surge);
-    if (speed === 0 && target === 0) return;
+    if (still) {
+      speed = target;
+      yaw = targetYaw;
+    } else if (speed === 0 && target === 0) return;
     speed += (target - speed) * (1 - Math.exp(-3*dt));
     if (speed < 0.01) speed = 0;
     // Take the shorter turn around the pole, including across north.
@@ -164,11 +189,25 @@
   const flakes = [];
   const levels = ["No snow reported", "Light snow", "Moderate snow", "Heavy snow"];
   const stations = {KTVL: "South Lake Tahoe", KTRK: "Truckee Tahoe"};
-  let report, level = 0, nextCheck = 0, timer, fetching = false;
+  const desk = document.querySelector(".weather-desk");
+  const mode = document.querySelector("#weather-mode");
+  const observation = document.querySelector("#observation");
+  const mphPerKnot = 1.15078;
+  const toMph = knots => Math.round(knots * mphPerKnot);
+  let live, simulation, report, level = 0, nextCheck = 0, timer, fetching = false;
+  let liveYaw = yaw;
+
+  // Keep receiving fresh station reports during a simulation. Only the
+  // displayed scene changes, so returning to live needs no extra request.
+  function receive(current) {
+    live = current;
+    if (Number.isFinite(live?.windFromDegrees)) liveYaw = faceDownwind(live.windFromDegrees);
+    if (!simulation) setWeather(current);
+  }
 
   function setWeather(current) {
     report = current;
-    if (Number.isFinite(report?.windFromDegrees)) targetYaw = faceDownwind(report.windFromDegrees);
+    targetYaw = simulation ? faceDownwind(simulation.windFromDegrees) : liveYaw;
     level = report?.level ?? 0;
     const count = [0, 85, 220, 520][level];
     while (flakes.length > count) flakes.pop().dot.remove();
@@ -180,6 +219,10 @@
       snowLayer.append(dot);
       flakes.push({dot, x: Math.random()*1340, y: Math.random()*920, speed: 33+depth*56});
     }
+    if (desk) {
+      syncControls();
+      if (paused) flag(time, 0, true);
+    }
     snow(time, 0);
     describeMotion();
   }
@@ -189,21 +232,33 @@
     toggle.setAttribute("aria-label", action);
     toggle.title = action;
     toggle.removeAttribute("aria-description");
+    if (mode) {
+      mode.dataset.state = simulation ? "custom" : report ? "live" : "offline";
+      mode.textContent = simulation ? "Simulation" : report ? "Live weather"
+        : live === undefined ? "Checking Tahoe weather" : "Weather unavailable";
+      observation.textContent = live === null ? "Showing a gentle breeze until a fresh report arrives." : "";
+    }
     if (report) {
-      const localTime = new Date(report.observed).toLocaleTimeString("en-US", {
+      const localTime = !simulation && new Date(report.observed).toLocaleTimeString("en-US", {
         timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", timeZoneName: "short",
       });
-      const mph = knots => Math.round(knots * 1.15078) + " mph";
+      const mph = knots => toMph(knots) + " mph";
       let wind = report.windKnots == null ? "Wind unavailable" : "Wind " + mph(report.windKnots);
       const from = report.windFromDegrees;
-      if (Number.isFinite(from)) {
+      if (report.windKnots > 0 && Number.isFinite(from)) {
         const sector = Math.round(from / 22.5);
         wind += " from " + compass[sector % 16] + " (" + from + "°) toward " + compass[(sector + 8) % 16];
       } else if (report.variableWind) {
         wind += ", variable direction";
       }
       if (report.gustKnots) wind += ", gusts to " + mph(report.gustKnots);
-      const details = levels[level] + " · " + wind + "\n" + stations[report.station] + " · " + localTime + " (NOAA)";
+      const source = simulation ? "Simulated weather" : stations[report.station] + " · " + localTime + " (NOAA)";
+      const conditions = (simulation && !level ? "Snow off" : levels[level]) + " · " + wind;
+      const details = conditions + "\n" + source;
+      if (observation) {
+        const gust = report.gustKnots ? " · Gusts to " + mph(report.gustKnots) : "";
+        observation.textContent = !desk ? details : simulation ? conditions : source + gust;
+      }
       toggle.title += "\n" + details;
       toggle.setAttribute("aria-description", details);
     }
@@ -212,27 +267,84 @@
   async function checkWeather() {
     clearTimeout(timer);
     if (fetching || !visible || document.hidden) return;
-    if (report && report.expires <= Date.now()) setWeather(null);
+    if (live && live.expires <= Date.now()) receive(null);
     if (Date.now() >= nextCheck) {
       fetching = true;
       try {
-        const response = await fetch("/api/tahoe-snow", {signal: AbortSignal.timeout(8000)});
+        const response = await fetch("/api/tahoe-snow", {signal: AbortSignal.timeout(15000)});
         const data = response.ok && await response.json();
         if (data && stations[data.station] && Number.isInteger(data.level) && levels[data.level]
             && Number.isFinite(data.observed) && data.expires > Date.now()) {
-          setWeather(data);
+          receive(data);
         }
       } catch {
         // Retain the last observation only while it is fresh.
       } finally {
+        if (live === undefined) receive(null);
         fetching = false;
-        nextCheck = Date.now() + 5 * 60 * 1000;
+        // Match the shorter cache lifetime when there is no usable report.
+        nextCheck = Date.now() + (live ? 5 : 1) * 60 * 1000;
       }
     }
     if (visible && !document.hidden) {
-      const wake = Math.min(nextCheck, report?.expires ?? Infinity);
+      const wake = Math.min(nextCheck, live?.expires ?? Infinity);
       timer = setTimeout(checkWeather, Math.max(0, wake - Date.now()));
     }
+  }
+
+  const wind = desk?.querySelector("#speed");
+  const bearing = desk?.querySelector("#bearing");
+  const blizzard = document.querySelector("#blizzard");
+  function syncControls() {
+    desk.querySelector('input[name="snow"][value="' + level + '"]').checked = true;
+    const mph = toMph(report?.windKnots ?? fallbackBreeze);
+    wind.max = Math.max(55, mph);
+    wind.value = mph;
+    if (report?.windFromDegrees != null) bearing.value = report.windFromDegrees;
+    const from = report?.windFromDegrees;
+    const storm = simulation && level === 3 && mph === 42 && from === 235;
+    blizzard.toggleAttribute("data-storm", Boolean(storm));
+    blizzard.querySelector("span").textContent = storm ? "Clear the sky" : "Try a blizzard";
+    const direction = from != null ? compass[Math.round(from/22.5) % 16] + " · " + from + "°"
+      : report?.variableWind ? "Variable" : mph === 0 ? "Calm" : "Unknown";
+    const speedLabel = report?.windKnots == null ? "Unknown" : mph + " mph";
+    desk.querySelector("#speed-value").textContent = speedLabel;
+    desk.querySelector("#bearing-value").textContent = direction;
+    wind.setAttribute("aria-valuetext", speedLabel);
+    bearing.setAttribute("aria-valuetext", direction);
+    desk.querySelector("#needle").style.transform = "rotate(" + bearing.value + "deg)";
+    desk.querySelector("#needle").style.opacity = from == null ? 0.2 : 1;
+    for (const range of [wind, bearing]) range.style.setProperty("--fill", range.value / range.max * 100 + "%");
+  }
+
+  if (desk) {
+    const hero = document.querySelector(".hero");
+    function preview() {
+      simulation = {
+        level: Number(desk.querySelector("input:checked").value),
+        windKnots: wind.valueAsNumber / mphPerKnot,
+        windFromDegrees: bearing.valueAsNumber,
+      };
+      hero.classList.add("custom-weather");
+      setWeather(simulation);
+    }
+    desk.addEventListener("input", preview);
+    blizzard.addEventListener("click", () => {
+      const clear = blizzard.hasAttribute("data-storm");
+      wind.value = clear ? 0 : 42;
+      bearing.value = 235;
+      desk.querySelector(clear ? 'input[value="0"]' : 'input[value="3"]').checked = true;
+      preview();
+    });
+    document.querySelector("#restore").addEventListener("click", () => {
+      simulation = null;
+      hero.classList.remove("custom-weather");
+      setWeather(live);
+      checkWeather();
+    });
+    syncControls();
+    desk.hidden = false;
+    hero.querySelector(".cta").hidden = false;
   }
 
   function snow(t, dt) {
@@ -319,4 +431,20 @@
   });
   show(null);
   map.hidden = false;
+})();
+
+// The info link goes directly to the guide when dialogs are unavailable.
+(function () {
+  const panel = document.querySelector(".tahoe-panel");
+  if (!panel?.showModal) return;
+  const link = document.querySelector(".summit-info");
+  link.setAttribute("aria-haspopup", "dialog");
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    panel.showModal();
+  });
+  panel.addEventListener("click", event => {
+    if (event.target === panel) panel.close();
+  });
 })();
