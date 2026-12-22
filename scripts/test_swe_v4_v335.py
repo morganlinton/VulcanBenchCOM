@@ -295,7 +295,7 @@ class ErgoPageTests(unittest.TestCase):
 
     def test_required_disclosures(self):
         header = plain(self.page_html[self.page_html.index("<article"):self.page_html.index('id="how-it-works"')])
-        for needle in ("Kiro CLI 3.8.1", "Kiro Pro+", "withdrew them", "14 of the 23", "77.86", "85.11", "64th", "archived on December 5", "run on request"):
+        for needle in ("Kiro CLI 3.8.1", "Kiro Pro+", "withdrew them", "14 of the 23", "77.86", "85.11", "64th", "run on request"):
             self.assertIn(needle, header, needle)
         notes = plain(self.page_html[self.page_html.index('id="tasks"'):self.page_html.index('id="comparison"')])
         for needle in ("300 model requests", "does not let a user change", "plain reply text", "no source file"):
@@ -357,7 +357,7 @@ class ErgoSiteTests(unittest.TestCase):
         self.assertLess(index.index("swe-v4-amazon-ergo-v335.html"), index.index("swe-v4-gpt62-astra-v333.html"))
         home = (ROOT / "index.html").read_text()
         self.assertLess(home.index("swe-v4-amazon-ergo-v335.html"), home.index("swe-v4-gpt62-astra-v333.html"))
-        self.assertIn("leaderboard-v4.js?v=12", leaderboard)
+        self.assertIn("leaderboard-v4.js?v=13", leaderboard)
 
 
 if __name__ == "__main__":

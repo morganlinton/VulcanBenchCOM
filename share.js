@@ -2,13 +2,13 @@
 (function () {
   "use strict";
 
-  var PAPER   = "#ffffff";
-  var INK     = "#1a0a24";
-  var SOFT    = "#43364c";
-  var FAINT   = "#655a6d";
-  var EMBER   = "#1b5be0";
-  var LINE    = "#1a0a24";
-  var EVEN_BG = "#edf3ff";
+  var PAPER   = "#070809";
+  var INK     = "#eceff2";
+  var SOFT    = "#b9c0c8";
+  var FAINT   = "#949ba4";
+  var EMBER   = "#4d9bee";
+  var LINE    = "#59616a";
+  var EVEN_BG = "#121519";
 
   var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
   var TEXT    = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';

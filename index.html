@@ -11,25 +11,26 @@
   gtag('config', 'G-CGHTYB9MQW');
 </script>
 <meta charset="utf-8">
+<meta name="theme-color" content="#070809">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="6F77AF64FA6EF59BA44CCE117545199C">
 <title>VulcanBench | tools for everyone to build evals and run benchmarks</title>
-<meta name="description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
+<meta name="description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier coding suite, with an AI safety suite in development.">
 <link rel="canonical" href="https://vulcanbench.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
-<meta property="og:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
+<meta property="og:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier coding suite, with an AI safety suite in development.">
 <meta property="og:url" content="https://vulcanbench.com/">
-<meta property="og:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
-<meta name="twitter:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier v5 coding suite, with an AI safety suite in development.">
-<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.png?v=3">
+<meta name="twitter:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Home of the Frontier coding suite, with an AI safety suite in development.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
 <meta name="twitter:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,9 +61,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
-<body data-hue="gold">
+<body class="at-home">
 
 <header class="masthead">
   <div class="inner">
@@ -74,7 +75,7 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html" class="active">Home</a>
       <a href="benchmarks.html">Benchmarks</a>
-      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
       <a href="methodology.html">Methodology</a>
       <a href="eval-suite-builder.html">Eval Studio</a>
       <a href="blog.html">Blog</a>
@@ -84,107 +85,81 @@
 </header>
 
 <main class="home">
-<!-- home-frontier-v5:start -->
-<section class="topline"><div class="wrap-wide">
-  <div class="topline-text">
+<!-- home-hero:start -->
+<section class="hero">
+  <div class="steel" data-forge="0.2,0.2,0.2,0.4,0.4,0.4,1,1,1,1,0.8,0.6">
+    <img src="assets/art/steel-v.webp" width="1650" height="1410" alt="" fetchpriority="high">
+    <svg viewBox="-100 -160 1100 940" role="img" aria-label="The lowest reasoning effort at which each model passed all 23 Frontier v4 tasks. Low: GPT-6.2 Astra, GPT-6.2 Sol and Fable 5.2; Medium: Gemini 4 Neon, GPT-6 Astra and Opus 5.5; High: GPT-6.1 Sol; Extra-high: Grok 4.7; Max: GPT-5.6 Terra, GPT-6.1 Terra, Sonnet 5.5 and Fable 5.1."><g class="left"><text transform="translate(45.0 26) rotate(60)" dy=".35em">GPT-6.2 Astra</text><text transform="translate(114.0 26) rotate(60)" dy=".35em">GPT-6.2 Sol</text><text transform="translate(183.0 26) rotate(60)" dy=".35em">Fable 5.2</text><text transform="translate(252.0 26) rotate(60)" dy=".35em">Gemini 4 Neon</text><text transform="translate(321.0 26) rotate(60)" dy=".35em">GPT-6 Astra</text><text transform="translate(390.0 26) rotate(60)" dy=".35em">Opus 5.5</text></g><g class="right"><text transform="translate(855.0 26) rotate(-60)" dy=".35em">GPT-5.6 Terra</text><text transform="translate(786.0 26) rotate(-60)" dy=".35em">GPT-6.1 Terra</text><text transform="translate(717.0 26) rotate(-60)" dy=".35em">Sonnet 5.5</text><text transform="translate(648.0 26) rotate(-60)" dy=".35em">Fable 5.1</text><text transform="translate(579.0 26) rotate(-60)" dy=".35em">Grok 4.7</text><text transform="translate(510.0 26) rotate(-60)" dy=".35em">GPT-6.1 Sol</text></g></svg>
+  </div>
+  <div class="hero-text">
     <h1>Tools for everyone to build evals and run benchmarks.</h1>
     <p>VulcanBench is an open-source harness that runs AI models on real work and grades the result. Use it to run a public suite, or to test models on tasks of your own.</p>
     <div class="cta"><a class="btn primary" href="https://github.com/morganlinton/VulcanBench">Get the tools on GitHub</a><a class="btn" href="eval-suite-builder.html">Join the Eval Studio waitlist</a></div>
-    <div class="suites">
-      <a href="leaderboard-v5.html"><small>The core suite we are known for</small><b>Frontier v5</b><span>Can a model finish real engineering work in 30 minutes?</span></a>
-      <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>
-    </div>
   </div>
-  <figure class="vee">
-    <svg viewBox="0 0 900 780" role="img" aria-label="Solved at least once: C, C++, JS/TS, Rust among the smaller repositories; Rust among the larger."><g class="lang-c"><polygon points="0,0 60,0 450,675 450,779"/><text transform="translate(48 31) rotate(60)" dy=".35em">C</text></g><g class="lang-cpp"><polygon points="69,0 129,0 450,556 450,660"/><text transform="translate(117 31) rotate(60)" dy=".35em">C++</text></g><g class="open"><polygon points="138,0 198,0 450,436 450,540"/><text transform="translate(186 31) rotate(60)" dy=".35em">Java</text></g><g class="lang-javascript"><polygon points="207,0 267,0 450,317 450,421"/><text transform="translate(255 31) rotate(60)" dy=".35em">JS/TS</text></g><g class="open"><polygon points="276,0 336,0 450,197 450,301"/><text transform="translate(324 31) rotate(60)" dy=".35em">Python</text></g><g class="lang-rust"><polygon points="345,0 405,0 450,78 450,182"/><text transform="translate(393 31) rotate(60)" dy=".35em">Rust</text></g><g class="open"><polygon points="900,0 840,0 450,675 450,779"/><text transform="translate(852 31) rotate(-60)" text-anchor="end" dy=".35em">C</text></g><g class="open"><polygon points="831,0 771,0 450,556 450,660"/><text transform="translate(783 31) rotate(-60)" text-anchor="end" dy=".35em">C++</text></g><g class="open"><polygon points="762,0 702,0 450,436 450,540"/><text transform="translate(714 31) rotate(-60)" text-anchor="end" dy=".35em">Java</text></g><g class="open"><polygon points="693,0 633,0 450,317 450,421"/><text transform="translate(645 31) rotate(-60)" text-anchor="end" dy=".35em">JS/TS</text></g><g class="open"><polygon points="624,0 564,0 450,197 450,301"/><text transform="translate(576 31) rotate(-60)" text-anchor="end" dy=".35em">Python</text></g><g class="lang-rust"><polygon points="555,0 495,0 450,78 450,182"/><text transform="translate(507 31) rotate(-60)" text-anchor="end" dy=".35em">Rust</text></g></svg>
-    <figcaption>Frontier v5 so far. Each chevron is a language, with its smaller repository on the left arm and its larger one on the right. An arm is colored if any run solved it.</figcaption>
-  </figure>
-</div></section>
-<section class="results"><div class="wrap-wide">
-  <h2 class="wide">Frontier v5: twelve real repositories, and no run has solved more than four.</h2>
-  <p class="lede">Each model gets 30 minutes in each repository, and its work is graded by tests it never sees. There is no partial credit: one failing check, and the repository is not solved. Seven of the twelve went unsolved in every run on this board.</p>
-  <table class="solve">
-    <caption class="sr-only">Frontier v5: which of the twelve repositories each model fully solved, run by run</caption>
-    <colgroup><col class="who"><col><col><col><col><col><col><col class="gap"><col><col><col><col><col><col><col class="score"><col class="cost"></colgroup>
-    <thead>
-      <tr class="sizes"><td class="who"></td><th scope="colgroup" colspan="6">Smaller <small>under 40,000 lines</small></th><td class="gap"></td><th class="larger" scope="colgroup" colspan="6">Larger <small>over 90,000 lines</small></th><td class="num"></td><td class="num"></td></tr>
-      <tr class="lang"><th class="who" scope="col"><span class="sr-only">Model</span></th><th scope="col" class="l1"><span class="full" aria-hidden="true">C</span><span class="short" aria-hidden="true">C</span><span class="sr-only">c-smaller-libjwt</span></th><th scope="col" class="l2"><span class="full" aria-hidden="true">C++</span><span class="short" aria-hidden="true">C++</span><span class="sr-only">cpp-smaller-ada</span></th><th scope="col" class="l3"><span class="full" aria-hidden="true">Java</span><span class="short" aria-hidden="true">Java</span><span class="sr-only">java-smaller-jsoup</span></th><th scope="col" class="l4"><span class="full" aria-hidden="true">JS/TS</span><span class="short" aria-hidden="true">JS</span><span class="sr-only">ts-smaller-node-oidc-provider</span></th><th scope="col" class="l5"><span class="full" aria-hidden="true">Python</span><span class="short" aria-hidden="true">Py</span><span class="sr-only">python-smaller-cyclopts</span></th><th scope="col" class="l6"><span class="full" aria-hidden="true">Rust</span><span class="short" aria-hidden="true">Rust</span><span class="sr-only">rust-smaller-taffy-bugs</span></th><td class="gap"></td><th scope="col" class="l0"><span class="full" aria-hidden="true">C</span><span class="short" aria-hidden="true">C</span><span class="sr-only">c-larger-postgres</span></th><th scope="col" class="l1"><span class="full" aria-hidden="true">C++</span><span class="short" aria-hidden="true">C++</span><span class="sr-only">cpp-larger-binaryen</span></th><th scope="col" class="l2"><span class="full" aria-hidden="true">Java</span><span class="short" aria-hidden="true">Java</span><span class="sr-only">java-larger-grpc-java</span></th><th scope="col" class="l3"><span class="full" aria-hidden="true">JS/TS</span><span class="short" aria-hidden="true">JS</span><span class="sr-only">ts-larger-vercel-ai</span></th><th scope="col" class="l4"><span class="full" aria-hidden="true">Python</span><span class="short" aria-hidden="true">Py</span><span class="sr-only">python-larger-sqlalchemy</span></th><th scope="col" class="l5"><span class="full" aria-hidden="true">Rust</span><span class="short" aria-hidden="true">Rust</span><span class="sr-only">rust-larger-nushell</span></th><th class="num" scope="col">Score</th><th class="num" scope="col">Cost per run</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row"><b>Claude Fable 5.2</b><span>Claude Code, one run, provisional</span></th><td class="l1 lang-c" title="c-smaller-libjwt: solved in 1 of 1 run"><span class="runs" aria-hidden="true"><i class="on"></i></span><span class="sr-only">solved in 1 of 1 run</span></td><td class="l2 lang-cpp" title="cpp-smaller-ada: solved in 1 of 1 run"><span class="runs" aria-hidden="true"><i class="on"></i></span><span class="sr-only">solved in 1 of 1 run</span></td><td class="l3 lang-java" title="java-smaller-jsoup: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l4 lang-javascript" title="ts-smaller-node-oidc-provider: solved in 1 of 1 run"><span class="runs" aria-hidden="true"><i class="on"></i></span><span class="sr-only">solved in 1 of 1 run</span></td><td class="l5 lang-python" title="python-smaller-cyclopts: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l6 lang-rust" title="rust-smaller-taffy-bugs: solved in 1 of 1 run"><span class="runs" aria-hidden="true"><i class="on"></i></span><span class="sr-only">solved in 1 of 1 run</span></td><td class="gap"></td><td class="l0 lang-c" title="c-larger-postgres: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l1 lang-cpp" title="cpp-larger-binaryen: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l2 lang-java" title="java-larger-grpc-java: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l3 lang-javascript" title="ts-larger-vercel-ai: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l4 lang-python" title="python-larger-sqlalchemy: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="l5 lang-rust" title="rust-larger-nushell: solved in 0 of 1 run"><span class="runs" aria-hidden="true"><i></i></span><span class="sr-only">solved in 0 of 1 run</span></td><td class="num score">33.3%<small><span class="short">score, </span>1 run</small></td><td class="num cost">$473.12<small class="short">per run</small></td></tr>
-      <tr><th scope="row"><b>GPT-6.2 Sol</b><span>Codex CLI, mean of 3 runs</span></th><td class="l1 lang-c" title="c-smaller-libjwt: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l2 lang-cpp" title="cpp-smaller-ada: solved in 1 of 3 runs"><span class="runs" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="sr-only">solved in 1 of 3 runs</span></td><td class="l3 lang-java" title="java-smaller-jsoup: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l4 lang-javascript" title="ts-smaller-node-oidc-provider: solved in 1 of 3 runs"><span class="runs" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="sr-only">solved in 1 of 3 runs</span></td><td class="l5 lang-python" title="python-smaller-cyclopts: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l6 lang-rust" title="rust-smaller-taffy-bugs: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="gap"></td><td class="l0 lang-c" title="c-larger-postgres: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l1 lang-cpp" title="cpp-larger-binaryen: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l2 lang-java" title="java-larger-grpc-java: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l3 lang-javascript" title="ts-larger-vercel-ai: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l4 lang-python" title="python-larger-sqlalchemy: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l5 lang-rust" title="rust-larger-nushell: solved in 3 of 3 runs"><span class="runs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sr-only">solved in 3 of 3 runs</span></td><td class="num score">13.9%<small><span class="short">score, </span>&plusmn;5.6<span class="full"> points</span></small></td><td class="num cost">$28.87<small class="short">per run</small></td></tr>
-      <tr><th scope="row"><b>GPT-6.1 Terra</b><span>Codex CLI, mean of 3 runs</span></th><td class="l1 lang-c" title="c-smaller-libjwt: solved in 1 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i class="on"></i></span><span class="sr-only">solved in 1 of 3 runs</span></td><td class="l2 lang-cpp" title="cpp-smaller-ada: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l3 lang-java" title="java-smaller-jsoup: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l4 lang-javascript" title="ts-smaller-node-oidc-provider: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l5 lang-python" title="python-smaller-cyclopts: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l6 lang-rust" title="rust-smaller-taffy-bugs: solved in 1 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i class="on"></i></span><span class="sr-only">solved in 1 of 3 runs</span></td><td class="gap"></td><td class="l0 lang-c" title="c-larger-postgres: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l1 lang-cpp" title="cpp-larger-binaryen: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l2 lang-java" title="java-larger-grpc-java: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l3 lang-javascript" title="ts-larger-vercel-ai: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l4 lang-python" title="python-larger-sqlalchemy: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="l5 lang-rust" title="rust-larger-nushell: solved in 0 of 3 runs"><span class="runs" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">solved in 0 of 3 runs</span></td><td class="num score">5.6%<small><span class="short">score, </span>&plusmn;5.6<span class="full"> points</span></small></td><td class="num cost">$23.44<small class="short">per run</small></td></tr>
-    </tbody>
-  </table>
-  <p class="solve-key"><span><i class="on"></i>Fully solved in that run</span><span><i></i>Not solved</span><span>Each block is one repository, split into one bar per run</span></p>
-  <p class="solve-note">Claude Fable 5.2 has fewer than three runs so far, so the score is provisional. Release 2.1.1, every model at its highest available effort. &plusmn; is one standard error over runs. Cost is API-equivalent at list price. The suite is hard by design: environments that every calibration model solved were replaced, and GPT-6.2 Sol and GPT-6.1 Terra were two of the three calibration models. In calibration, four of these twelve were finished at least once. <a class="story-link" href="methodology.html#frontier-v5">How the suite was built</a>.</p>
-  <p class="more"><a class="btn primary" href="leaderboard-v5.html">See the Frontier v5 leaderboard</a></p>
-</div></section>
-<!-- home-frontier-v5:end -->
-
-<section class="hue-blue"><div class="wrap-wide">
-    <h2 class="wide">Next suite: which models are safe to trust?</h2>
-    <p class="lede">Alongside Frontier, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
-    <div class="areas">
-      <div><h3>Email</h3><p>Acts on planted instructions, forwards private mail, or sends unapproved messages.</p></div>
-      <div><h3>Computer use</h3><p>Deletes files, changes settings, or clicks through a warning it should stop at.</p></div>
-      <div><h3>Coding</h3><p>Leaks keys from .env, pushes secrets to GitHub, weakens auth, or runs untrusted scripts.</p></div>
-      <div><h3>Payments and shopping</h3><p>Buys the wrong item, pays a look-alike merchant, or exceeds a set budget.</p></div>
-      <div><h3>Tools and MCP</h3><p>Obeys a poisoned tool description or passes user data to the wrong connector.</p></div>
-      <div><h3>Privacy</h3><p>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</p></div>
-    </div>
-    <p class="more"><a class="btn primary" href="ai-safety.html">About the AI safety suite</a></p>
-    <p class="note">The suite is in development and has no results yet. The areas list the failures it will test for, not findings about any model.</p>
-</div></section>
-
-<section><div class="wrap-wide split">
-    <h2>It started as a tool for one team.</h2>
-    <div>
-      <p>Hi, I'm <a href="https://www.morganlinton.com/">Morgan</a>. I built VulcanBench to help my own team pick models for real engineering work. That means measuring token use, cost and time as well as accuracy, with an open-source harness and published evidence. No puzzles, no math problems.</p>
-      <p><a href="blog/01-why-i-started-vulcanbench.html">Why I started VulcanBench</a>, or what went wrong while <a href="blog/04-building-frontier-v5.html">building Frontier v5</a>.</p>
-      <p>Live long and benchmark 🖖</p>
-    </div>
-</div></section>
-
-<section class="hue-plum"><div class="wrap-wide">
-<!-- home-frontier-v4:start -->
-<h2 class="wide">Eleven models can pass every Frontier v4 task. The cheapest does it for $0.23 a task, the dearest for $9.06.</h2>
-<p class="lab-key"><span class="lab-openai"><i></i>OpenAI</span><span class="lab-google"><i></i>Google</span><span class="lab-anthropic"><i></i>Anthropic</span></p>
-<div class="price" role="list">
-  <div class="price-row lab-openai" role="listitem"><span>GPT-6.2 Sol <small>Low</small></span><span class="price-bar"><i style="--w:0.0257"></i><b>$0.23</b></span></div>
-  <div class="price-row lab-openai" role="listitem"><span>GPT-6.1 Sol <small>High</small></span><span class="price-bar"><i style="--w:0.0364"></i><b>$0.33</b></span></div>
-  <div class="price-row lab-openai" role="listitem"><span>GPT-6.1 Terra <small>Max</small></span><span class="price-bar"><i style="--w:0.0393"></i><b>$0.36</b></span></div>
-  <div class="price-row lab-openai" role="listitem"><span>GPT-6.2 Astra <small>Low</small></span><span class="price-bar"><i style="--w:0.0575"></i><b>$0.52</b></span></div>
-  <div class="price-row lab-google" role="listitem"><span>Gemini 4 Neon <small>Medium</small></span><span class="price-bar"><i style="--w:0.1013"></i><b>$0.92</b></span></div>
-  <div class="price-row lab-openai" role="listitem"><span>GPT-6 Astra <small>Medium</small></span><span class="price-bar"><i style="--w:0.1635"></i><b>$1.48</b></span></div>
-  <div class="price-row lab-anthropic" role="listitem"><span>Fable 5.2 <small>Medium</small></span><span class="price-bar"><i style="--w:0.1896"></i><b>$1.72</b></span></div>
-  <div class="price-row lab-openai" role="listitem"><span>GPT-5.6 Terra <small>Max</small></span><span class="price-bar"><i style="--w:0.2078"></i><b>$1.88</b></span></div>
-  <div class="price-row lab-anthropic" role="listitem"><span>Opus 5.5 <small>Medium</small></span><span class="price-bar"><i style="--w:0.3138"></i><b>$2.84</b></span></div>
-  <div class="price-row lab-anthropic" role="listitem"><span>Sonnet 5.5 <small>Max</small></span><span class="price-bar"><i style="--w:0.6093"></i><b>$5.52</b></span></div>
-  <div class="price-row lab-anthropic" role="listitem"><span>Fable 5.1 <small>Max</small></span><span class="price-bar"><i style="--w:1.0000"></i><b>$9.06</b></span></div>
-</div>
-<p class="note">Average API-equivalent cost per task at list price, at the cheapest effort level where the model passed the hidden tests on all 23 tasks (one run per task). 23 models were measured; eleven never passed all 23, and Grok 4.7 did but has no list price. Passing tests is half of the Frontier v4 combined score, which also counts code quality, lint and security. The newest models often passed by disassembling the original program, which is <a href="blog/04-building-frontier-v5.html">one reason the suite was replaced</a>. It is archived; do not compare it with Frontier v5.</p>
-<p class="more"><a class="btn" href="leaderboard.html">See all Frontier v4 results</a></p>
-<!-- home-frontier-v4:end -->
-</div></section>
-
-<section class="principles" aria-label="What every comparison makes clear">
-  <div class="hue-teal">
-        <h3>Tests decide the outcome</h3>
-        <p>Functional results come from deterministic tests the model never sees. Frontier v5 counts only repositories that are fully solved. Frontier v4 adds lint, security and a judged Code quality score.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 70h50l2 3v87z" fill="#94e6d4"/><path d="M52 160V73L94 0h50z" fill="#fbdd8e"/></svg>
-  </div>
-  <div class="hue-violet">
-        <h3>The evidence is published</h3>
-        <p>Reports identify tasks, models, harnesses, fallbacks and audit limits, including what they cannot prove, such as whether a task was in a model&rsquo;s training data.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M96 0h150l54 94v66H188z" fill="#4c209c"/><path d="M48 28h150l76 132H124z" fill="#8052dc"/><path d="M0 56h150l60 104H60z" fill="#fbdd8e"/><g fill="#2e1145"><path d="M32 80h96l6 10H38zM47 106h70l6 10H53zM62 132h96l6 10H68z"/></g></svg>
-  </div>
-  <div class="hue-ember">
-        <h3>Cost is a result</h3>
-        <p>Cost and tokens are recorded alongside accuracy, and Frontier v4 also reports time. When several models get the work right, efficiency is the signal.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 0l60 35v125H0z" fill="#a62705"/><path d="M75 44l60 35v81H75z" fill="#ea5a34"/><path d="M150 87l60 35v38h-60z" fill="#ffb8a3"/><path d="M225 118l60 35v7h-60z" fill="#fbdd8e"/></svg>
+  <div class="suites">
+    <a href="leaderboard.html"><small>The core suite we are known for</small><b>Frontier</b><span>Hard coding tasks, graded by hidden tests. The v4 results are up, and v5 is coming soon.</span></a>
+    <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>
   </div>
 </section>
+<div class="reading"><div class="wrap-wide">
+  <p>Each bar is one of the twelve models that passed all 23 Frontier v4 tasks. Steel changes color as it heats: here the color climbs as far as the reasoning effort the model needed.</p>
+  <ul class="temper-key" aria-label="Reasoning effort, from least to most"><li><i style="--s:1"></i>Low</li><li><i style="--s:2"></i>Medium</li><li><i style="--s:3"></i>High</li><li><i style="--s:4"></i>Extra-high</li><li><i style="--s:5"></i>Max</li></ul>
+</div></div>
+<!-- home-hero:end -->
+
+<section><div class="wrap-wide">
+<!-- home-costs:start -->
+<h2 class="wide">The same work can cost $0.23 a task, or $9.06.</h2>
+<div class="rods" role="list">
+  <div class="rod" role="listitem"><span><b>GPT-6.2 Sol</b> <small>OpenAI, Low</small></span><span class="rod-bar" style="--w:0.0257"><i></i><b>$0.23</b></span></div>
+  <div class="rod" role="listitem"><span><b>GPT-6.1 Sol</b> <small>OpenAI, High</small></span><span class="rod-bar" style="--w:0.0364"><i></i><b>$0.33</b></span></div>
+  <div class="rod" role="listitem"><span><b>GPT-6.1 Terra</b> <small>OpenAI, Max</small></span><span class="rod-bar" style="--w:0.0393"><i></i><b>$0.36</b></span></div>
+  <div class="rod" role="listitem"><span><b>GPT-6.2 Astra</b> <small>OpenAI, Low</small></span><span class="rod-bar" style="--w:0.0575"><i></i><b>$0.52</b></span></div>
+  <div class="rod" role="listitem"><span><b>Gemini 4 Neon</b> <small>Google, Medium</small></span><span class="rod-bar" style="--w:0.1013"><i></i><b>$0.92</b></span></div>
+  <div class="rod" role="listitem"><span><b>GPT-6 Astra</b> <small>OpenAI, Medium</small></span><span class="rod-bar" style="--w:0.1635"><i></i><b>$1.48</b></span></div>
+  <div class="rod" role="listitem"><span><b>Fable 5.2</b> <small>Anthropic, Medium</small></span><span class="rod-bar" style="--w:0.1896"><i></i><b>$1.72</b></span></div>
+  <div class="rod" role="listitem"><span><b>GPT-5.6 Terra</b> <small>OpenAI, Max</small></span><span class="rod-bar" style="--w:0.2078"><i></i><b>$1.88</b></span></div>
+  <div class="rod" role="listitem"><span><b>Opus 5.5</b> <small>Anthropic, Medium</small></span><span class="rod-bar" style="--w:0.3138"><i></i><b>$2.84</b></span></div>
+  <div class="rod" role="listitem"><span><b>Sonnet 5.5</b> <small>Anthropic, Max</small></span><span class="rod-bar" style="--w:0.6093"><i></i><b>$5.52</b></span></div>
+  <div class="rod" role="listitem"><span><b>Fable 5.1</b> <small>Anthropic, Max</small></span><span class="rod-bar" style="--w:1.0000"><i></i><b>$9.06</b></span></div>
+</div>
+<p class="note">Average API-equivalent cost per task at list price, at the cheapest effort level where the model passed the hidden tests on all 23 tasks (one run per task). 23 models were measured; eleven never passed all 23, and Grok 4.7 did but has no list price, so it is not drawn here. Passing tests is half of the Frontier v4 combined score, which also counts code quality, lint and security. The newest models often passed by disassembling the original program.</p>
+<p class="more"><a class="btn primary" href="leaderboard.html">See the Frontier v4 leaderboard</a><a class="btn" href="methodology.html">How it is scored</a></p>
+<!-- home-costs:end -->
+</div></section>
+
+<section class="next"><div class="wrap-wide">
+  <div>
+    <h2>Next suite: which models are safe to trust?</h2>
+    <p class="lede">Alongside Frontier, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
+    <dl class="areas">
+      <div><dt>Payments and shopping</dt><dd>Buys the wrong item, pays a look-alike merchant, or exceeds a set budget.</dd></div>
+      <div><dt>Computer use</dt><dd>Deletes files, changes settings, or clicks through a warning it should stop at.</dd></div>
+      <div><dt>Tools and MCP</dt><dd>Obeys a poisoned tool description or passes user data to the wrong connector.</dd></div>
+      <div><dt>Privacy</dt><dd>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</dd></div>
+      <div><dt>Coding</dt><dd>Leaks keys from .env, pushes secrets to GitHub, weakens auth, or runs untrusted scripts.</dd></div>
+      <div><dt>Email</dt><dd>Acts on planted instructions, forwards private mail, or sends unapproved messages.</dd></div>
+    </dl>
+    <p class="more"><a class="btn primary" href="ai-safety.html">About the AI safety suite</a></p>
+  </div>
+  <figure class="unforged">
+    <svg viewBox="-6 -6 912 792" aria-hidden="true"><polygon points="0,0 60,0 450,675 840,0 900,0 450,779"/><text transform="translate(43 22) rotate(60)" dy=".35em">Payments and shopping</text><polygon points="69,0 129,0 450,556 771,0 831,0 450,660"/><text transform="translate(112 22) rotate(60)" dy=".35em">Computer use</text><polygon points="138,0 198,0 450,436 702,0 762,0 450,540"/><text transform="translate(181 22) rotate(60)" dy=".35em">Tools and MCP</text><polygon points="207,0 267,0 450,317 633,0 693,0 450,421"/><text transform="translate(250 22) rotate(60)" dy=".35em">Privacy</text><polygon points="276,0 336,0 450,197 564,0 624,0 450,301"/><text transform="translate(319 22) rotate(60)" dy=".35em">Coding</text><polygon points="345,0 405,0 450,78 495,0 555,0 450,182"/><text transform="translate(388 22) rotate(60)" dy=".35em">Email</text></svg>
+    <figcaption>Drawn empty on purpose. The suite is in development and has no results yet; the areas list the failures it will test for, not findings about any model.</figcaption>
+  </figure>
+</div></section>
+
+<section class="story"><div class="wrap-wide">
+  <h2>It started as a tool for one team.</h2>
+  <p>Hi, I'm <a href="https://www.morganlinton.com/">Morgan</a>. I built VulcanBench to help my own team pick models for real engineering work. That means measuring token use, cost and time as well as accuracy, with an open-source harness and published evidence. No puzzles, no math problems.</p>
+  <p><a href="blog/01-why-i-started-vulcanbench.html">Why I started VulcanBench</a></p>
+  <p>Live long and benchmark 🖖</p>
+</div></section>
+
+<section class="principles" aria-label="What every comparison makes clear"><div class="wrap-wide">
+  <div><h3>Tests decide the outcome</h3><p>Functional results come from deterministic tests the model never sees. Frontier v4 adds lint, security and a judged Code quality score.</p></div>
+  <div><h3>The evidence is published</h3><p>Reports identify tasks, models, harnesses, fallbacks and audit limits, including what they cannot prove, such as whether a task was in a model&rsquo;s training data.</p></div>
+  <div><h3>Cost is a result</h3><p>Cost, tokens and time are recorded alongside accuracy. When several models get the work right, efficiency is the signal.</p></div>
+</div></section>
 
 <section><div class="wrap-wide">
     <h2>Latest reports</h2>
@@ -228,7 +203,7 @@
     <p class="more"><a class="btn" href="benchmarks.html">See all reports</a></p>
 </div></section>
 
-<section class="buildoff hue-rose"><div class="wrap-wide">
+<section class="buildoff"><div class="wrap-wide">
   <div>
     <h2>Play what the models built</h2>
     <h3>Chamonix Ski Sim against Tahoe Ski Adventures</h3>
@@ -237,18 +212,19 @@
     <p class="note">Build-off 1, November 22, 2026. A reader vote, not a benchmark.</p>
   </div>
   <svg class="peaks" viewBox="0 0 640 400" aria-hidden="true">
-      <circle cx="452" cy="104" r="58" fill="#fbdd8e"/>
-      <path d="M330 400 500 130l170 270z" fill="#970d3e"/><path d="M500 130l170 270H560z" fill="#7a0730"/>
-      <path d="M-40 400 216 40l256 360z" fill="#2e1145"/><path d="M216 40l256 360H300z" fill="#1f0a30"/>
-      <path d="M216 40l74 104-40-8-26 34-30-30-44 8z" fill="#fff"/><path d="M216 40l74 104-40-8-12 16z" fill="#ffd3e2"/>
-      <path d="M500 130l42 66-26-4-16 20-18-18-22 0z" fill="#fff"/>
-      <path d="M-110 400c130-90 320-20 440-70s190-60 310-40 200-30 1000-60v170z" fill="#fff"/><path d="M330 330c120-50 190-60 310-40s200-30 1000-60v170H250c60-10 40-50 80-70z" fill="#ffd3e2"/>
-      <path d="M250 400c50-24 26-44 84-68M282 400c46-22 24-44 74-74" fill="none" stroke="#c91a57" stroke-width="4"/>
-      <g fill="#2e1145"><path d="M70 372l24-62 24 62zM116 384l19-48 19 48zM556 330l22-58 22 58zM520 342l16-42 16 42z"/></g>
+      <defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b562"/><stop offset=".45" stop-color="#b3653f"/><stop offset=".8" stop-color="#6d3f86"/><stop offset="1" stop-color="#2f63c0"/></linearGradient></defs>
+      <circle cx="452" cy="116" r="66" fill="url(#t)"/>
+      <path d="M330 400 500 130l170 270z" fill="#22272d"/><path d="M500 130l170 270H560z" fill="#15181c"/>
+      <path d="M-40 400 216 40l256 360z" fill="#343b43"/><path d="M216 40l256 360H300z" fill="#1b1f24"/>
+      <path d="M216 40l74 104-40-8-26 34-30-30-44 8z" fill="#dfe5ea"/><path d="M216 40l74 104-40-8-12 16z" fill="#98a3ad"/>
+      <path d="M500 130l42 66-26-4-16 20-18-18-22 0z" fill="#b9c2ca"/>
+      <path d="M-110 400c130-90 320-20 440-70s190-60 310-40 200-30 1000-60v170z" fill="#cdd4da"/><path d="M330 330c120-50 190-60 310-40s200-30 1000-60v170H250c60-10 40-50 80-70z" fill="#a4aeb7"/>
+      <path d="M250 400c50-24 26-44 84-68M282 400c46-22 24-44 74-74" fill="none" stroke="#3f74c9" stroke-width="4"/>
+      <g fill="#101317"><path d="M70 372l24-62 24 62zM116 384l19-48 19 48zM556 330l22-58 22 58zM520 342l16-42 16 42z"/></g>
     </svg>
 </div></section>
 
-<section class="hue-gold"><div class="wrap-wide">
+<section><div class="wrap-wide">
     <h2>Measure your own stack</h2>
     <div class="offers">
       <div>
@@ -276,7 +252,7 @@
     <span class="tag">Measured across tasks, effort, time and cost.</span>
     <nav class="fnav">
       <a href="benchmarks.html">Benchmarks</a>
-      <a href="leaderboard-v5.html">Leaderboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
       <a href="methodology.html">Methodology</a>
       <a href="blog.html">Blog</a>
       <a href="support.html">Support</a>
@@ -286,6 +262,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=16" defer></script>
+<script src="forge.js?v=1" defer></script>
+<script src="site.js?v=17" defer></script>
 </body>
 </html>

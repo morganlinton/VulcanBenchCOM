@@ -13,6 +13,14 @@
     });
   });
 
+  /* ---- home: the masthead is clear over the steel and solid below it ---- */
+  var head = document.querySelector(".at-home .masthead");
+  if (head) {
+    var solid = function () { head.classList.toggle("solid", window.scrollY > window.innerHeight * 0.55); };
+    window.addEventListener("scroll", solid, { passive: true });
+    solid();
+  }
+
   /* ---- phone menu ---- */
   var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
   if (toggle && nav) {

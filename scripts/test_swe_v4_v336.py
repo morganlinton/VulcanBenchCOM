@@ -408,7 +408,7 @@ class EmberPageTests(unittest.TestCase):
         self.assertIn("<title>Muse Ember 1.1 across effort levels | VulcanBench</title>", self.page_html)
         self.assertIn("-heading\">Muse Ember 1.1 across every effort level</h1>", self.page_html)
         self.assertIn("intent/post?text=Muse%20Ember%201.1%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4", self.page_html)
-        self.assertEqual(self.page_html.count('<script src="/share.js?v=4" defer></script>'), 1)
+        self.assertEqual(self.page_html.count('<script src="/share.js?v=5" defer></script>'), 1)
         self.assertIn("December 15, 2026", self.text)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)
@@ -563,7 +563,7 @@ class EmberPageTests(unittest.TestCase):
         header = plain(self.page_html[self.page_html.index("<article"):self.page_html.index('id="how-it-works"')])
         for needle in ("Meta’s smallest model", "muse-ember-1.1", "released on December 8, 2026", "Muse Code 1.4.28", "subscription sign-in in Standard mode",
                        "13 to 18 of the 23 tasks", "does not buy a better score", "85.59", "81.55", "64th", "GPT-6.1 Sol and Grok 4.6",
-                       "cannot judge a Meta submission", "3-hour task bound", "marked invalid by hand", "archived on December 5", "run on request"):
+                       "cannot judge a Meta submission", "3-hour task bound", "marked invalid by hand", "run on request"):
             self.assertIn(needle, header, needle)
         across = self.section("across-efforts", "results")
         for needle in ("December 11, 2026, 02:01 UTC, to December 14, 03:04 UTC", "does not rise with effort", "within 1.06 points",

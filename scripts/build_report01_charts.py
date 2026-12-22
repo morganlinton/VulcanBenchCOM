@@ -23,16 +23,16 @@ LEVELS = ["low", "medium", "high", "extra-high", "max"]
 LEVEL_NAMES = {"low": "Low", "medium": "Medium", "high": "High", "extra-high": "Extra-high", "max": "Max"}
 MODELS = {
     "fable52": ("Claude Fable 5.2", "#D97757"),
-    "opus55": ("Claude Opus 5.5", "#8C3A1F"),
-    "fable51": ("Claude Fable 5.1", "#5E5BA8"),
-    "astra": ("GPT-6 Astra", "#10A37F"),
+    "opus55": ("Claude Opus 5.5", "#C4583A"),
+    "fable51": ("Claude Fable 5.1", "#8F8CE0"),
+    "astra": ("GPT-6 Astra", "#1FB890"),
 }
 GROUPS = [
-    ("reading", "Reading code and binary", "#3F6BA8"),
-    ("probing", "Probing the binary", "#D9A21B"),
-    ("editing", "Editing the module", "#6B4FA0"),
-    ("testing", "Testing", "#16967F"),
-    ("wrapup", "Wrap-up", "#B5654A"),
+    ("reading", "Reading code and binary", "#6E9BDB"),
+    ("probing", "Probing the binary", "#E3B341"),
+    ("editing", "Editing the module", "#A58BE0"),
+    ("testing", "Testing", "#35BFA5"),
+    ("wrapup", "Wrap-up", "#DB8B6E"),
 ]
 ACT_GROUP = {"orient": "reading", "inspect": "reading", "probe": "probing", "edit": "editing",
              "harness": "testing", "test": "testing", "review": "wrapup", "report": "wrapup"}
@@ -130,7 +130,7 @@ def chart_split(d):
                        f"{escape(name.lower())}</title></rect>")
             if share >= 0.07:
                 out.append(f'<text x="{x + (w - 2) / 2:.1f}" y="{y + 16.5}" text-anchor="middle" class="seg" '
-                           f'fill="{"#1c1a17" if g == "probing" else "#fff"}">{round(100 * share)}%</text>')
+                           f'fill="{"#0a0b0d" if g == "probing" else "#0a0b0d"}">{round(100 * share)}%</text>')
             x += w
     out.append("</svg>")
     return legend([(n, c) for _, n, c in GROUPS]) + '<div class="an-scroll">' + "".join(out) + "</div>"

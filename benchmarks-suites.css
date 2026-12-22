@@ -4,7 +4,7 @@
 .suite-nav span { display: block; font-family: var(--text); font-size: 14.5px; font-weight: 400; color: var(--soft); margin-top: 5px; }
 .suite-comparability { max-width: 76ch; font-size: 17px; color: var(--soft); }
 .suite-section { margin-top: 52px; padding: 0; scroll-margin-top: 130px; }
-.suite-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 4px solid var(--hue); }
+.suite-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--hue); }
 .suite-heading h2 { font-family: var(--display); font-size: clamp(25px, 3vw, 34px); line-height: 1.25; margin-top: 5px; font-weight: 600; }
 .suite-heading > a, .suite-downloads a { font-family: var(--display); font-size: 16px; text-decoration: underline; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .suite-label { font-family: var(--text); font-size: 14.5px; color: var(--soft); }
@@ -48,10 +48,8 @@
 
 .suite-preview { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
 .suite-preview img { display: block; width: 100%; height: auto; border: 0; }
-/* each study's card sits on its lab's color */
-.suite-preview > a { display: block; padding: 14px 14px 0; background: var(--lab, var(--hue)); }
-.current-suite { padding: 34px 0 38px; border: 0 solid; border-image: conic-gradient(var(--gold) 0 0) fill 0 / 0 / 0 100vw; --hue: var(--ink); --hairline: var(--ink); }
-.article-head + .suite-nav + .current-suite, .article-head + .current-suite { margin-top: -40px; }
+/* each study's card carries its lab's color */
+.suite-preview > a { display: block; padding-top: 3px; background: var(--lab, var(--hue)); }
 .suite-preview p { font-size: 17px; margin: 16px 0; }
 .suite-preview h3 a, .benchmark-report a { text-decoration: underline; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .benchmark-report { padding-top: 0; }
@@ -61,8 +59,8 @@
 .benchmark-report [id] { scroll-margin-top: 120px; }
 .benchmark-report .suite-feature { margin-top: 0; }
 .wrap-wide .suite-feature > header > .suite-label, .wrap-wide .suite-feature-head > .suite-label { max-width: none; margin: 0; padding-top: 22px; }
-.benchmark-report h1 { position: relative; min-height: 190px; margin: 0 0 32px; padding: 10px min(400px, 36%) 48px 0; font-size: clamp(33px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.015em; }
-.report-section { margin: 44px 0; padding-top: 22px; border-top: 4px solid var(--hue); }
+.benchmark-report h1 { position: relative; min-height: 190px; margin: 0 0 32px; padding: 10px 38% 48px 0; font-size: clamp(33px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.02em; }
+.report-section { margin: 44px 0; padding-top: 22px; border-top: 2px solid var(--hue); }
 .report-section h2 { font-family: var(--display); font-size: 28px; margin: 0 0 18px; }
 .report-section > p { font-size: 18px; margin: 16px 0; }
 .effort-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin: 24px 0; }
@@ -102,7 +100,7 @@
 .how-it-works .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
 .how-it-works .flow li { position: relative; }
 .how-it-works .flow li:not(:last-child)::after { content: "\2192"; position: absolute; top: 3px; right: -27px; font-family: var(--mono); font-size: 20px; color: var(--soft); }
-.how-it-works .flow-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; background: var(--hue); color: #fff; border-radius: 50%; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.how-it-works .flow-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; background: var(--hue); color: #0a0b0d; border-radius: 50%; font-family: var(--mono); font-size: 14px; font-weight: 500; }
 .how-it-works h3 { font-family: var(--display); font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
 .how-it-works .flow p { font-size: 15.5px; line-height: 1.5; margin: 0; color: var(--soft); }
 .how-it-works > p { font-size: 16px; line-height: 1.55; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); }
@@ -127,6 +125,8 @@
 .benchmark-index .suite-preview { grid-template-columns: 1fr 280px; gap: 28px; }
 .benchmark-index .suite-feature { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hairline); }
 .benchmark-index .suite-feature h3 { font-size: clamp(21px, 2.2vw, 25px); margin: 6px 0 8px; }
+.benchmark-index .suite-preview img { filter: brightness(0.88); transition: filter 0.2s; }
+.benchmark-index .suite-preview > a:hover img { filter: none; }
 .benchmark-index .suite-takeaway { font-size: 17px; color: var(--soft); margin: 0 0 12px; }
 .benchmark-index .suite-preview .suite-downloads { gap: 8px 20px; }
 .benchmark-index .suite-preview .suite-downloads a { font-size: 14.5px; }
@@ -137,8 +137,21 @@
   .benchmark-index .suite-preview > a { max-width: 320px; }
 }
 
-/* Report page heads on a phone: the chevrons sit below the title */
+/* the report's own head: the steel sits behind the title, as in .article-head */
+.benchmark-report .suite-feature-head > *, .benchmark-report .suite-feature > header > *, .report-back { position: relative; z-index: 1; }
+.benchmark-report h1::after { top: -130px; z-index: -1; }
 @media (max-width: 760px) {
-  .benchmark-report h1 { min-height: 0; padding: 10px 0 calc(30px + 24vw); }
-  .benchmark-report h1::after { top: auto; right: -20px; width: 62vw; height: 24vw; background-size: 100% auto; }
+  .benchmark-report { position: relative; padding-top: 42vw; }
+  .benchmark-report h1 { min-height: 0; padding: 4px 0 6px; }
+  .benchmark-report h1::after { content: none; }
+  .benchmark-report::before { content: ""; position: absolute; top: -20px; left: 0; right: 0; height: 60vw; background: var(--art) 50% 50% / cover no-repeat;
+    -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
 }
+
+/* the suites that have no results yet, side by side above the ones that do */
+.suites-ahead { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.suites-ahead .suite-section { margin-top: 24px; }
+.suites-ahead .suite-heading { border-bottom: 1px solid var(--hairline); }
+.suites-ahead .suite-heading h2 { font-size: 26px; }
+.suites-ahead .suite-description { font-size: 16.5px; margin-top: 14px; color: var(--soft); }
+@media (max-width: 860px) { .suites-ahead { grid-template-columns: 1fr; } }
