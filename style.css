@@ -129,11 +129,9 @@ code { overflow-wrap: anywhere; }
 .home .hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; border-bottom: 1px solid var(--hairline); }
 .hero .wrap-wide { padding-block: clamp(58px, 5.3vw, 84px) clamp(64px, 5.8vw, 92px); }
 .landscape { position: absolute; bottom: 0; right: 0; z-index: -1; width: min(72%, 1080px); aspect-ratio: 2; }
-.landscape img, .landscape::before, .landscape::after, .landscape svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.landscape img, .landscape::before, .landscape svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
 .landscape img { mask-image: linear-gradient(to right, transparent 4%, black 33%); }
-.landscape::after { content: ""; background: url("assets/art/route.svg") center / contain no-repeat; }
-.landscape.moving::after { content: none; }
-.landscape::after, .landscape svg { mask-image: linear-gradient(to right, transparent 25%, #000 42%); }
+.landscape svg { mask-image: linear-gradient(to right, transparent 25%, #000 42%); }
 .motion-toggle {
   width: 36px; height: 36px;
   border-radius: 50%; border: 1px solid #16161533; background: #ffffffde; cursor: pointer;
@@ -234,7 +232,7 @@ code { overflow-wrap: anywhere; }
   .terminal > div { padding-inline: 14px; }
 }
 @media (min-width: 1560px) {
-  .landscape img, .landscape::before, .landscape::after, .landscape svg { width: auto; aspect-ratio: 2; max-width: none; left: auto; }
+  .landscape img, .landscape::before, .landscape svg { width: auto; aspect-ratio: 2; max-width: none; left: auto; }
   .landscape { width: 50%; height: 94%; mask-image: linear-gradient(to right, transparent, #000 23%); }
 }
 @media (max-width: 1140px) {
@@ -244,7 +242,7 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .home section { padding-block: 44px; }
   .landscape { width: 87%; right: -13%; }
-  .landscape img, .landscape::after, .landscape svg { mask-image: linear-gradient(to right, transparent 24%, black 48%); }
+  .landscape img, .landscape svg { mask-image: linear-gradient(to right, transparent 24%, black 48%); }
   .hero p { width: 56%; }
   .cta { gap: 8px; }
   .cta .btn { padding-inline: 14px; font-size: 14px; }
@@ -253,7 +251,7 @@ code { overflow-wrap: anywhere; }
   .hero .wrap-wide { padding-block: 42px 0; }
   .home .hero { padding-bottom: calc(58vw + 18px); }
   .landscape { width: 116%; right: 0; }
-  .landscape img, .landscape::after, .landscape svg { mask-image: none; }
+  .landscape img, .landscape svg { mask-image: none; }
   .hero h1 { font-size: clamp(36px, 11.15vw, 64px); margin-top: 16px; }
   .hero p { width: 100%; margin-top: 18px; font-size: 16px; }
   .eyebrow { font-size: 11px; }
@@ -317,7 +315,7 @@ h2[id] { scroll-margin-top: 96px; }
 @media (min-width: 961px) {
   .landing .article-head {
     min-height: min(21vw, 256px);
-    background: url("assets/art/route.svg"), url("assets/art/summit.webp");
+    background: url("assets/art/route.svg?v=2"), url("assets/art/summit.webp?v=2");
     background-position: right bottom; background-size: min(42%, 495px) auto; background-repeat: no-repeat;
   }
   .landing .article-head > *, .landing .wrap .article-head > p { max-width: 65%; }
@@ -1054,10 +1052,10 @@ body:has(.finder[open]) { overflow: hidden; }
 .hero::after { background: url("assets/art/stars.svg") top right / 800px 360px repeat; mask-image: linear-gradient(110deg, #0001, #0004 35%, black 62%); }
 .landscape::before {
   content: ""; opacity: 0; transition: opacity .65s;
-  background: linear-gradient(transparent 43%, #00193a 96%), url("assets/art/summit.webp") center / cover,
+  background: linear-gradient(transparent 43%, #00193a 96%), url("assets/art/summit.webp?v=2") center / cover,
     linear-gradient(#fff9f4 34%, #fcb694 47%, #8786ae 64%, #486293 92%);
   background-blend-mode: screen, multiply, normal;
-  mask-image: url("assets/art/ridge.svg"); mask-size: 100% 100%;
+  mask-image: url("assets/art/summit.webp?v=2"); mask-size: 100% 100%;
 }
 .hero .landscape img, .hero h1, .hero .eyebrow, .hero p, .hero .btn { transition: opacity .65s, color .4s, background-color .3s, border-color .3s; }
 .dusk.hero::before, .dusk.hero::after, .dusk .landscape::before { opacity: 1; }

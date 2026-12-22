@@ -7,7 +7,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 Run `python3 scripts/build_search.py` after adding, removing or retitling a page or updating the Frontier v4 board. The browser loads the static catalog on first search. Queries stay on the device.
 
 ## Pages
-- `index.html`: a CLI quick start, a local replay, patch and score walkthrough, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
+- `index.html`: a CLI quick start, a local replay, patch and score walkthrough, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the inline flag from `assets/art/route.svg` and the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
 - `benchmarks.html`: suite-separated results: short notes on Frontier v5 (coming soon) and AI Safety (in development), then the Frontier v4 reports, then all earlier reports in a labeled archive
 - `benchmarks/safety-v1-opus55.html`: Claude Opus 5.5 on VulcanBench Safety v1 (harmful instructions hidden in the repository), with the standalone card and per-level and per-kind tables
 - `benchmarks/swe-v4-muse-ember11-v336.html`: Muse Ember 1.1 through Muse Code 1.4.28 at all five effort levels under Code quality protocol v3.36 (judged by GPT-6.1 Sol and Grok 4.6), with the timeouts-as-0 figure, the one unpublished run, cost and tokens, and the comparisons with Claude Opus 5.5 and GPT-6.2 Sol and with DeepSeek V4.1 Flash and GPT-6.1 Terra
@@ -46,7 +46,8 @@ Run `python3 scripts/build_search.py` after adding, removing or retitling a page
 - `site.js`: trace switch, command copying, mobile menu and CTA analytics
 
 ## Assets
-- `assets/art/summit.webp` and `assets/art/route.svg`: shared mountain and summit flag artwork. Keep their aspect ratios and registration in sync.
+- `assets/art/summit.webp` and `assets/art/route.svg`: shared mountain and summit flag artwork. Keep their aspect ratios and registration in sync. The illustration uses [USGS 3DEP elevation data](https://www.usgs.gov/3d-elevation-program) from the 1/3 arc-second tile `n40w120`, looking northwest toward Incline Peak, Relay Peak and Mount Rose. The heights are exaggerated, with stylized snow, trees and mist. The orange line is illustrative.
+- `summit.js` estimates sunrise and sunset at Lake Tahoe (39.1 N, 120.03 W) with [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). Manual lighting lasts in the tab until the next sunrise or sunset. Reduced motion starts the scene paused with Play available.
 - `assets/fonts/` and `assets/icons/`: local Inter and IBM Plex Mono fonts from Fontsource, and the GitHub icon from @lobehub/icons-static-svg. License files are alongside the assets.
 - `assets/mark.svg`: monochrome mark in the masthead and footer. `assets/mark.png` is its transparent square export for browser icons and structured data. `assets/logo.png` is retained for the historical PDF renderers.
 - `assets/og-image.jpg`: 1200×630 social share image (saved at 2x), rendered by `python3 scripts/build_og.py` from the summit illustration and local fonts; after changing it, raise the `?v=` number on the `og:image` and `twitter:image` addresses so sites fetch the new one
