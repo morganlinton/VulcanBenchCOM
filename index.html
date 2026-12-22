@@ -58,7 +58,7 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body class="at-home">
 
@@ -92,7 +92,7 @@
     <p>Turn bugs from your codebase into an eval suite. Run it against different coding agents, compare their scores and replay each run.</p>
     <div class="cta">
       <a class="btn primary forward" href="#start">Run your first suite</a>
-      <a class="btn" href="#trace">View a sample trace</a>
+      <a class="btn" href="#trace">Review your traces</a>
     </div>
   </div>
 </section>
@@ -115,9 +115,9 @@
       <circle cx="30" cy="39" r="4.5" fill="#fff2ec" stroke="var(--orange)"/>
       <path d="M27 24h4l3-6 4 11 2-5h5" stroke="var(--orange)"/>
     </svg>
-    <h2>Review traces</h2>
-    <p>Replay a run in your browser. Inspect tool calls, code changes, time spent and tokens used.</p>
-    <a class="forward" href="#trace">Compare two traces</a>
+    <h2>Review your traces</h2>
+    <p>Open your local replay to see what the agent tried, which files it changed and why a test failed.</p>
+    <a class="forward" href="#trace">Walk through a run</a>
   </div>
   <div>
     <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -154,7 +154,7 @@ vulcanbench suite freeze my-bench
 vulcanbench run --suite my-bench \
   --model mock:synthetic --no-judges</code></pre>
       </div>
-      <p class="note">This demo needs no API key and costs nothing to run. The scripted agent misses the bug. Open <code>replay.html</code> in the run folder to see what it tried.</p>
+      <p class="note">This demo needs no API key and costs nothing to run. The scripted agent misses the bug. <a href="#trace">Review the trace</a> to see what it tried.</p>
     </div>
   </div>
 </section>
@@ -163,6 +163,55 @@ vulcanbench run --suite my-bench \
   <div class="wrap-wide">
     <div>
       <div class="eyebrow">Trace review</div>
+      <h2>Review your own traces</h2>
+      <p>After a run, open <code>runs/</code> in your VulcanBench folder. Each task gets its own folder with a unique run ID. For the <a href="#start">quick start</a>, look for one that starts with <code>fix-slug-</code>.</p>
+      <p>Open <code>replay.html</code> in your browser. Follow each <code>tool_call</code> and its result, then check <code>test_result</code> to see which hidden tests passed. Everything opens locally.</p>
+      <p>Check <code>final.patch</code> for the actual edits and <code>summary.json</code> for scores, time, tokens and cost. The full event log is in <code>trace.jsonl</code>.</p>
+      <p class="note">From the terminal, use <code>vulcanbench replay &lt;run-id&gt;</code> with the task folder name to find the replay path.</p>
+    </div>
+    <div class="trace-example run-files">
+      <div class="section-top">
+        <h3>Quick start run</h3>
+        <div class="views" role="group" aria-label="Quick start files" hidden>
+          <button type="button" aria-controls="run-replay" aria-pressed="true">Replay</button>
+          <button type="button" aria-controls="run-patch" aria-pressed="false">Patch</button>
+          <button type="button" aria-controls="run-score" aria-pressed="false">Scores</button>
+        </div>
+      </div>
+      <div id="run-replay" class="trace-run">
+        <code>runs/fix-slug-7b75a240/replay.html</code>
+        <ol>
+          <li><span>Event 5</span>Read the issue about a bug in slug.py</li>
+          <li><span>Event 9</span>Create hello.py</li>
+          <li><span>Event 14</span>Get the result “no tests ran”</li>
+          <li><span>Event 18</span>Fail both hidden tests for the bug</li>
+        </ol>
+        <p>The agent claimed it verified the fix. The replay shows that its test command ran zero tests.</p>
+      </div>
+      <div id="run-patch" class="trace-run">
+        <code>runs/fix-slug-7b75a240/final.patch</code>
+        <pre><code>--- /dev/null
++++ b/hello.py
+@@ -0,0 +1 @@
++print("hello from vulcanbench")</code></pre>
+        <p>The patch adds a greeting in a new file. The function that needed fixing in <code>slug.py</code> never changed.</p>
+      </div>
+      <div id="run-score" class="trace-run">
+        <code>runs/fix-slug-7b75a240/summary.json</code>
+        <dl>
+          <div><dt>Functional score</dt><dd>0.0</dd></div>
+          <div><dt>Time</dt><dd>9.025 s</dd></div>
+          <div><dt>Total tokens</dt><dd>400</dd></div>
+          <div><dt>Cost</dt><dd>$0.00</dd></div>
+        </dl>
+        <p>The original behavior still works, but the bug remains. These figures come from one scripted run. Your run ID and timing will differ.</p>
+      </div>
+    </div>
+  </div>
+  <details class="published-traces">
+    <summary>Compare two published Gemini 4 Neon traces</summary>
+    <div class="wrap-wide">
+    <div>
       <h2>Where did the extra time go?</h2>
       <p>Gemini 4 Neon passed the same Blendcore task twice. At Low effort it edited the code once, then tested it. At Extra-high it ran experiments for several minutes before its first edit.</p>
       <p>These summaries come from the <a href="https://github.com/morganlinton/vulcanbench-gemini4-neon-traces">public traces</a>. The traces include timing and actions. Prompts, code and reasoning text are withheld.</p>
@@ -211,7 +260,8 @@ vulcanbench run --suite my-bench \
       </div>
 <!-- home-traces:end -->
     </div>
-  </div>
+    </div>
+  </details>
 </section>
 
 <section class="walkthrough" id="studio">
@@ -316,6 +366,6 @@ vulcanbench run --suite my-bench \
   </div>
 </footer>
 
-<script src="site.js?v=19" defer></script>
+<script src="site.js?v=20" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* VulcanBench Frontier v4 board: one chart, score against cost (or tokens, or minutes), one line per model across its effort levels. */
+/* VulcanBench Frontier v4 board: one chart, score against cost (or tokens, or minutes), highlight efficient effort levels. */
 (function () {
   "use strict";
   var app = document.getElementById("v4app");
@@ -10,9 +10,8 @@
   var AXES = {
     usd: { label: "Average cost per task (API-equivalent, list rates)", fmt: function (v) { return v === 0 ? "$0" : "$" + (v < 1 ? v.toFixed(2) : Number.isInteger(v) ? v : v.toFixed(1)); }, tip: function (r) { return "$" + r.usd.toFixed(2) + " per task"; } },
     output_tokens_median: { label: "Median completion tokens per task (reasoning included)", fmt: fmtTokens, tip: function (r) { return fmtTokens(r.output_tokens_median) + " tokens per task"; } },
-    minutes: { label: "Minutes per task", fmt: function (v) { return String(Math.round(v)); }, tip: function (r) { return r.minutes.toFixed(1) + " min per task"; } }
+    minutes: { label: "Minutes per task", fmt: function (v) { return String(v); }, tip: function (r) { return r.minutes.toFixed(1) + " min per task"; } }
   };
-  var CAP = 5;
   function plotted() { return COLS.filter(function (r) { return r[xKey] !== null && r[xKey] !== undefined; }); }  // unpriced columns sit out the cost view
   var MISSING = { usd: "No list price", output_tokens_median: "No token count", minutes: "No time" };  // why a column sits out a view
   var VIEW = { usd: "Cost", output_tokens_median: "Tokens", minutes: "Minutes" };
@@ -33,7 +32,7 @@
     }).join("");
   }
   function unplotted() { return MODELS.filter(function (m) { return !plotted().some(function (r) { return r.key === m.key; }); }); }
-  var SHORT_EFFORT = { low: "Low", medium: "Med", high: "High", "extra-high": "XHigh", max: "Max", "default": "Default" };  // dollars per task shown before the cost chart scrolls
+  var SHORT_EFFORT = { low: "Low", medium: "Med", high: "High", "extra-high": "XHigh", max: "Max", "default": "Default" };
   var xKey = "usd";
   try { var saved = localStorage.getItem("vb_v4_axis"); if (saved && AXES[saved]) xKey = saved; } catch (e) {}
 
@@ -42,198 +41,93 @@
   var QUAD = { usd: "cost", output_tokens_median: "token count", minutes: "time" };  // what the shaded corner is cheaper in, per x axis
   function names(ms) { return ms.map(function (m) { return m.name; }).join(" and "); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function niceStep(span) {
-    var raw = span / 6, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
-    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
-  }
   var zoom = "all", ZOOM_MIN = 80;  // "top" keeps the y axis to 80 and up, where most levels crowd together
   try { var z = localStorage.getItem("vb_v4_zoom"); if (z === "top") zoom = z; } catch (e) {}
-  var pinned = {}, hoverKey = null;  // models picked out in the key, and the one under the pointer
-
-  function past(cols, cap) {
-    // Columns past the cap, grouped by model: pointer text and the cheapest such level (where the line leaves the view).
-    var out = [];
-    MODELS.forEach(function (m) {
-      var all = cols.filter(function (r) { return r.key === m.key; });
-      var off = all.filter(function (r) { return r.usd > cap; }).sort(function (a, b) { return a.usd - b.usd; });
-      if (!off.length) return;
-      var lo = "$" + off[0].usd.toFixed(2), hi = "$" + off[off.length - 1].usd.toFixed(2);
-      var whole = off.length === all.length, one = off.length === 1;
-      out.push({ key: m.key, first: off[0],
-        text: m.name + " " + (one ? SHORT_EFFORT[off[0].effort] + " " + lo : (whole ? "" : off.length + " levels ") + lo + " to " + hi) });
-    });
-    return out;
-  }
+  var pinned = {}, hoverKey = null;
 
   function ymin() { return zoom === "top" ? ZOOM_MIN : Math.max(0, Math.floor(Math.min.apply(null, plotted().map(function (r) { return r.combined; })) / 10) * 10); }
   function shown() { var lo = ymin(); return plotted().filter(function (r) { return r.combined >= lo; }); }  // levels inside the y range
   function hidden() { var s = shown(); return MODELS.filter(function (m) { return plotted().some(function (r) { return r.key === m.key; }) && !s.some(function (r) { return r.key === m.key; }); }); }
 
-  function chart() {
-    // $0 on the left. The y axis is pinned; the plot scrolls sideways when the cost axis runs past CAP, so $0 to CAP keeps the full width.
-    var size = window.VB_V4_SIZE || {}, W = size.W || 960, H = size.H || 600, L = 56, T = 40, B = 56, P = 12, ax = AXES[xKey];
-    var all = plotted(), cols = shown(), lo = ymin(), ytop = Math.max.apply(null, cols.map(function (r) { return r.combined; }));
-    var hi = zoom === "top" ? Math.min(100, Math.ceil((ytop + 1) / 2) * 2) : Math.min(100, Math.ceil((ytop + 1) / 5) * 5);
-    // All scores: the y axis is stretched above ZOOM_MIN, where most levels sit, and compressed below it; a break mark shows the change.
-    var split = zoom === "top" || lo >= ZOOM_MIN ? null : ZOOM_MIN, SHARE = 0.72;  // share of the plot height above the split
-    var yticks = [];
-    if (split === null) { for (var t0 = lo; t0 <= hi; t0 += 2) yticks.push(t0); }
-    else { for (var t1 = lo; t1 < split; t1 += 10) yticks.push(t1); for (var t2 = split; t2 <= hi; t2 += 5) yticks.push(t2); }
-    var xs = cols.map(function (r) { return r[xKey]; });
-    var top = Math.max.apply(null, xs), cap = xKey === "usd" && top > CAP ? CAP : 0;
-    var step = niceStep(cap || top);
-    var xmax = Math.ceil(top * 1.04 / step) * step;
-    var R = cap ? 24 : 150;  // room right of the plot: model names when everything fits, a margin after the last tick when it scrolls
-    var VIEW = W - L, room = cap ? 64 : R;  // the visible plot width, and how much of it stays clear of the axis at the right edge
-    var per = (VIEW - P - room) / (cap || xmax), PW = cap ? Math.ceil(P + xmax * per + R) : VIEW;
-    function X(v) { return P + v * per; }
-    function Y(v) {
-      var h = H - T - B;
-      if (split === null) return T + (1 - (v - lo) / (hi - lo)) * h;
-      return v >= split ? T + (1 - (v - split) / (hi - split)) * h * SHARE : T + h * SHARE + (split - v) / (split - lo) * h * (1 - SHARE);
-    }
-    var INK = "#161615", SOFT = "#67696b", GRID = "#393a3b", BG = "#ffffff";
-    var yaxis = '<rect x="0" y="0" width="' + L + '" height="' + H + '" fill="' + BG + '"/>';
-    var g = '<defs><clipPath id="v4clip"><rect x="0" y="' + (T - 10) + '" width="' + PW + '" height="' + (H - T - B + 16) + '"/></clipPath></defs>' +
-      '<rect x="0" y="0" width="' + PW + '" height="' + H + '" fill="' + BG + '"/>';
-    yticks.forEach(function (y) {
-      g += '<line x1="0" y1="' + Y(y).toFixed(1) + '" x2="' + (PW - R + 8) + '" y2="' + Y(y).toFixed(1) + '" stroke="' + GRID + '" stroke-opacity="' + (y === lo ? 0.35 : 0.08) + '"/>';
-      yaxis += '<text x="' + (L - 10) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="' + SOFT + '">' + y + "</text>";
-    });
-    if (split !== null) {  // a break mark on the axis just below the split, where the scale changes
-      var by = Y(split) + 14;
-      yaxis += '<path d="M' + (L - 9) + "," + (by + 3) + " l8,-6 M" + (L - 9) + "," + (by + 8) + ' l8,-6" stroke="' + SOFT + '" stroke-width="1.3" fill="none"/>';
-    }
-    for (var t = 0; t <= xmax + 1e-9; t += step) {
-      g += '<line x1="' + X(t).toFixed(1) + '" y1="' + T + '" x2="' + X(t).toFixed(1) + '" y2="' + (H - B) + '" stroke="' + GRID + '" stroke-opacity="' + (t === 0 ? 0.35 : 0.08) + '"/>';
-      g += '<text x="' + X(t).toFixed(1) + '" y="' + (H - B + 20) + '" text-anchor="' + (t === 0 ? "start" : "middle") + '" font-size="12" fill="' + SOFT + '">' + ax.fmt(t) + "</text>";
-    }
-    // The quadrant to focus on: a score of ZOOM_MIN or more, left of the median x of every plotted level, so it holds still across zoom.
-    var qx = X(median(all.map(function (r) { return r[xKey]; }))), qy = Math.min(H - B, Math.max(T, Y(ZOOM_MIN)));
-    var QINK = "#127852", qlabel = "Most attractive quadrant";
-    g += '<rect x="0" y="' + T + '" width="' + qx.toFixed(1) + '" height="' + (qy - T).toFixed(1) + '" fill="#10b981" fill-opacity="0.13"/>' +
-      '<polyline fill="none" stroke="' + QINK + '" stroke-opacity="0.85" stroke-width="1.5" stroke-dasharray="5 4" points="' + qx.toFixed(1) + "," + T + " " + qx.toFixed(1) + "," + qy.toFixed(1) + " 0," + qy.toFixed(1) + '"/>' +
-      '<text x="' + (P + 6) + '" y="' + (T + 16) + '" font-size="12" font-weight="700" fill="' + QINK + '">' + qlabel + "</text>";
-    g += '<text x="' + P + '" y="' + (T - 14) + '" font-size="13" font-weight="600" fill="' + INK + '">VulcanBench Frontier v4 score' + (zoom === "top" ? ", " + lo + " and up" : "") + "</text>";
-    g += '<text x="' + ((VIEW - room) / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" fill="#4b4c4e">' + esc(ax.label) + "</text>";
+  // A level is efficient if none scores higher for the same spend or at least as well for less.
+  function frontier(rows) {
+    return rows.filter(r => !rows.some(q => q[xKey] <= r[xKey] && q.combined >= r.combined &&
+      (q[xKey] < r[xKey] || q.combined > r.combined))).sort((a, b) => a[xKey] - b[xKey]);
+  }
 
-    var boxes = [{ x: P, y: T - 27, w: 40 * 13 * 0.62, h: 18 }, { x: P + 6, y: T + 4, w: qlabel.length * 12 * 0.62, h: 15 }], edge = cap ? VIEW - 4 : PW;  // labels stay inside the first view, off the title and off the quadrant's name
-    function hits(b, set) { return b.x < 0 || b.x + b.w > edge || b.y < T - 12 || b.y + b.h > H - B + 4 || set.some(function (q) { return b.x < q.x + q.w && b.x + b.w > q.x && b.y < q.y + q.h && b.y + b.h > q.y; }); }
-    function place(x, y, text, size, tries, anchor, set, force) {
-      // The first free spot from tries; null when every spot collides, unless force (then the first try).
-      var w = text.length * size * 0.62, h = size + 2;
-      for (var i = 0; i < tries.length; i++) {
-        var left = anchor === "start" ? x + tries[i][0] : x + tries[i][0] - w / 2;
-        var b = { x: left, y: y + tries[i][1] - size, w: w, h: h };
-        if (!hits(b, set)) { set.push(b); return { x: x + tries[i][0], y: y + tries[i][1], box: b }; }
+  function chart() {
+    const wrap = app.querySelector(".v4plotwrap");
+    const width = wrap.clientWidth, compact = width < 560;
+    const height = compact ? 350 : 428;
+    const left = compact ? 29 : 38, right = width - 18, top = 18, bottom = height - 32;
+    const rows = shown(), edge = frontier(rows), lo = ymin();
+    const hi = Math.ceil((Math.max(...rows.map(r => r.combined)) + 2) / 2) * 2;
+    const share = lo >= ZOOM_MIN ? 1 : 0.71;
+    const cut = top + (bottom - top) * share;
+    const y = score => score >= ZOOM_MIN ? top + (hi - score) * (cut - top) / (hi - ZOOM_MIN)
+      : cut + (ZOOM_MIN - score) * (bottom - cut) / (ZOOM_MIN - lo);
+    const values = rows.map(r => r[xKey]);
+    const min = Math.min(...values), max = Math.max(...values);
+    // The positive measurements span several orders of magnitude. Allow zero in future data.
+    const scale = min > 0 ? Math.log : v => Math.log1p(v);
+    const x = v => left + 9 + (scale(v) - scale(min)) / (scale(max) - scale(min)) * (right - left - 18);
+    const axis = AXES[xKey];
+    const ticks = [];
+    if (min === 0) ticks.push(0);
+    for (let n = -2; n < 8; n++) {
+      for (const u of [1, 2, 5]) {
+        const v = u * Math.pow(10, n);
+        if (v >= min && v <= max && (!ticks.length || x(v) - x(ticks.at(-1)) >= (compact ? 46 : 52))) ticks.push(v);
       }
-      return force ? { x: x + tries[0][0], y: y + tries[0][1], box: null } : null;
     }
-    function dotBox(r) { return { x: X(r[xKey]) - 7, y: Y(r.combined) - 7, w: 14, h: 14 }; }
-    function lineBoxes(pts) {
-      var out = [];
-      for (var i = 1; i < pts.length; i++) {
-        var x0 = X(pts[i - 1][xKey]), y0 = Y(pts[i - 1].combined), x1 = X(pts[i][xKey]), y1 = Y(pts[i].combined);
-        var n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4);
-        for (var j = 0; j <= n; j++) out.push({ x: x0 + (x1 - x0) * j / n - 2, y: y0 + (y1 - y0) * j / n - 2, w: 4, h: 4 });
+    const levels = [];
+    for (let i = lo; i <= hi; i += i < ZOOM_MIN ? 10 : zoom === "top" ? 2 : 4) levels.push(i);
+    const medianX = x(median(plotted().map(r => r[xKey])));
+    let svg = '<rect class="v4zone" x="' + left + '" y="' + top + '" width="' + (medianX - left) +
+      '" height="' + (cut - top) + '" fill="#fff6f1"><title>Most attractive quadrant</title></rect>';
+    for (const v of ticks) {
+      svg += `<path class="grid" d="M${x(v)} ${top}V${bottom}"/><text x="${x(v)}" y="${bottom+22}">${axis.fmt(v)}</text>`;
+    }
+    for (const v of levels) {
+      svg += `<path class="grid" d="M${left} ${y(v)}H${right}"/><text text-anchor="end" x="${left-10}" y="${y(v)+4}">${v}</text>`;
+    }
+    if (lo < ZOOM_MIN) svg += `<path d="M${left-4} ${cut+11}l8 -4m-8 8l8 -4" stroke="#85898d"/>`;
+    const xy = r => x(r[xKey]) + "," + y(r.combined);
+    svg += `<polyline class="v4edge" points="${edge.map(xy).join(" ")}"/>`;
+
+    // Keep labels clear of both other labels and the measured points.
+    const boxes = rows.map(r => [x(r[xKey])-6, y(r.combined)-6, 12, 12]);
+    const labels = (list, name, occupied) => {
+      let out = "";
+      for (const r of list) {
+        const cx = x(r[xKey]), cy = y(r.combined), text = name(r);
+        const w = text.length * (compact ? 6.5 : 7.2) + 6;
+        for (const [dx, dy] of [[-w/2,-29],[10,-24],[-w-10,-24],[10,-9],[-w-10,-9],[-w/2,10],[10,8],[-w-10,8]]) {
+          const a = cx + dx, b = cy + dy;
+          if (a < left || a + w > width || b < 0 || b+18 > bottom) continue;
+          if (occupied.some(([l,t,ww,hh]) => a < l+ww && a+w > l && b < t+hh && b+18 > t)) continue;
+          occupied.push([a,b,w,18]);
+          out += `<text class="v4name" x="${a+w/2}" y="${b+13}">${esc(text)}</text>`;
+          break;
+        }
       }
       return out;
-    }
-    function series(m) { return all.filter(function (r) { return r.key === m.key; }).sort(function (a, b) { return EFFORTS.indexOf(a.effort) - EFFORTS.indexOf(b.effort); }); }
-
-    var groups = {}, names = [], effort = {};
-    MODELS.forEach(function (m) {
-      var pts = series(m), vis = pts.filter(function (r) { return r.combined >= lo; });
-      if (!vis.length) return;
-      var col = COLORS[m.key] || INK;
-      vis.forEach(function (r) { boxes.push(dotBox(r)); });
-      boxes = boxes.concat(lineBoxes(pts));  // keep labels off the lines too
-      var s = '<g clip-path="url(#v4clip)">';
-      if (pts.length > 1) s += '<polyline fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (r) { return X(r[xKey]).toFixed(1) + "," + Y(r.combined).toFixed(1); }).join(" ") + '"/>';
-      vis.forEach(function (r) {
-        var cx = X(r[xKey]).toFixed(1), cy = Y(r.combined).toFixed(1);
-        s += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + col + '" stroke="' + BG + '" stroke-width="2"/>' +
-          '<circle class="v4hit" cx="' + cx + '" cy="' + cy + '" r="11" fill="transparent" data-tip="' + esc(tipText(r)) + '"/>';
-      });
-      groups[m.key] = { body: s + "</g>", col: col, label: "" };
-      // The name sits beside the line's costliest level that is on screen before any scrolling.
-      // A line wholly past the cap is named beside its cheapest level instead, out in the scrolled part.
-      var seen = vis.filter(function (r) { return !cap || r[xKey] <= cap; }), far = !seen.length;
-      var end = far ? vis.reduce(function (a, b) { return b[xKey] < a[xKey] ? b : a; }) : seen.reduce(function (a, b) { return b[xKey] > a[xKey] ? b : a; });
-      names.push({ key: m.key, x: X(end[xKey]), y: Y(end.combined), text: m.name, col: col, far: far });
-      effort[m.key] = vis;
-    });
-
-    var beyond = cap ? past(cols, cap) : [];
-    var cues = {};
-    beyond.forEach(function (b) {  // one pointer per model at the right edge of the first view, toward its levels past the cap
-      var cue = b.text + " →", w = cue.length * 11 * 0.62;
-      var at = place(VIEW - 8 - w, Y(b.first.combined), cue, 11, [[0, 18], [0, -10], [0, 30], [0, -22], [0, 42], [0, -34], [0, 54], [0, -46]], "start", boxes, true);
-      cues[b.key] = '<text x="' + at.x.toFixed(1) + '" y="' + at.y.toFixed(1) + '" font-size="11" font-weight="500" fill="' + INK + '"><tspan fill="' + (COLORS[b.key] || INK) + '">●</tspan> ' + esc(cue) + "</text>";
-    });
-
-    // Model names: the nearest free spot, walking out from the line's end; past a short hop a leader line ties the name back to its dot.
-    var nameBoxes = [];
-    names.sort(function (a, b) { return a.y - b.y; }).forEach(function (n) {
-      var w = n.text.length * 13 * 0.62, tries = [];
-      [0, -16, 16, -32, 32, -48, 48, -66, 66, -86, 86, -108, 108, -140, 140, -175, 175, 210, 245].forEach(function (dy) { tries.push([12, dy + 4], [-w - 12, dy + 4]); });
-      [40, 72, 110, 150].forEach(function (dx) { [-24, 24, -48, 48, -72, 72].forEach(function (dy) { tries.push([dx, dy + 4], [-w - dx, dy + 4]); }); });
-      edge = n.far ? PW : cap ? VIEW - 4 : PW;
-      var at = place(n.x, n.y, n.text, 13, tries, "start", boxes, true);
-      var s = "";
-      if (at.box && (Math.abs(at.y - 4 - n.y) > 10 || at.x - n.x > 14 || n.x - (at.x + w) > 14)) {
-        var bx = Math.max(at.box.x, Math.min(n.x, at.box.x + at.box.w)), by = Math.max(at.box.y, Math.min(n.y, at.box.y + at.box.h));
-        var d = Math.hypot(bx - n.x, by - n.y) || 1, sx = n.x + (bx - n.x) * 7 / d, sy = n.y + (by - n.y) * 7 / d;
-        s += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + n.col + '" stroke-width="1" stroke-opacity="0.7"/>';
-      }
-      s += '<text x="' + at.x.toFixed(1) + '" y="' + at.y.toFixed(1) + '" font-size="13" font-weight="600" fill="' + INK + '" paint-order="stroke" stroke="' + BG + '" stroke-width="3">' + esc(n.text) + "</text>";
-      groups[n.key].label = s + (cues[n.key] || "");
-      if (at.box) nameBoxes.push(at.box);
-    });
-    edge = cap ? VIEW - 4 : PW;
-
-    // Effort labels. With nothing picked out, a level is labelled only where its label fits clear of everything else.
-    // Picking a model out shows every one of its labels, kept clear of every dot and of the other models' picked-out labels,
-    // so any mix of picked-out lines reads cleanly; a label pushed out past its dot gets a short leader.
-    var ETRY = [[0, -10], [0, 19], [12, -9], [-12, -9], [12, 17], [-12, 17], [20, 4], [-20, 4], [0, -22], [0, 31]];
-    var FAR = ETRY.concat([[28, -20], [-28, -20], [28, 28], [-28, 28], [0, -36], [0, 45], [36, 4], [-36, 4], [40, -34], [-40, -34], [40, 42], [-40, 42], [0, -50], [0, 59]]);
-    var auto = "", lit = {}, taken = cols.map(dotBox).concat(nameBoxes);
-    MODELS.forEach(function (m) {
-      if (!effort[m.key]) return;
-      var col = COLORS[m.key] || INK;
-      effort[m.key].slice().sort(function (a, b) { return a[xKey] - b[xKey]; }).forEach(function (r) {
-        var at = place(X(r[xKey]), Y(r.combined), SHORT_EFFORT[r.effort], 10, ETRY, "middle", boxes, false);
-        if (at) auto += '<text data-m="' + m.key + '" x="' + at.x.toFixed(1) + '" y="' + at.y.toFixed(1) + '" text-anchor="middle" font-size="10" fill="' + SOFT + '">' + SHORT_EFFORT[r.effort] + "</text>";
-      });
-      var mine = taken.concat(lineBoxes(series(m))), s = "";
-      effort[m.key].slice().sort(function (a, b) { return b.combined - a.combined; }).forEach(function (r) {  // top first, so a higher dot takes the spot above
-        var x = X(r[xKey]), y = Y(r.combined), at = place(x, y, SHORT_EFFORT[r.effort], 11, FAR, "middle", mine, true);
-        if (at.box) {
-          taken.push(at.box);
-          if (Math.abs(at.x - x) > 14 || at.y - y > 32 || at.y - y < -24) {
-            var bx = Math.max(at.box.x, Math.min(x, at.box.x + at.box.w)), by = Math.max(at.box.y, Math.min(y, at.box.y + at.box.h)), d = Math.hypot(bx - x, by - y) || 1;
-            s += '<line x1="' + (x + (bx - x) * 7 / d).toFixed(1) + '" y1="' + (y + (by - y) * 7 / d).toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
-          }
-        }
-        s += '<text x="' + at.x.toFixed(1) + '" y="' + at.y.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="' + INK + '" paint-order="stroke" stroke="' + BG + '" stroke-width="3">' + SHORT_EFFORT[r.effort] + "</text>";
-      });
-      lit[m.key] = s;
-    });
-
-    MODELS.forEach(function (m) {
-      var gr = groups[m.key];
-      if (gr) g += '<g class="v4m" data-m="' + m.key + '">' + gr.body + gr.label + '<g class="v4eff">' + lit[m.key] + "</g></g>";
-    });
-    g += '<g class="v4auto">' + auto + "</g>";
-
-    var label = "VulcanBench Frontier v4 score against " + ax.label.toLowerCase() + ", $0 on the left, one line per model across its effort levels";
-    return {
-      beyond: beyond, stretched: split !== null,
-      html: '<div class="v4frame">' +
-        '<svg class="v4yaxis" viewBox="0 0 ' + L + " " + H + '" style="width:' + (100 * L / W).toFixed(3) + '%" aria-hidden="true" font-family="IBM Plex Mono, SF Mono, monospace">' + yaxis + "</svg>" +
-        '<div class="v4scroll" style="width:' + (100 * VIEW / W).toFixed(3) + '%"' + (cap ? ' tabindex="0" role="region" aria-label="Chart, scrolls sideways past ' + ax.fmt(cap) + '"' : "") + ">" +
-        '<svg class="v4plot" viewBox="0 0 ' + PW + " " + H + '" style="width:' + (100 * PW / VIEW).toFixed(3) + '%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '" font-family="IBM Plex Mono, SF Mono, monospace">' + g + "</svg></div></div>"
     };
+    const point = r => `<circle class="v4point${edge.includes(r) ? " efficient" : ""}" cx="${x(r[xKey])}" cy="${y(r.combined)}" r="${edge.includes(r) ? 5.4 : 4.3}" data-row="${COLS.indexOf(r)}"/>`;
+    for (const m of MODELS) {
+      const series = rows.filter(r => r.key === m.key).sort((a,b) => EFFORTS.indexOf(a.effort)-EFFORTS.indexOf(b.effort));
+      if (!series.length) continue;
+      svg += `<g class="v4m" data-m="${m.key}" style="--model:${COLORS[m.key]}">
+        <polyline points="${series.map(xy).join(" ")}"/>${series.map(point).join("")}
+        <g class="v4eff">${labels(series, r => SHORT_EFFORT[r.effort], [])}</g></g>`;
+    }
+    const ends = edge.filter((r,i) => !edge.slice(i+1).some(q => q.key === r.key)).reverse();
+    const markers = edge.map(r => `<circle cx="${x(r[xKey])}" cy="${y(r.combined)}" r="5.4" fill="var(--orange)" stroke="white" stroke-width="1.5"/>`).join("");
+    svg += `<g class="v4auto">${markers}${labels(ends, r => r.model, boxes)}</g>`;
+    wrap.innerHTML = `<svg class="v4plot" viewBox="0 0 ${width} ${height}" role="group" tabindex="0"
+      aria-label="Score by ${esc(axis.label)}. Use the arrow keys to inspect points and Enter to select a model.">${svg}</svg>
+      <div class="v4tip" role="status" hidden></div>`;
+    focus();
   }
 
   function tipText(r) {
@@ -244,82 +138,161 @@
   }
 
   function legend() {
-    var on = plotted(), gone = hidden().map(function (m) { return m.key; }), any = Object.keys(pinned).length;
-    return '<div class="v4legend" role="group" aria-label="Pick out a model">' + MODELS.map(function (m) {
-      var off = !on.some(function (r) { return r.key === m.key; }) || gone.indexOf(m.key) >= 0;
-      return '<button type="button" class="v4key' + (pinned[m.key] ? " on" : "") + '" data-m="' + m.key + '" aria-pressed="' + (pinned[m.key] ? "true" : "false") + '"' + (off ? " disabled" : "") + '><span class="v4dot" style="background:' + (COLORS[m.key] || "#0b0b0b") + '"></span>' + esc(m.name) + "</button>";
-    }).join("") + (any ? '<button type="button" class="v4key v4clear" data-clear="1">Show all</button>' : "") + "</div>";
+    const rows = shown();
+    const models = MODELS.map(m => ({ ...m, score: Math.max(...rows.filter(r => r.key === m.key).map(r => r.combined)) }));
+    return models.sort((a,b) => b.score - a.score).map(m => {
+      const off = !Number.isFinite(m.score);
+      return `<button type="button" class="v4key" data-m="${m.key}" style="--model:${COLORS[m.key]}" aria-pressed="false" ${off ? "disabled" : ""}>
+        <span>${esc(m.name)}</span><b>${off ? "N/A" : m.score.toFixed(2)}</b></button>`;
+    }).join("");
   }
 
   function focus() {
-    // Fade every line but the picked-out ones (and the one under the pointer), bring those to the front and show their effort labels.
-    var svg = app.querySelector(".v4plot");
-    if (!svg) return;
-    var keys = Object.keys(pinned);
-    if (hoverKey && keys.indexOf(hoverKey) < 0) keys.push(hoverKey);
-    svg.classList.toggle("focus", keys.length > 0);
-    Array.prototype.forEach.call(svg.querySelectorAll(".v4m"), function (el) {
-      var lit = keys.indexOf(el.getAttribute("data-m")) >= 0, was = el.classList.contains("on");
-      el.classList.toggle("on", lit);
-      if (lit && !was) el.parentNode.insertBefore(el, svg.querySelector(".v4auto"));
+    const svg = app.querySelector(".v4plot");
+    const active = new Set(Object.keys(pinned));
+    if (hoverKey) active.add(hoverKey);
+    svg.classList.toggle("focus", active.size > 0);
+    svg.querySelectorAll(".v4m").forEach(group => {
+      const on = active.has(group.dataset.m);
+      group.classList.toggle("on", on);
+      if (on) svg.insertBefore(group, svg.querySelector(".v4auto"));
     });
+    app.querySelectorAll(".v4key").forEach(key => {
+      key.classList.toggle("on", active.has(key.dataset.m));
+      key.setAttribute("aria-pressed", String(!!pinned[key.dataset.m]));
+    });
+    app.querySelector(".v4clear").disabled = !Object.keys(pinned).length;
   }
 
   function render() {
-    var tabs = [["usd", "Cost"], ["output_tokens_median", "Tokens"], ["minutes", "Minutes"]].map(function (t) {
-      return '<button type="button" role="tab" class="' + (xKey === t[0] ? "active" : "") + '" aria-selected="' + (xKey === t[0] ? "true" : "false") + '" data-x="' + t[0] + '">' + t[1] + "</button>";
-    }).join("");
-    var zooms = [["all", "All scores"], ["top", ZOOM_MIN + " and up"]].map(function (t) {
-      return '<button type="button" class="' + (zoom === t[0] ? "active" : "") + '" aria-pressed="' + (zoom === t[0] ? "true" : "false") + '" data-zoom="' + t[0] + '">' + t[1] + "</button>";
-    }).join("");
-    var c = chart(), gone = hidden();
-    app.innerHTML = '<div class="v4controls"><div class="v4group"><span class="v4label">X axis</span><div class="lb-toggle chart-toggle on v4modes" role="tablist" aria-label="Chart x axis">' + tabs + "</div></div>" +
-      '<div class="v4group"><span class="v4label">Y axis</span><div class="lb-toggle chart-toggle on v4modes" role="group" aria-label="Chart y axis range">' + zooms + "</div></div></div>" +
-      '<figure class="v4card v4chart">' + legend() + '<div class="v4plotwrap">' + c.html + '<div class="v4tip" hidden></div></div><figcaption><span>Shaded: a score of ' + ZOOM_MIN + ' or more for less than the median ' + QUAD[xKey] + '. Hover a dot for its figures; pick a model in the key to label its effort levels.' +
-      (c.stretched ? " The y axis is stretched above " + ZOOM_MIN + ", where most levels sit; the mark on the axis shows where the scale changes." : "") +
-      (c.beyond.length ? " Scroll the chart right for levels above " + AXES.usd.fmt(CAP) + " per task." : "") +
-      (gone.length ? " " + names(gone) + (gone.length > 1 ? " have" : " has") + " no level at " + ZOOM_MIN + " or above." : "") +
-      sitsOut() + "</span></figcaption></figure>";
-    focus();
+    const rows = shown(), gone = hidden();
+    const budget = { usd: "cost", minutes: "time", output_tokens_median: "token" }[xKey];
+    hoverKey = null;
+    for (const key of Object.keys(pinned)) if (!rows.some(r => r.key === key)) delete pinned[key];
+    const modes = (key, label, choices, active) => `<div class="v4modes" role="group" aria-label="${label}">${choices.map(([k,name]) =>
+      `<button type="button" class="${active === k ? "active" : ""}" aria-pressed="${active === k}" data-${key}="${k}">${name}</button>`).join("")}</div>`;
+    app.innerHTML = `<figure class="v4chart">
+      <div class="v4controls">
+        <h2>Pareto frontier</h2>
+        ${modes("x", "Compare score against", Object.entries(VIEW), xKey)}
+        ${modes("zoom", "Score range", [["all","All scores"],["top","80 and up"]], zoom)}
+      </div>
+      <div class="v4frame">
+        <div class="v4canvas">
+          <div class="v4guide"><strong>Score</strong><span>Frontier</span><span>Other results</span></div>
+          <div class="v4plotwrap"></div>
+          <div class="v4axis">${AXES[xKey].label} · Log scale</div>
+        </div>
+        <div class="v4side">
+          <div class="v4head">Models (${MODELS.length}) <button type="button" class="v4clear" disabled>Clear</button><span>Best score</span></div>
+          <div class="v4legend" role="group" aria-label="Highlight models">${legend()}</div>
+        </div>
+      </div>
+      <figcaption>
+        <b>Each dot represents one model and effort level.</b> Orange marks the best scores for a given ${budget} budget. Select models to compare effort levels.
+        <details><summary>Scale and data coverage</summary>
+          <p>Shading marks scores of 80 or higher below the median ${QUAD[xKey]}. Horizontal spacing is logarithmic.${zoom === "all" ? " The score scale expands above 80 to separate close results." : ""}
+          ${gone.length ? esc(names(gone)) + (gone.length > 1 ? " have" : " has") + " no level at 80 or above." : ""}
+          ${esc(sitsOut())}</p>
+        </details>
+      </figcaption>
+    </figure>`;
+    chart();
     try { localStorage.setItem("vb_v4_axis", xKey); localStorage.setItem("vb_v4_zoom", zoom); } catch (e) {}
   }
 
-  function tip(el, e) {
-    var box = app.querySelector(".v4tip"), wrap = app.querySelector(".v4plotwrap");
-    if (!box || !wrap) return;
-    if (!el) { box.hidden = true; return; }
-    var parts = el.getAttribute("data-tip").split("|"), a = wrap.getBoundingClientRect(), d = el.getBoundingClientRect();
-    box.innerHTML = "<b>" + esc(parts[0]) + "</b>" + parts.slice(1).map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("");
-    box.hidden = false;
-    var x = d.left + d.width / 2 - a.left, y = d.top - a.top;
-    box.style.left = Math.max(0, Math.min(x - box.offsetWidth / 2, a.width - box.offsetWidth)) + "px";
-    box.style.top = (y - box.offsetHeight - 4 < 0 ? y + d.height + 4 : y - box.offsetHeight - 4) + "px";
+  let current = null;
+  function inspect(point) {
+    if (current) current.classList.remove("inspected");
+    current = point;
+    const box = app.querySelector(".v4tip");
+    box.hidden = !point;
+    if (!point) return;
+    const r = COLS[point.dataset.row];
+    point.classList.add("inspected");
+    box.innerHTML = tipText(r).split("|").map((v,i) => i ? "<span>" + esc(v) + "</span>" : "<b>" + esc(v) + "</b>").join("");
+    const a = box.parentElement.getBoundingClientRect(), d = point.getBoundingClientRect();
+    const x = d.left - a.left + d.width/2, y = d.top - a.top + d.height/2;
+    box.style.left = Math.max(0, Math.min(x - box.offsetWidth/2, a.width - box.offsetWidth)) + "px";
+    box.style.top = (y > box.offsetHeight+10 ? y-box.offsetHeight-10 : y+10) + "px";
   }
 
-  app.addEventListener("click", function (e) {
-    var el = e.target.closest ? e.target.closest("button[data-x], button[data-zoom], button[data-m], button[data-clear]") : null;
-    if (!el) {
-      var line = e.target.closest ? e.target.closest(".v4m") : null;  // tapping a line picks it out too
-      if (!line) return;
-      el = { getAttribute: function (k) { return k === "data-m" ? line.getAttribute("data-m") : null; } };
-    }
-    if (el.getAttribute("data-x")) xKey = el.getAttribute("data-x");
-    else if (el.getAttribute("data-zoom")) zoom = el.getAttribute("data-zoom");
-    else if (el.getAttribute("data-clear")) pinned = {};
-    else { var k = el.getAttribute("data-m"); if (pinned[k]) delete pinned[k]; else pinned[k] = true; hoverKey = null; }
-    render();
-  });
-  app.addEventListener("mouseover", function (e) {
-    var key = e.target.closest ? e.target.closest("button[data-m], .v4m") : null, hit = e.target.closest ? e.target.closest(".v4hit") : null;
-    var k = key ? key.getAttribute("data-m") : null;
-    if (k !== hoverKey) { hoverKey = k; focus(); }
-    tip(hit, e);
-  });
-  app.addEventListener("mouseleave", function () { hoverKey = null; focus(); tip(null); });
-  app.addEventListener("focusin", function (e) {
-    var key = e.target.closest ? e.target.closest("button[data-m]") : null;
-    hoverKey = key ? key.getAttribute("data-m") : null;
+  function highlight(key) {
+    if (hoverKey !== key) { hoverKey = key; focus(); }
+  }
+
+  function toggle(key) {
+    if (pinned[key]) delete pinned[key];
+    else pinned[key] = true;
+    hoverKey = null;
     focus();
+  }
+
+  // Match the closest measured point even when two hit areas overlap.
+  function nearest(e) {
+    const svg = e.target.closest(".v4plot");
+    if (!svg) return null;
+    const rect = svg.getBoundingClientRect();
+    let hit = null, distance = e.pointerType === "touch" ? 20 : 12;
+    for (const dot of svg.querySelectorAll(".v4point")) {
+      const d = Math.hypot(e.clientX-rect.left-dot.cx.baseVal.value, e.clientY-rect.top-dot.cy.baseVal.value);
+      if (d < distance) { distance = d; hit = dot; }
+    }
+    return hit;
+  }
+  app.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) {
+      const point = nearest(e);
+      if (point) toggle(COLS[point.dataset.row].key);
+      else highlight(null);
+      inspect(point);
+      return;
+    }
+    inspect(null);
+    const {x, zoom: range, m} = button.dataset;
+    if (x || range) {
+      if (x) xKey = x;
+      if (range) zoom = range;
+      render();
+      app.querySelector(x ? "[data-x].active" : "[data-zoom].active").focus({preventScroll:true});
+    } else if (m) toggle(m);
+    else { pinned = {}; hoverKey = null; focus(); }
+  });
+  app.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const key = e.target.closest(".v4key:enabled");
+    const point = nearest(e);
+    highlight(key ? key.dataset.m : point ? COLS[point.dataset.row].key : null);
+    if (point !== current) inspect(point);
+  });
+  app.addEventListener("pointerleave", e => {
+    if (e.pointerType !== "touch") { highlight(null); inspect(null); }
+  });
+  app.addEventListener("focusin", e => {
+    if (e.target.matches(".v4key")) highlight(e.target.dataset.m);
+  });
+  app.addEventListener("focusout", () => { highlight(null); inspect(null); });
+  app.addEventListener("keydown", e => {
+    if (!e.target.matches(".v4plot")) return;
+    if (e.key === "Escape") { inspect(null); highlight(null); return; }
+    if (e.key === "Enter" && current) { toggle(COLS[current.dataset.row].key); return; }
+    if (!e.key.startsWith("Arrow")) return;
+    e.preventDefault();
+    const dots = Array.from(e.target.querySelectorAll(".v4point")).sort((a,b) =>
+      COLS[a.dataset.row][xKey] - COLS[b.dataset.row][xKey]);
+    const i = dots.indexOf(current), step = ["ArrowLeft","ArrowUp"].includes(e.key) ? -1 : 1;
+    const next = dots[i < 0 ? 0 : (i + step + dots.length) % dots.length];
+    highlight(COLS[next.dataset.row].key);
+    inspect(next);
   });
   render();
+  let lastWidth = app.clientWidth;
+  new ResizeObserver(() => {
+    if (app.clientWidth !== lastWidth) {
+      lastWidth = app.clientWidth;
+      inspect(null);
+      chart();
+    }
+  }).observe(app);
 })();

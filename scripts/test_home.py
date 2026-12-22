@@ -53,6 +53,16 @@ class HomeTests(unittest.TestCase):
         ])
         self.assertIn("replay.html", self.page)
 
+    def test_trace_review_follows_the_local_suite(self):
+        self.assertIn('href="#trace">Review your traces', self.page)
+        guide = self.page.split('id="trace">', 1)[1].split('<details class="published-traces">', 1)[0]
+        self.assertIn('vulcanbench replay &lt;run-id&gt;', guide)
+        self.assertIn('trace.jsonl', guide)
+        for tab, filename in (("replay", "replay.html"), ("patch", "final.patch"), ("score", "summary.json")):
+            self.assertIn(f'aria-controls="run-{tab}"', guide)
+            panel = guide.split(f'id="run-{tab}"', 1)[1].split("</div>", 1)[0]
+            self.assertRegex(panel, r"runs/fix-slug-[a-f0-9]+/" + re.escape(filename))
+
     def test_homepage_links_and_anchors(self):
         for href in re.findall(r'(?:src|href)="([^"]+)"', self.page):
             link = urlsplit(href)
