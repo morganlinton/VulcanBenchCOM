@@ -241,7 +241,7 @@ class Gemini4NeonPageTests(unittest.TestCase):
             self.assertTrue((ROOT / "models" / link.split("#")[0].split("?")[0]).resolve().is_file(), link)
         self.assertIn(f'<link rel="canonical" href="{URL}">', self.page_html)
         self.assertIn("intent/post?text=Gemini%204%20Neon%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4", self.page_html)
-        self.assertEqual(self.page_html.count('<script src="/share.js?v=5" defer></script>'), 1)
+        self.assertEqual(self.page_html.count('<script src="/share.js?v=6" defer></script>'), 1)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)
         self.assertNotIn("analysis.html", self.page_html)
@@ -374,7 +374,7 @@ class Gemini4NeonSiteTests(unittest.TestCase):
         leaderboard = (ROOT / "leaderboard.html").read_text()
         self.assertIn('<a href="benchmarks/swe-v4-gemini4-neon-v332.html">Gemini 4 Neon</a>', leaderboard)
         self.assertEqual(len(re.findall(r'"key":"neon","effort":"[a-z-]+"', leaderboard)), 4)
-        self.assertIn('"neon":"#C58BFF"', leaderboard.replace(" ", ""))
+        self.assertIn('"neon":"#9043C7"', leaderboard.replace(" ", ""))
         index = (ROOT / "benchmarks.html").read_text()
         self.assertLess(index.index("swe-v4-gemini4-neon-v332.html"), index.index("swe-v4-gpt62-sol-v331.html"))
 

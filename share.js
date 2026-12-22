@@ -2,16 +2,16 @@
 (function () {
   "use strict";
 
-  var PAPER   = "#070809";
-  var INK     = "#eceff2";
-  var SOFT    = "#b9c0c8";
-  var FAINT   = "#949ba4";
-  var EMBER   = "#4d9bee";
+  var PAPER   = "#ffffff";
+  var INK     = "#161615";
+  var SOFT    = "#4b4c4e";
+  var FAINT   = "#67696b";
+  var EMBER   = "#bd390e";
   var LINE    = "#59616a";
-  var EVEN_BG = "#121519";
+  var EVEN_BG = "#f6f6f5";
 
-  var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
-  var TEXT    = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
+  var DISPLAY = '"Inter", "Avenir Next", sans-serif';
+  var TEXT    = '"Inter", "Helvetica Neue", Arial, sans-serif';
 
   var DPR    = 2;
   var PAD    = 48;

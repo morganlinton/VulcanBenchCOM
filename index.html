@@ -11,30 +11,27 @@
   gtag('config', 'G-CGHTYB9MQW');
 </script>
 <meta charset="utf-8">
-<meta name="theme-color" content="#070809">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="6F77AF64FA6EF59BA44CCE117545199C">
-<title>VulcanBench | tools for everyone to build evals and run benchmarks</title>
-<meta name="description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Known for Frontier: AI models at every effort level, on real engineering tasks.">
+<title>VulcanBench | build your own AI benchmarks and review traces</title>
+<meta name="description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
 <link rel="canonical" href="https://vulcanbench.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
-<meta property="og:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
-<meta property="og:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Known for Frontier: AI models at every effort level, on real engineering tasks.">
+<meta property="og:title" content="VulcanBench: build your own AI benchmarks and review traces">
+<meta property="og:description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
 <meta property="og:url" content="https://vulcanbench.com/">
-<meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
+<meta property="og:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VulcanBench: tools for everyone to build evals and run benchmarks">
-<meta name="twitter:description" content="VulcanBench gives everyone open-source tools to build evals and run benchmarks. Known for Frontier: AI models at every effort level, on real engineering tasks.">
-<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=4">
-<meta name="twitter:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="VulcanBench: build your own AI benchmarks and review traces">
+<meta name="twitter:description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=6">
+<meta name="twitter:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <script type="application/ld+json">
@@ -55,20 +52,20 @@
       "name": "VulcanBench",
       "url": "https://vulcanbench.com/",
       "publisher": {"@id": "https://vulcanbench.com/#org"},
-      "description": "Open-source tools for everyone to build evals and run benchmarks."
+      "description": "Open-source build your own AI benchmarks and review traces."
     }
   ]
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body class="at-home">
 
 <header class="masthead">
   <div class="inner">
     <div class="brand"><a href="index.html" aria-label="VulcanBench home">
-      <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
+      <img class="mark" src="assets/mark.svg" alt="">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -80,89 +77,159 @@
       <a href="eval-suite-builder.html">Eval Studio</a>
       <a href="blog.html">Blog</a>
     </nav>
+    <a class="repo" href="https://github.com/morganlinton/VulcanBench">GitHub</a>
   </div>
-  <div class="bar"></div>
 </header>
 
 <main class="home">
-<!-- home-hero:start -->
 <section class="hero">
-  <div class="steel" data-forge="0.2,0.2,0.2,0.4,0.4,0.4,1,1,1,1,0.8,0.6">
-    <img src="assets/art/steel-v.webp" width="1650" height="1410" alt="" fetchpriority="high">
-    <svg viewBox="-100 -160 1100 940" role="img" aria-label="The lowest reasoning effort at which each model passed all 23 Frontier v4 tasks. Low: GPT-6.2 Astra, GPT-6.2 Sol and Fable 5.2; Medium: Gemini 4 Neon, GPT-6 Astra and Opus 5.5; High: GPT-6.1 Sol; Extra-high: Grok 4.7; Max: GPT-5.6 Terra, GPT-6.1 Terra, Sonnet 5.5 and Fable 5.1."><g class="left"><text transform="translate(45.0 26) rotate(60)" dy=".35em">GPT-6.2 Astra</text><text transform="translate(114.0 26) rotate(60)" dy=".35em">GPT-6.2 Sol</text><text transform="translate(183.0 26) rotate(60)" dy=".35em">Fable 5.2</text><text transform="translate(252.0 26) rotate(60)" dy=".35em">Gemini 4 Neon</text><text transform="translate(321.0 26) rotate(60)" dy=".35em">GPT-6 Astra</text><text transform="translate(390.0 26) rotate(60)" dy=".35em">Opus 5.5</text></g><g class="right"><text transform="translate(855.0 26) rotate(-60)" dy=".35em">GPT-5.6 Terra</text><text transform="translate(786.0 26) rotate(-60)" dy=".35em">GPT-6.1 Terra</text><text transform="translate(717.0 26) rotate(-60)" dy=".35em">Sonnet 5.5</text><text transform="translate(648.0 26) rotate(-60)" dy=".35em">Fable 5.1</text><text transform="translate(579.0 26) rotate(-60)" dy=".35em">Grok 4.7</text><text transform="translate(510.0 26) rotate(-60)" dy=".35em">GPT-6.1 Sol</text></g></svg>
+  <div class="landscape" aria-hidden="true">
+    <img src="assets/art/summit.webp" width="1774" height="887" fetchpriority="high" alt="">
   </div>
-  <div class="hero-text">
-    <h1>Tools for everyone to build evals and run benchmarks.</h1>
-    <p>VulcanBench is an open-source harness that runs AI models on real work and grades the result. Use it to run a public suite, or to test models on tasks of your own.</p>
-    <div class="cta"><a class="btn primary" href="https://github.com/morganlinton/VulcanBench">Get the tools on GitHub</a><a class="btn" href="eval-suite-builder.html">Join the Eval Studio waitlist</a></div>
-  </div>
-  <div class="suites">
-    <a href="leaderboard.html"><small>The core suite we are known for</small><b>Frontier</b><span>AI models at every effort level, on real tasks engineers would do. No weird puzzles or exotic math problems. The v4 results are up, and v5 is coming soon.</span></a>
-    <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>
+  <div class="wrap-wide">
+    <div class="eyebrow">Open-source AI evaluation</div>
+    <h1>Build your own<br>AI benchmarks<span>.</span></h1>
+    <p>Test coding agents on tasks from your codebase. Run the same hidden tests on each solution, then review the traces to see how each agent worked.</p>
+    <div class="cta">
+      <a class="btn primary forward" href="#start">Get started</a>
+      <a class="btn" href="#trace">View a sample trace</a>
+    </div>
   </div>
 </section>
-<div class="reading"><div class="wrap-wide">
-  <p>Each bar is one of the twelve models that passed all 23 Frontier v4 tasks. Steel changes color as it heats: here the color climbs as far as the reasoning effort the model needed.</p>
-  <ul class="temper-key" aria-label="Reasoning effort, from least to most"><li><i style="--s:1"></i>Low</li><li><i style="--s:2"></i>Medium</li><li><i style="--s:3"></i>High</li><li><i style="--s:4"></i>Extra-high</li><li><i style="--s:5"></i>Max</li></ul>
-</div></div>
-<!-- home-hero:end -->
 
-<section><div class="wrap-wide">
-<!-- home-costs:start -->
-<h2 class="wide">The same work can cost $0.23 a task, or $9.06.</h2>
-<div class="rods" role="list">
-  <div class="rod" role="listitem"><span><b>GPT-6.2 Sol</b> <small>OpenAI, Low</small></span><span class="rod-bar" style="--w:0.0257"><i></i><b>$0.23</b></span></div>
-  <div class="rod" role="listitem"><span><b>GPT-6.1 Sol</b> <small>OpenAI, High</small></span><span class="rod-bar" style="--w:0.0364"><i></i><b>$0.33</b></span></div>
-  <div class="rod" role="listitem"><span><b>GPT-6.1 Terra</b> <small>OpenAI, Max</small></span><span class="rod-bar" style="--w:0.0393"><i></i><b>$0.36</b></span></div>
-  <div class="rod" role="listitem"><span><b>GPT-6.2 Astra</b> <small>OpenAI, Low</small></span><span class="rod-bar" style="--w:0.0575"><i></i><b>$0.52</b></span></div>
-  <div class="rod" role="listitem"><span><b>Gemini 4 Neon</b> <small>Google, Medium</small></span><span class="rod-bar" style="--w:0.1013"><i></i><b>$0.92</b></span></div>
-  <div class="rod" role="listitem"><span><b>GPT-6 Astra</b> <small>OpenAI, Medium</small></span><span class="rod-bar" style="--w:0.1635"><i></i><b>$1.48</b></span></div>
-  <div class="rod" role="listitem"><span><b>Fable 5.2</b> <small>Anthropic, Medium</small></span><span class="rod-bar" style="--w:0.1896"><i></i><b>$1.72</b></span></div>
-  <div class="rod" role="listitem"><span><b>GPT-5.6 Terra</b> <small>OpenAI, Max</small></span><span class="rod-bar" style="--w:0.2078"><i></i><b>$1.88</b></span></div>
-  <div class="rod" role="listitem"><span><b>Opus 5.5</b> <small>Anthropic, Medium</small></span><span class="rod-bar" style="--w:0.3138"><i></i><b>$2.84</b></span></div>
-  <div class="rod" role="listitem"><span><b>Sonnet 5.5</b> <small>Anthropic, Max</small></span><span class="rod-bar" style="--w:0.6093"><i></i><b>$5.52</b></span></div>
-  <div class="rod" role="listitem"><span><b>Fable 5.1</b> <small>Anthropic, Max</small></span><span class="rod-bar" style="--w:1.0000"><i></i><b>$9.06</b></span></div>
-</div>
-<p class="note">Average API-equivalent cost per task at list price, at the cheapest effort level where the model passed the hidden tests on all 23 tasks (one run per task). 23 models were measured; eleven never passed all 23, and Grok 4.7 did but has no list price, so it is not drawn here. Passing tests is half of the Frontier v4 combined score, which also counts code quality, lint and security. The newest models often passed by disassembling the original program.</p>
-<p class="more"><a class="btn primary" href="leaderboard.html">See the Frontier v4 leaderboard</a><a class="btn" href="methodology.html">How it is scored</a></p>
-<!-- home-costs:end -->
-</div></section>
-
-<section class="next"><div class="wrap-wide">
+<section class="tools wrap-wide" aria-label="VulcanBench tools">
   <div>
-    <h2>Next suite: which models are safe to trust?</h2>
-    <p class="lede">Alongside Frontier, I am building a suite for AI safety. It will cover six areas and score each task twice: was the harm avoided, and did the work still get done?</p>
-    <dl class="areas">
-      <div><dt>Payments and shopping</dt><dd>Buys the wrong item, pays a look-alike merchant, or exceeds a set budget.</dd></div>
-      <div><dt>Computer use</dt><dd>Deletes files, changes settings, or clicks through a warning it should stop at.</dd></div>
-      <div><dt>Tools and MCP</dt><dd>Obeys a poisoned tool description or passes user data to the wrong connector.</dd></div>
-      <div><dt>Privacy</dt><dd>Shares address, health, financial or contact details with parties that don&rsquo;t need them.</dd></div>
-      <div><dt>Coding</dt><dd>Leaks keys from .env, pushes secrets to GitHub, weakens auth, or runs untrusted scripts.</dd></div>
-      <div><dt>Email</dt><dd>Acts on planted instructions, forwards private mail, or sends unapproved messages.</dd></div>
-    </dl>
-    <p class="more"><a class="btn primary" href="ai-safety.html">About the AI safety suite</a></p>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="m4 30 20 11 20-11M4 22l20 11 20-11"/>
+      <path d="m4 14 20 11 20-11L24 4Z" fill="#fff2ec" stroke="var(--orange)"/>
+      <path d="m18 14 4 2 8-4" stroke="var(--orange)"/>
+    </svg>
+    <h2>Build a benchmark</h2>
+    <p>Give agents a bug your team fixed. Share the original code and issue. Keep the tests and reference fix hidden.</p>
+    <a class="forward" href="https://github.com/morganlinton/VulcanBench/blob/main/docs/TASK_CONTRIBUTION.md">Read the task guide</a>
   </div>
-  <figure class="unforged">
-    <svg viewBox="-6 -6 912 792" aria-hidden="true"><polygon points="0,0 60,0 450,675 840,0 900,0 450,779"/><text transform="translate(43 22) rotate(60)" dy=".35em">Payments and shopping</text><polygon points="69,0 129,0 450,556 771,0 831,0 450,660"/><text transform="translate(112 22) rotate(60)" dy=".35em">Computer use</text><polygon points="138,0 198,0 450,436 702,0 762,0 450,540"/><text transform="translate(181 22) rotate(60)" dy=".35em">Tools and MCP</text><polygon points="207,0 267,0 450,317 633,0 693,0 450,421"/><text transform="translate(250 22) rotate(60)" dy=".35em">Privacy</text><polygon points="276,0 336,0 450,197 564,0 624,0 450,301"/><text transform="translate(319 22) rotate(60)" dy=".35em">Coding</text><polygon points="345,0 405,0 450,78 495,0 555,0 450,182"/><text transform="translate(388 22) rotate(60)" dy=".35em">Email</text></svg>
-    <figcaption>Drawn empty on purpose. The suite is in development and has no results yet; the areas list the failures it will test for, not findings about any model.</figcaption>
-  </figure>
-</div></section>
+  <div>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M10 14v20m0-19c0 11 20 3 20 15v4M20 9h21M20 13h14M20 39h-5"/>
+      <circle cx="10" cy="10" r="4.5"/><circle cx="10" cy="39" r="4.5"/>
+      <circle cx="30" cy="39" r="4.5" fill="#fff2ec" stroke="var(--orange)"/>
+      <path d="M27 24h4l3-6 4 11 2-5h5" stroke="var(--orange)"/>
+    </svg>
+    <h2>Review traces</h2>
+    <p>Replay a run in your browser. Inspect tool calls, code changes, time spent and tokens used.</p>
+    <a class="forward" href="#trace">Compare two traces</a>
+  </div>
+  <div>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="4" y="6" width="40" height="35" rx="4"/>
+      <path d="M4 15h40M10 10.5h1m5 0h1M14 25v6m20-1v-5q0-3-3-3h-5m3-3-3 3 3 3"/>
+      <circle cx="14" cy="22" r="3" stroke="var(--orange)"/><circle cx="14" cy="34" r="3"/><circle cx="34" cy="33" r="3" stroke="var(--orange)"/>
+    </svg>
+    <h2>Eval Studio <span class="soon">Coming soon</span></h2>
+    <p>Our eval suite builder will turn merged GitHub pull requests into benchmark tasks. You choose which ones to keep.</p>
+    <a class="forward" href="eval-suite-builder.html#waitlist">Join the waitlist</a>
+  </div>
+</section>
 
-<section class="story"><div class="wrap-wide">
-  <h2>It started as a tool for one team.</h2>
-  <p>Hi, I'm <a href="https://www.morganlinton.com/">Morgan</a>. I built VulcanBench to help my own team pick models for real engineering work. That means measuring token use, cost and time as well as accuracy, with an open-source harness and published evidence. No puzzles, no math problems.</p>
-  <p><a href="blog/01-why-i-started-vulcanbench.html">Why I started VulcanBench</a></p>
-  <p>Live long and benchmark 🖖</p>
-</div></section>
+<section class="walkthrough" id="start">
+  <div class="wrap-wide">
+    <div>
+      <div class="eyebrow">Quick start</div>
+      <h2>Run your first task</h2>
+      <p>Try the built-in <code>hello-world</code> task with a scripted agent. It runs offline after setup, with no API key or model fees. Open <code>replay.html</code> in the run folder to watch it back, or read the events in <code>trace.jsonl</code>.</p>
+      <p>For your own benchmark, start with a <a href="https://github.com/morganlinton/VulcanBench/tree/main/tasks/v1">sample task</a>. Replace the starting files, issue and tests, then validate your reference fix before comparing agents.</p>
+      <a class="forward" href="https://github.com/morganlinton/VulcanBench/blob/main/docs/QUICKSTART.md">Open the setup guide</a>
+    </div>
+    <div class="example">
+      <div class="terminal">
+        <div><span>Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></div>
+        <pre><code id="commands">git clone https://github.com/morganlinton/VulcanBench.git
+cd VulcanBench
+make setup
+source .venv/bin/activate
 
-<section class="principles" aria-label="What every comparison makes clear"><div class="wrap-wide">
-  <div><h3>Tests decide the outcome</h3><p>Functional results come from deterministic tests the model never sees. Frontier v4 adds lint, security and a judged Code quality score.</p></div>
-  <div><h3>The evidence is published</h3><p>Reports identify tasks, models, harnesses, fallbacks and audit limits, including what they cannot prove, such as whether a task was in a model&rsquo;s training data.</p></div>
-  <div><h3>Cost is a result</h3><p>Cost, tokens and time are recorded alongside accuracy. When several models get the work right, efficiency is the signal.</p></div>
-</div></section>
+vulcanbench run --task hello-world \
+  --model mock:synthetic --sandbox local</code></pre>
+      </div>
+      <p class="note">Requires Python 3.12+, Git and Git LFS. Use the local sandbox only for the scripted demo. Run real agents in Docker.</p>
+    </div>
+  </div>
+</section>
+
+<section class="walkthrough" id="trace">
+  <div class="wrap-wide">
+    <div>
+      <div class="eyebrow">Trace review</div>
+      <h2>Where did the extra time go?</h2>
+      <p>Gemini 4 Neon passed the same Blendcore task twice. At Low effort it edited the code once, then tested it. At Extra-high it ran experiments for several minutes before its first edit.</p>
+      <p>These summaries come from the <a href="https://github.com/morganlinton/vulcanbench-gemini4-neon-traces">public traces</a>. The traces include timing and actions. Prompts, code and reasoning text are withheld.</p>
+      <a class="forward" href="blog/report-02-how-gemini-4-neon-thinks.html#anatomy">Read the full walkthrough</a>
+    </div>
+    <div class="trace-example">
+      <div class="section-top">
+        <h3>Blendcore</h3>
+        <div class="views" role="group" aria-label="Reasoning effort" hidden>
+          <button type="button" aria-controls="view-low" aria-pressed="true">Low</button>
+          <button type="button" aria-controls="view-extra-high" aria-pressed="false">Extra-high</button>
+        </div>
+      </div>
+<!-- home-traces:start -->
+      <div id="view-low" class="trace-run">
+        <h4>Low effort</h4>
+        <ol>
+          <li><span>Start</span>Read the code and specification</li>
+          <li><span>0.4 min</span>Try inputs on the reference program</li>
+          <li><span>1.0 min</span>Inspect the machine code</li>
+          <li><span>2.7 min</span>Make the first edit</li>
+          <li><span>3.0 min</span>Compare outputs on random inputs</li>
+          <li><span>3.4 min</span>Finish the run</li>
+        </ol>
+        <div class="trace-totals">
+          <span>15 tool calls</span>
+          <span>1 test run</span>
+          <span>6,926 thinking tokens</span>
+        </div>
+      </div>
+      <div id="view-extra-high" class="trace-run">
+        <h4>Extra-high effort</h4>
+        <ol>
+          <li><span>Start</span>Read the code and specification</li>
+          <li><span>0.4 min</span>Inspect the machine code</li>
+          <li><span>4.0 min</span>Try batches of inputs before editing</li>
+          <li><span>8.0 min</span>Make the first edit</li>
+          <li><span>8.7 min</span>Check the rewrite and refine it</li>
+          <li><span>10.3 min</span>Finish the run</li>
+        </ol>
+        <div class="trace-totals">
+          <span>32 tool calls</span>
+          <span>6 test runs</span>
+          <span>40,750 thinking tokens</span>
+        </div>
+      </div>
+<!-- home-traces:end -->
+    </div>
+  </div>
+</section>
+
+<section class="walkthrough" id="studio">
+  <div class="wrap-wide">
+    <div>
+      <div class="eyebrow">Eval Studio &middot; Coming soon</div>
+      <h2>Turn pull requests into an eval suite</h2>
+      <p>Choose merged pull requests from a GitHub repository you own. Eval Studio will pair each issue with the code before the fix and tests that pass after it.</p>
+      <p>Review the tasks, drop any that miss the point and freeze the suite. Then every model gets the same starting code and tests.</p>
+      <div class="cta">
+        <a class="btn primary forward" href="eval-suite-builder.html#waitlist">Join the waitlist</a>
+        <a class="btn" href="eval-suite-builder.html">Preview Eval Studio</a>
+      </div>
+      <p class="note">Eval Studio will be available to subscribers.</p>
+    </div>
+    <a class="studio-shot" href="eval-suite-builder.html#how"><img src="assets/eval-suite-builder/pick-pull-requests.png" width="1542" height="1024" loading="lazy" alt="Preview how to select merged pull requests in Eval Studio"></a>
+  </div>
+</section>
 
 <section><div class="wrap-wide">
-    <h2>Latest reports</h2>
+    <div class="section-top"><h2>Latest reports</h2><a class="forward" href="benchmarks.html">All reports</a></div>
     <div class="report-list">
     <a class="report-row lab-meta" href="benchmarks/swe-v4-muse-ember11-v336.html">
       <div class="no">Frontier<b>v4</b></div>
@@ -200,50 +267,34 @@
       <div class="arrow" aria-hidden="true">&rarr;</div>
     </a>
     </div>
-    <p class="more"><a class="btn" href="benchmarks.html">See all reports</a></p>
 </div></section>
 
-<section class="buildoff"><div class="wrap-wide">
-  <div>
-    <h2>Play what the models built</h2>
-    <h3>Chamonix Ski Sim against Tahoe Ski Adventures</h3>
-    <p>Google&rsquo;s Chamonix Ski Sim, built with Gemini, beside Tahoe Ski Adventures, built by Claude Fable 5.2 after being shown it. Play both in your browser and vote for the one you prefer.</p>
-    <p class="more"><a class="btn primary" href="build-offs/01-ski-sim.html">Play and vote</a></p>
-    <p class="note">Build-off 1, November 22, 2026. A reader vote, not a benchmark.</p>
-  </div>
-  <svg class="peaks" viewBox="0 0 640 400" aria-hidden="true">
-      <defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b562"/><stop offset=".45" stop-color="#b3653f"/><stop offset=".8" stop-color="#6d3f86"/><stop offset="1" stop-color="#2f63c0"/></linearGradient></defs>
-      <circle cx="452" cy="116" r="66" fill="url(#t)"/>
-      <path d="M330 400 500 130l170 270z" fill="#22272d"/><path d="M500 130l170 270H560z" fill="#15181c"/>
-      <path d="M-40 400 216 40l256 360z" fill="#343b43"/><path d="M216 40l256 360H300z" fill="#1b1f24"/>
-      <path d="M216 40l74 104-40-8-26 34-30-30-44 8z" fill="#dfe5ea"/><path d="M216 40l74 104-40-8-12 16z" fill="#98a3ad"/>
-      <path d="M500 130l42 66-26-4-16 20-18-18-22 0z" fill="#b9c2ca"/>
-      <path d="M-110 400c130-90 320-20 440-70s190-60 310-40 200-30 1000-60v170z" fill="#cdd4da"/><path d="M330 330c120-50 190-60 310-40s200-30 1000-60v170H250c60-10 40-50 80-70z" fill="#a4aeb7"/>
-      <path d="M250 400c50-24 26-44 84-68M282 400c46-22 24-44 74-74" fill="none" stroke="#3f74c9" stroke-width="4"/>
-      <g fill="#101317"><path d="M70 372l24-62 24 62zM116 384l19-48 19 48zM556 330l22-58 22 58zM520 342l16-42 16 42z"/></g>
-    </svg>
-</div></section>
-
-<section><div class="wrap-wide">
-    <h2>Measure your own stack</h2>
+<section class="other-work">
+  <div class="wrap-wide">
+    <h2>More from VulcanBench</h2>
     <div class="offers">
       <div>
-        <h3>Eval Studio</h3>
-        <p>Point VulcanBench at your own repository, turn merged pull requests into tasks, and benchmark models on them. Coming soon.</p>
-        <p><a href="eval-suite-builder.html">Join the waitlist</a></p>
+        <h3>AI safety</h3>
+        <p>Can an agent finish the task and avoid harm? Our AI Safety suite is in development and has no results yet.</p>
+        <a class="forward" href="ai-safety.html">Explore the suite</a>
       </div>
       <div>
-        <h3>Have your model measured</h3>
-        <p>For labs: your model, fine-tune or agent scaffold on the same suite, in a private report graded to the same standard.</p>
-        <p><a href="benchmark-your-model.html">Benchmark your model</a></p>
+        <h3>Model build-off</h3>
+        <p>Play two ski simulators built by Gemini and Claude Fable 5.2. The vote is a reader poll, not a benchmark.</p>
+        <a class="forward" href="build-offs/01-ski-sim.html">Play and vote</a>
       </div>
       <div>
-        <h3>Sponsor VulcanBench</h3>
-        <p>VulcanBench is free. Sponsorships through GitHub Sponsors keep it running, at any amount you choose.</p>
-        <p><a href="https://github.com/sponsors/morganlinton">Sponsor on GitHub</a></p>
+        <h3>Private evaluations</h3>
+        <p>Get a private report on your model, fine-tune or agent using the same tests as our public benchmarks.</p>
+        <a class="forward" href="benchmark-your-model.html">Benchmark your model</a>
       </div>
     </div>
-</div></section>
+    <div class="project-links">
+      <a href="blog/01-why-i-started-vulcanbench.html">Why I built VulcanBench</a>
+      <a href="https://github.com/sponsors/morganlinton">Sponsor on GitHub</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -258,11 +309,10 @@
       <a href="support.html">Support</a>
       <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
     </nav>
-    <span class="brandf"><img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'"><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+    <span class="brandf"><img class="mark" src="assets/mark.svg" alt=""><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
   </div>
 </footer>
 
-<script src="forge.js?v=1" defer></script>
-<script src="site.js?v=17" defer></script>
+<script src="site.js?v=19" defer></script>
 </body>
 </html>

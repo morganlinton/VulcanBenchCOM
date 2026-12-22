@@ -1,8 +1,9 @@
-"""The home page's steel V and cost rods match the published Frontier v4 board and keep their caveats."""
+"""The home page links to the tools and reuses published trace measurements."""
 
-import copy
-import json
+import csv
+import re
 import unittest
+from urllib.parse import urlsplit
 
 import build_home as home
 
@@ -11,41 +12,48 @@ class HomeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = home.HOME.read_text()
-        cls.board = json.loads(home.V4.read_text())
 
-    def test_results_are_current(self):
+    def test_trace_examples_are_current(self):
         self.assertEqual(home.render(self.page), self.page)
+        self.assertNotIn("Frontier v4 leaderboard", self.page)
+        self.assertIn('href="leaderboard.html"', self.page)
 
-    def test_each_bar_is_a_model_that_passed_everything_at_its_lowest_effort(self):
-        passed = {}
-        for c in self.board["columns"]:
-            if c["passed"] == 23 and c["effort"] in home.STEPS:
-                passed.setdefault(c["model"], []).append(home.STEPS.index(c["effort"]))
-        self.assertEqual(dict(home.bars(self.board)), {model: min(steps) for model, steps in passed.items()})
-        self.assertEqual(len(home.bars(self.board)), 12)
-        for model in passed:
-            self.assertIn(f">{model}</text>", home.hero(self.board))
+    def test_trace_switch_matches_the_two_published_runs(self):
+        with home.TRACES.open(newline="") as source:
+            runs = [r for r in csv.DictReader(source) if r["model"] == "neon"
+                    and r["task"] == "legacy-blendcore-binary-parity"
+                    and r["effort"] in ("low", "extra-high")]
+        self.assertEqual(len(runs), 2)
+        for row in runs:
+            view = "view-" + row["effort"]
+            self.assertEqual(self.page.count(f'aria-controls="{view}"'), 1)
+            self.assertEqual(self.page.count(f'id="{view}"'), 1)
+            panel = self.page.split(f'id="{view}"')[1].split("</div>")[0]
+            self.assertEqual(row["solved"], "True")
+            self.assertIn(f'{row["tool_calls"]} tool calls', panel)
+            self.assertIn(f'{int(row["thinking"]):,} thinking tokens', panel)
+            for field in ("min_to_inspect", "min_to_edit", "minutes"):
+                self.assertIn(f'{float(row[field]):.1f} min', panel)
 
-    def test_color_height_follows_effort(self):
-        for (_, step), share in zip(home.bars(self.board), home.shares(self.board)):
-            self.assertAlmostEqual(share, (step + 1) / 5)
+    def test_quick_start_uses_the_offline_demo(self):
+        self.assertIn("--task hello-world", self.page)
+        self.assertIn("--model mock:synthetic --sandbox local", self.page)
+        self.assertIn("docs/TASK_CONTRIBUTION.md", self.page)
+        self.assertIn("replay.html", self.page)
 
-    def test_a_thirteenth_model_is_not_drawn_silently(self):
-        more = copy.deepcopy(self.board)
-        extra = dict(next(c for c in more["columns"] if c["passed"] == 23), model="Another Model")
-        more["columns"].append(extra)
-        with self.assertRaises(SystemExit):
-            home.bars(more)
+    def test_homepage_links_and_anchors(self):
+        for href in re.findall(r'(?:src|href)="([^"]+)"', self.page):
+            link = urlsplit(href)
+            if link.scheme or link.netloc:
+                continue
+            target = home.ROOT / link.path if link.path else home.HOME
+            self.assertTrue(target.is_file(), href)
+            if link.fragment:
+                self.assertIn(f'id="{link.fragment}"', target.read_text())
 
-    def test_cost_uses_the_cheapest_level_that_passed_everything(self):
-        block = home.costs(self.board)
-        for c in self.board["columns"]:
-            if c["passed"] == 23 and c["usd"] is not None:
-                self.assertIn(c["model"], block)
-        self.assertIn("Average API-equivalent cost per task at list price", block)
-        self.assertIn("have no list price" if "have no list price" in block else "has no list price", block)
-
-    def test_the_safety_suite_is_drawn_without_results(self):
+    def test_upcoming_tools_are_labeled(self):
+        self.assertIn("Eval Studio &middot; Coming soon", self.page)
+        self.assertIn('href="eval-suite-builder.html#waitlist"', self.page)
         self.assertIn("has no results yet", self.page)
 
 

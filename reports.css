@@ -1,4 +1,4 @@
-/* Reports: long-form reports on the site's dark theme. Builds on analysis.css.
+/* Reports: long-form reports. Builds on analysis.css.
    Lab colors: Anthropic clay for Claude models, OpenAI green for GPT models. */
 .rp-key { display: inline-block; width: 11px; height: 11px; border-radius: 2px; flex: none; vertical-align: -1px; }
 .rp-key.dot { border-radius: 50%; }

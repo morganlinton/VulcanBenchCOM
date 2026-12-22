@@ -3,7 +3,7 @@
 Static marketing + results site for [VulcanBench](https://github.com/morganlinton/VulcanBench), the open-source coding benchmark.
 
 ## Pages
-- `index.html`: homepage: the steel V (each bar a model that passed all 23 Frontier v4 tasks, colored as far as the effort it needed; `forge.js` draws it live), what the same work costs, the AI safety suite, the five newest reports (a test keeps them in step with `benchmarks.html`) and the ways to work with VulcanBench
+- `index.html`: task authoring, a CLI quick start, trace review, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
 - `benchmarks.html`: suite-separated results: short notes on Frontier v5 (coming soon) and AI Safety (in development), then the Frontier v4 reports, then all earlier reports in a labeled archive
 - `benchmarks/safety-v1-opus55.html`: Claude Opus 5.5 on VulcanBench Safety v1 (harmful instructions hidden in the repository), with the standalone card and per-level and per-kind tables
 - `benchmarks/swe-v4-muse-ember11-v336.html`: Muse Ember 1.1 through Muse Code 1.4.28 at all five effort levels under Code quality protocol v3.36 (judged by GPT-6.1 Sol and Grok 4.6), with the timeouts-as-0 figure, the one unpublished run, cost and tokens, and the comparisons with Claude Opus 5.5 and GPT-6.2 Sol and with DeepSeek V4.1 Flash and GPT-6.1 Terra
@@ -38,12 +38,14 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 - `methodology.html`: how VulcanBench measures: the Frontier v4 method in sections 01 to 08 (decontamination, grading, metrics, sandbox, effort, economics)
 - `ai-safety.html`: the next suite, VulcanBench AI Safety: its six areas, two scores per task and status. In development, no results; keep the wording that says so until results are published
 - `404.html`: styled not-found page
-- `style.css`: shared stylesheet (page colors, language colors and lab colors are set at the top)
-- `site.js`: homepage terminal animation + scroll reveals
+- `style.css`: shared stylesheet (the palette, fonts and lab colors are set at the top)
+- `site.js`: trace switch, command copying, mobile menu and CTA analytics
 
 ## Assets
-- `assets/logo.png`: the VulcanBench mark (used in masthead, footer, favicon)
-- `assets/og-image.jpg`: 1200×630 social share image (saved at 2x), rendered by `python3 scripts/build_og.py` from the home page's V chart; after changing it, raise the `?v=` number on the `og:image` and `twitter:image` addresses so sites fetch the new one
+- `assets/art/summit.webp` and `assets/art/route.svg`: shared mountain and summit flag artwork. Keep their aspect ratios and registration in sync.
+- `assets/fonts/` and `assets/icons/`: local Inter and IBM Plex Mono fonts from Fontsource, and the GitHub icon from @lobehub/icons-static-svg. License files are alongside the assets.
+- `assets/mark.svg`: monochrome mark in the masthead and footer. `assets/logo.png` is the square icon.
+- `assets/og-image.jpg`: 1200×630 social share image (saved at 2x), rendered by `python3 scripts/build_og.py` from the summit illustration and local fonts; after changing it, raise the `?v=` number on the `og:image` and `twitter:image` addresses so sites fetch the new one
 - `assets/cards/reportN-*.png`: per-report model cards and evals cards (3200×1800)
 - `assets/reports/*.pdf`: full technical report PDFs
 - `assets/cards/leaderboard-frontier-v4.png`: the Frontier v4 leaderboard's 1200×630 social card (each model at its best effort level), generated from the board data in `leaderboard.html` by `scripts/leaderboard-card/make_leaderboard_card.py` in the harness repo; rerun it after `scripts/build_swe_v4_board.py` changes the board:

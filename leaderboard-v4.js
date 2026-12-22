@@ -92,7 +92,7 @@
       if (split === null) return T + (1 - (v - lo) / (hi - lo)) * h;
       return v >= split ? T + (1 - (v - split) / (hi - split)) * h * SHARE : T + h * SHARE + (split - v) / (split - lo) * h * (1 - SHARE);
     }
-    var INK = "#eceff2", SOFT = "#949ba4", GRID = "#e2eaf2", BG = "#0d0f12";
+    var INK = "#161615", SOFT = "#67696b", GRID = "#393a3b", BG = "#ffffff";
     var yaxis = '<rect x="0" y="0" width="' + L + '" height="' + H + '" fill="' + BG + '"/>';
     var g = '<defs><clipPath id="v4clip"><rect x="0" y="' + (T - 10) + '" width="' + PW + '" height="' + (H - T - B + 16) + '"/></clipPath></defs>' +
       '<rect x="0" y="0" width="' + PW + '" height="' + H + '" fill="' + BG + '"/>';
@@ -110,12 +110,12 @@
     }
     // The quadrant to focus on: a score of ZOOM_MIN or more, left of the median x of every plotted level, so it holds still across zoom.
     var qx = X(median(all.map(function (r) { return r[xKey]; }))), qy = Math.min(H - B, Math.max(T, Y(ZOOM_MIN)));
-    var QINK = "#74d3a0", qlabel = "Most attractive quadrant";
+    var QINK = "#127852", qlabel = "Most attractive quadrant";
     g += '<rect x="0" y="' + T + '" width="' + qx.toFixed(1) + '" height="' + (qy - T).toFixed(1) + '" fill="#10b981" fill-opacity="0.13"/>' +
       '<polyline fill="none" stroke="' + QINK + '" stroke-opacity="0.85" stroke-width="1.5" stroke-dasharray="5 4" points="' + qx.toFixed(1) + "," + T + " " + qx.toFixed(1) + "," + qy.toFixed(1) + " 0," + qy.toFixed(1) + '"/>' +
       '<text x="' + (P + 6) + '" y="' + (T + 16) + '" font-size="12" font-weight="700" fill="' + QINK + '">' + qlabel + "</text>";
     g += '<text x="' + P + '" y="' + (T - 14) + '" font-size="13" font-weight="600" fill="' + INK + '">VulcanBench Frontier v4 score' + (zoom === "top" ? ", " + lo + " and up" : "") + "</text>";
-    g += '<text x="' + ((VIEW - room) / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" fill="#b9c0c8">' + esc(ax.label) + "</text>";
+    g += '<text x="' + ((VIEW - room) / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" fill="#4b4c4e">' + esc(ax.label) + "</text>";
 
     var boxes = [{ x: P, y: T - 27, w: 40 * 13 * 0.62, h: 18 }, { x: P + 6, y: T + 4, w: qlabel.length * 12 * 0.62, h: 15 }], edge = cap ? VIEW - 4 : PW;  // labels stay inside the first view, off the title and off the quadrant's name
     function hits(b, set) { return b.x < 0 || b.x + b.w > edge || b.y < T - 12 || b.y + b.h > H - B + 4 || set.some(function (q) { return b.x < q.x + q.w && b.x + b.w > q.x && b.y < q.y + q.h && b.y + b.h > q.y; }); }
