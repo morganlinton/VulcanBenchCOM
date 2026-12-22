@@ -69,9 +69,11 @@ Each page carries a canonical URL, Open Graph + Twitter card tags, and the homep
 and `robots.txt` are at the root. **All absolute URLs are hardcoded to `https://vulcanbench.com`; update them if the
 domain changes.**
 
-## Tahoe snowfall
+## Tahoe weather
 
-The homepage checks `/api/tahoe-snow` every five minutes while the mountain is in view. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It uses the stronger snowfall intensity from each station's latest report, ignoring observations 90 minutes old or older. These are regional observations, not a sensor on the peaks. Hover over the motion button for the station and observation time. An outage never starts snow, and any previous report expires normally. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
+While the mountain is in view, the homepage checks `/api/tahoe-snow` every five minutes. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It chooses the station with the stronger snowfall from their latest reports, breaking ties by recency. These are regional readings. Reports expire after 90 minutes.
+
+The flag follows the same station's [wind speed and peak gust](https://aviationweather.gov/help/data/) in knots. Strong winds lift the cloth and speed up the waves. Gust timing is simulated and animation speed is capped at 50 knots. Reported calm lets the flag settle. Without wind data the flag uses a gentle fallback breeze. Hover over the motion button for wind in mph, snow intensity, station and observation time. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
 
 ## Waitlist
 The eval suite builder page posts to `api/waitlist.js`, a Vercel serverless function. It validates the address, ignores honeypot submissions and writes one private JSON record per signup to the

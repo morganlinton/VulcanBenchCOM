@@ -47,6 +47,30 @@ test("uses the strongest current report, excluding superseded and stale observat
   assert.equal((await request(t, [metar("+SN", 95), metar("RA", 20, "KTRK")])).level, 0);
 });
 
+test("wind and gusts belong to the same observation as the snow", async t => {
+  const snow = {...metar("SN", 12, "KTRK"), wspd: 14, wgst: 28};
+  const clear = {...metar(undefined), wspd: 3};
+  const report = await request(t, [clear, snow, {...metar("+SN", 32, "KTRK"), wspd: 30}]);
+  assert.equal(report.station, "KTRK");
+  assert.equal(report.windKnots, 14);
+  assert.equal(report.gustKnots, 28);
+  const dry = await request(t, [clear]);
+  assert.equal(dry.windKnots, 3);
+  assert.equal(dry.gustKnots, null);
+});
+
+test("calm is zero, missing wind is unknown and gusts must exceed sustained wind", async t => {
+  for (const [wspd, wgst, expected] of [
+    [0, undefined, 0], [7, 5, 7], [7, "20", 7], [-1, 20, null],
+    [undefined, 14, null], [null, null, null], ["VRB", 20, null],
+  ]) {
+    const report = await request(t, [{...metar("-SN"), wspd, wgst}]);
+    assert.equal(report.windKnots, expected);
+    assert.equal(report.gustKnots, null);
+    assert.equal(report.level, 1);
+  }
+});
+
 test("unavailable data cannot start a storm", async t => {
   for (const input of [[], [metar("+SN", 91)], [metar("+SN", -5)], null, new Error("offline")]) {
     assert.equal(await request(t, input), null);
