@@ -28,9 +28,13 @@ function selectReport(reports, now) {
     const windKnots = Number.isInteger(report.wspd) && report.wspd >= 0 ? report.wspd : null;
     const gustKnots = windKnots !== null && Number.isInteger(report.wgst) && report.wgst > windKnots
       ? report.wgst : null;
+    // METAR reports the source bearing clockwise from true north.
+    const windFromDegrees = windKnots > 0 && Number.isInteger(report.wdir)
+      && report.wdir >= 0 && report.wdir <= 360 ? report.wdir : null;
     latest.set(report.icaoId, {
       station: report.icaoId, observed, expires: observed + lifetime,
       level: intensity(report.wxString ?? ""), windKnots, gustKnots,
+      windFromDegrees, variableWind: windKnots > 0 && report.wdir === "VRB",
     });
   }
   return [...latest.values()].sort((a, b) => b.level - a.level || b.observed - a.observed)[0];

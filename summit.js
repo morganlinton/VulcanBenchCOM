@@ -96,6 +96,20 @@
     return stop;
   });
 
+  // The terrain faces 63 degrees west of north. Turn NOAA's source bearing
+  // downwind, then measure it clockwise from the camera's line of sight.
+  const viewBearing = 297;
+  const compass = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+    "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  let yaw = Math.PI/2, targetYaw = yaw;
+  function faceDownwind(from) {
+    const angle = (from + 180 - viewBearing) * Math.PI/180;
+    const across = Math.sin(angle);
+    // Leave some fabric in view even for winds nearly along the sightline.
+    const side = across < 0 ? -1 : 1;
+    return Math.atan2(across + 0.85*side, Math.cos(angle));
+  }
+
   // Ease into new observations. Integrating the phase keeps the fabric moving
   // continuously as the wind picks up or drops, even on a long-open page.
   const fallbackBreeze = 7;
@@ -109,22 +123,34 @@
     if (speed === 0 && target === 0) return;
     speed += (target - speed) * (1 - Math.exp(-3*dt));
     if (speed < 0.01) speed = 0;
+    // Take the shorter turn around the pole, including across north.
+    const delta = targetYaw - yaw;
+    const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
+    yaw += Math.max(-4*dt, Math.min(4*dt, turn * (1 - Math.exp(-6*dt))));
+    const span = Math.sin(yaw);
+    const depth = Math.cos(yaw);
     const lift = 1 - Math.exp(-speed/6);
     phase += dt * (2*lift + 0.23*speed) * (1 + 0.14*Math.sin(1.4*t));
     const slack = 1 - lift;
     const flutter = lift * (1 + 0.12*Math.sin(1.7*t));
-    function project([u, v]) {
+    function project([u, v], logo) {
+      // Print the mark upright on both faces, centered at x = 98.5.
+      if (logo && span < 0) u = 197/211 - u;
       const wave = 7.2*u - phase + 0.24*v;
       const ripple = 15*u - 1.65*phase;
       // The loose end sags and tucks under more than the cloth near the pole.
-      const x = 1205 + 211*u - slack*u*u*(56 + 22*v)
+      const reach = 211*u - slack*u*u*(56 + 22*v)
         + u*(4*Math.cos(wave) - 4 + 2*Math.sin(ripple));
-      const y = 71 + 131*v + slack*u*(0.35 + 0.65*u)*(71 - 12*v)
+      const x = 1205 + span*reach;
+      const y = 71 + 131*v - depth*u*lift*(30 + 24*v)
+        + slack*u*(0.35 + 0.65*u)*(71 - 12*v)
         + u*((4 + 16*flutter)*Math.sin(wave) + 7*u*flutter*Math.sin(ripple));
       return x.toFixed(2) + "," + y.toFixed(2);
     }
-    banner.setAttribute("d", "M" + outline.map(project).join(" ") + "Z");
-    mark.forEach(({path, points}) => path.setAttribute("d", "M" + points.map(project).join(" ") + "Z"));
+    banner.setAttribute("d", "M" + outline.map(p => project(p, false)).join(" ") + "Z");
+    mark.forEach(({path, points}) => path.setAttribute("d", "M" + points.map(p => project(p, true)).join(" ") + "Z"));
+    gradient.setAttribute("x1", span < 0 ? "1" : "0");
+    gradient.setAttribute("x2", span < 0 ? "0" : "1");
     stops.forEach((stop, i) => {
       const tone = Math.round(33 + 19*Math.cos(7.2*i/16 - phase) + 5*Math.sin(15*i/16 - 1.65*phase));
       stop.setAttribute("stop-color", "rgb(" + tone + "," + tone + "," + (tone-1) + ")");
@@ -142,6 +168,7 @@
 
   function setWeather(current) {
     report = current;
+    if (Number.isFinite(report?.windFromDegrees)) targetYaw = faceDownwind(report.windFromDegrees);
     level = report?.level ?? 0;
     const count = [0, 85, 220, 520][level];
     while (flakes.length > count) flakes.pop().dot.remove();
@@ -168,6 +195,13 @@
       });
       const mph = knots => Math.round(knots * 1.15078) + " mph";
       let wind = report.windKnots == null ? "Wind unavailable" : "Wind " + mph(report.windKnots);
+      const from = report.windFromDegrees;
+      if (Number.isFinite(from)) {
+        const sector = Math.round(from / 22.5);
+        wind += " from " + compass[sector % 16] + " (" + from + "°) toward " + compass[(sector + 8) % 16];
+      } else if (report.variableWind) {
+        wind += ", variable direction";
+      }
       if (report.gustKnots) wind += ", gusts to " + mph(report.gustKnots);
       const details = levels[level] + " · " + wind + "\n" + stations[report.station] + " · " + localTime + " (NOAA)";
       toggle.title += "\n" + details;
@@ -202,10 +236,10 @@
   }
 
   function snow(t, dt) {
-    const gust = 0.12 + level*0.20 + 0.19*Math.sin(t*1.7);
+    const gust = Math.sin(yaw) * Math.min(1, speed/7) * (0.12 + level*0.20 + 0.19*Math.sin(t*1.7));
     for (const f of flakes) {
       const fall = dt*f.speed*(0.64 + level*0.36);
-      f.x = (f.x + fall*(gust + 0.16*Math.sin(t+f.speed))) % 1340;
+      f.x = (1340 + f.x + fall*(gust + 0.16*Math.sin(t+f.speed))) % 1340;
       f.y = (f.y + fall) % 920;
       const light = Math.min(1, Math.max(0, (f.y - 320)/240));
       f.dot.setAttribute("fill", "rgb(" + (168+87*light) + "," + (187+68*light) + "," + (203+52*light) + ")");

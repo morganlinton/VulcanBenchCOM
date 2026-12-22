@@ -48,15 +48,28 @@ test("uses the strongest current report, excluding superseded and stale observat
 });
 
 test("wind and gusts belong to the same observation as the snow", async t => {
-  const snow = {...metar("SN", 12, "KTRK"), wspd: 14, wgst: 28};
-  const clear = {...metar(undefined), wspd: 3};
+  const snow = {...metar("SN", 12, "KTRK"), wspd: 14, wgst: 28, wdir: 270};
+  const clear = {...metar(undefined), wspd: 3, wdir: 90};
   const report = await request(t, [clear, snow, {...metar("+SN", 32, "KTRK"), wspd: 30}]);
   assert.equal(report.station, "KTRK");
   assert.equal(report.windKnots, 14);
   assert.equal(report.gustKnots, 28);
+  assert.equal(report.windFromDegrees, 270);
   const dry = await request(t, [clear]);
   assert.equal(dry.windKnots, 3);
   assert.equal(dry.gustKnots, null);
+  assert.equal(dry.windFromDegrees, 90);
+});
+
+test("only moving air with a valid bearing has a wind direction", async t => {
+  for (const [wspd, wdir, expected] of [
+    [3, 360, 360], [4, 0, 0], [0, 0, null], [0, 180, null], [undefined, 40, null],
+    [3, "VRB", null], [6, null, null], [5, 361, null], [5, -10, null], [5, "90", null],
+  ]) {
+    const report = await request(t, [{...metar(), wspd, wdir}]);
+    assert.equal(report.windFromDegrees, expected);
+    assert.equal(report.variableWind, wdir === "VRB");
+  }
 });
 
 test("calm is zero, missing wind is unknown and gusts must exceed sustained wind", async t => {
