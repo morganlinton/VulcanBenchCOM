@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGHTYB9MQW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CGHTYB9MQW');
+</script>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace analytics, Harbor support and the Hamel Test</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="description" content="Find failures in saved runs, read Harbor trials and check whether your benchmark graded the agent fairly. Plus custom suites, a local dashboard and the Mac app.">
+<meta name="author" content="Morgan Linton">
+<link rel="canonical" href="https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VulcanBench">
+<meta property="og:title" content="Trace analytics, Harbor support and the Hamel Test">
+<meta property="og:description" content="Find failures in saved runs, read Harbor trials and check whether your benchmark graded the agent fairly. Plus custom suites, a local dashboard and the Mac app.">
+<meta property="og:url" content="https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html">
+<meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
+<meta property="article:published_time" content="2026-12-22T15:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-22T15:00:00+00:00">
+<meta property="article:author" content="https://www.morganlinton.com/">
+<meta property="article:section" content="Benchmarking">
+<meta property="article:tag" content="Trace analytics">
+<meta property="article:tag" content="Harbor">
+<meta property="article:tag" content="Hamel Test">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trace analytics, Harbor support and the Hamel Test">
+<meta name="twitter:description" content="Find failures in saved runs, read Harbor trials and check whether your benchmark graded the agent fairly. Plus custom suites, a local dashboard and the Mac app.">
+<meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=7">
+<meta name="twitter:image:alt" content="VulcanBench: tools for everyone to build evals and run benchmarks">
+<meta name="twitter:label1" content="Written by">
+<meta name="twitter:data1" content="Morgan Linton">
+<meta name="twitter:label2" content="Reading time">
+<meta name="twitter:data2" content="5 minutes">
+<link rel="icon" href="../assets/mark.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/mark.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html#post",
+      "headline": "Trace analytics, Harbor support and the Hamel Test",
+      "description": "Find failures in saved runs, read Harbor trials and check whether your benchmark graded the agent fairly. Plus custom suites, a local dashboard and the Mac app.",
+      "url": "https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://vulcanbench.com/assets/og-image.jpg?v=7",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-22T15:00:00+00:00",
+      "dateModified": "2026-12-22T15:00:00+00:00",
+      "inLanguage": "en-US",
+      "wordCount": 1113,
+      "timeRequired": "PT5M",
+      "articleSection": "Benchmarking",
+      "keywords": "Trace analytics, Harbor, Terminal-Bench, Hamel Test, VulcanBench",
+      "isPartOf": {
+        "@id": "https://vulcanbench.com/blog.html#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Trace analytics"
+        },
+        {
+          "@type": "Thing",
+          "name": "Harbor"
+        },
+        {
+          "@type": "Thing",
+          "name": "Hamel Test"
+        }
+      ],
+      "author": {
+        "@id": "https://vulcanbench.com/#morgan"
+      },
+      "publisher": {
+        "@id": "https://vulcanbench.com/#org"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vulcanbench.com/#morgan",
+      "name": "Morgan Linton",
+      "url": "https://www.morganlinton.com/",
+      "jobTitle": "Cofounder and CTO",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Bold Metrics"
+      },
+      "knowsAbout": [
+        "AI coding benchmarks",
+        "Evaluation harnesses",
+        "Reasoning effort levels",
+        "Model routing",
+        "Agentic coding workflows",
+        "AI safety evaluation"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Carnegie Mellon University"
+      },
+      "sameAs": [
+        "https://www.morganlinton.com/",
+        "https://github.com/morganlinton"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://vulcanbench.com/#org",
+      "name": "VulcanBench",
+      "url": "https://vulcanbench.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://vulcanbench.com/assets/mark.png"
+      },
+      "founder": {
+        "@id": "https://vulcanbench.com/#morgan"
+      },
+      "sameAs": [
+        "https://github.com/morganlinton/VulcanBench"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vulcanbench.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://vulcanbench.com/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Trace analytics"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
+<link rel="stylesheet" href="../style.css?v=55">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <div class="brand"><a href="../index.html" aria-label="VulcanBench home">
+      <img class="mark" src="../assets/mark.svg" alt="">
+      <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
+    </a></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../eval-suite-builder.html">Eval Studio</a>
+      <a href="../blog.html" class="active">Blog</a>
+    </nav>
+    <a class="repo" href="https://github.com/morganlinton/VulcanBench">GitHub</a>
+  </div>
+</header>
+
+<div class="wrap blog-post release-post">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../blog.html">Blog</a>
+    <span class="sep">/</span>
+    <span aria-current="page">Trace analytics</span>
+  </nav>
+
+  <div class="article-head">
+    <div class="rno">Post No. 04</div>
+    <h1>Trace analytics, Harbor support and the Hamel Test</h1>
+    <div class="runmeta">2026-12-22 &middot; Morgan Linton &middot; 5 min read</div>
+  </div>
+
+
+  <div class="post-body">
+    <p class="lead-in">The agent said it verified the fix. The test runner said <strong>“no tests ran.”</strong></p>
+    <p>You can see both sides of that story in the <a href="../index.html#trace">VulcanBench quick start</a>. A scripted agent gets a bug in <code>slug.py</code>, writes a greeting in <code>hello.py</code> and leaves the bug untouched. Its score is zero. Reading the trace tells you which file it changed and what it missed.</p>
+    <p>One run is easy to read. Where do you start when you have hundreds? VulcanBench can now flag runs worth opening, read trials you already recorded with Harbor and help you check whether your benchmark graded the agent fairly.</p>
+
+    <aside class="release-note">
+      <b>Where to get the update</b>
+      <p>Custom suites, the local dashboard and the Mac app shipped in <a href="https://github.com/morganlinton/VulcanBench/releases/tag/v0.11.0">v0.11.0</a>. Trace analytics and the Hamel Test <a href="https://github.com/morganlinton/VulcanBench/pull/381">landed on main afterward</a>. For all the commands below, follow the <a href="https://github.com/morganlinton/VulcanBench#quick-start">setup guide</a> using the latest <code>main</code> branch.</p>
+    </aside>
+
+    <h2 id="analytics">Find the first trace worth reading</h2>
+    <p>Start with a local scan. It looks for repeated failures, timeouts, unusually long runs and edits to test files. You can run it without a model or an API key.</p>
+    <pre><code>vulcanbench traces scan runs/</code></pre>
+    <p>For example, in a sample run where the agent tried the same failing test command four times, the scan flagged a loop. Here&rsquo;s the relevant part of the output.</p>
+    <figure class="scan-sample">
+      <figcaption>Sample scan</figcaption>
+      <pre><code>run                 result  flags
+runs/fix-slug-demo  failed  loop</code></pre>
+    </figure>
+    <p>Pass the folder from that row to <code>vulcanbench traces show</code> to get a readable HTML page. You can check what changed between attempts. A retry after editing the code is a different decision from running the same command again with no changes.</p>
+
+    <h2 id="harbor">Bring your Harbor runs</h2>
+    <p>If you use Harbor for Terminal-Bench, point the scanner at your existing jobs directory. You can include VulcanBench runs in the same command.</p>
+    <pre><code>vulcanbench traces scan runs/ jobs/
+vulcanbench traces index runs/ jobs/
+vulcanbench traces sql "SELECT tool, count(*) FROM spans WHERE status = 'error' GROUP BY tool"</code></pre>
+    <p>Replace <code>jobs/</code> with the path to your Harbor jobs. VulcanBench reads each trial&rsquo;s <code>result.json</code> and the steps in its ATIF recording, <code>agent/trajectory.json</code>. You can query the local SQLite index without rerunning a single task. Keep scores from different benchmarks separate when comparing models.</p>
+
+    <h2 id="questions">Ask what changed between a pass and a failure</h2>
+    <p>The <code>turning-point</code> recipe pairs two attempts at the same task with different outcomes. Five more recipes look at why runs failed, whether grading was fair, whether an agent exploited the test, how it checked its work and where it got stuck. You can also supply a question with <code>--ask</code> or write your own recipe.</p>
+    <p>For this example, choose a folder with a pass and a failure on the same task and set <code>ANTHROPIC_API_KEY</code> in your shell. The CLI checks for the key even during a dry run.</p>
+    <pre><code>vulcanbench traces analyze runs/ --recipe turning-point \
+  --model anthropic:claude-haiku-5-5 --dry-run</code></pre>
+    <p>The dry run shows an estimate and saves a sample prompt for inspection. Remove <code>--dry-run</code> when you&rsquo;re ready to review the estimate and confirm. The provider you choose receives the selected material. The <code>fair-grading</code> recipe includes hidden tests, so use a local model if those must stay private.</p>
+    <p>Open <code>report.html</code> in the new folder under <code>trace-reports/</code>. Each finding links back to the steps it cites. An answer with no matching quote is excluded from the counts. A real quote can still support a bad conclusion, so the report includes a <code>review.csv</code> you can label yourself. Run <code>vulcanbench traces agreement</code> on that file to compare your labels with the model&rsquo;s.</p>
+    <p><a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/TRACE_ANALYTICS.md">Read the trace analytics guide</a> for sampling, cost limits, saved answers and custom questions.</p>
+
+    <h2 id="hamel">Put your benchmark through the Hamel Test</h2>
+    <p>Suppose a task asks for a URL slug. The grader expects <code>hello-world</code> and fails <code>hello_world</code>. Where did the task tell the agent which separator to use? If the instructions and examples leave that open, the benchmark author has work to do.</p>
+    <p>The Hamel Test applies ideas from <a href="https://hamel.dev/blog/posts/benchmarks/">Lies, Damned Lies, and AI Benchmarks</a> by Hamel Husain and Antaripa Saha. This is VulcanBench&rsquo;s interpretation. Neither author wrote or endorsed this test.</p>
+    <pre><code>vulcanbench hamel-test my-bench --runs runs/</code></pre>
+    <p>Use a VulcanBench suite name or a folder of Harbor or Terminal-Bench tasks. The test looks for issues including exposed solutions, duplicate tasks, inconsistent conditions and timeouts hidden among wrong answers. For Harbor, do the first check before editing the tasks so the tool can associate earlier trials with the original version.</p>
+    <p>Start with <strong>Read these</strong> in the HTML report under <code>hamel-reports/</code>. Inspect the selected traces, record your judgment with <code>--mark</code> and explain it with <code>--note</code>. Some checks need validation or a model review. Adding <code>--model</code> can send prompts, hidden tests and reference solutions to the selected provider.</p>
+    <p>A <strong>FLAW</strong> points to a problem. <strong>OPEN</strong> means there&rsquo;s still evidence to gather. Both block a pass. <strong>LOOK</strong> asks for judgment and disclosure. The test requires human trace review, and a pass only covers the checks performed. Fix the task, collect fresh evidence and run it again to see what changed.</p>
+    <p><a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/HAMEL_TEST.md">See the full checklist and how to record a review</a>.</p>
+
+    <h2 id="release">What else shipped in v0.11.0</h2>
+    <ul>
+      <li><strong>Your own benchmarks.</strong> Start from a working task with <code>suite new-task</code>. Keep suites outside the checkout, validate the reference fix and freeze the exact files before comparing agents. The runner detects changes to a frozen suite.</li>
+      <li><strong>Local dashboard and Mac app.</strong> Use <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/GUI.md">the local dashboard</a> to plan effort levels, inspect the commands, queue runs and follow their logs. You can also build a Mac app from the checkout with <code>make app</code>. The separate <a href="../eval-suite-builder.html">Eval Studio</a> workflow for turning pull requests into tasks is still coming soon.</li>
+      <li><strong>More ways to run agents.</strong> Kimi Code, Antigravity and Kiro join the supported command-line tools. OpenAI-compatible routers can record which model served each call and what the router charged. Claude Code and Codex now expose raw token counts alongside their existing usage figures.</li>
+      <li><strong>Desktop tasks.</strong> The <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/COMPUTER_USE_MACOS_CHARTER.md">macOS ComputerUse suite</a> has 25 scored tasks, including six safety tasks. The separate ComputerUse v1 candidates and DailyWork pilots are still evolving. ComputerUse has its own runner.</li>
+      <li><strong>More reproducible runs.</strong> Containerized agents get the task&rsquo;s toolchain. Codex defaults to web search and connected apps off. On <code>main</code>, agent CLI summaries also record when a run hit its time limit.</li>
+    </ul>
+    <p><strong>One reason to revisit an old score.</strong> Some local Python runs inherited a coverage requirement that could give correct patches a zero. The fix is in v0.11.0. Docker runs, Frontier v4 and CII v1 were unaffected. Check the <a href="https://github.com/morganlinton/VulcanBench/blob/v0.11.0/CHANGELOG.md">release notes</a> for the affected suites and regrade saved runs if needed.</p>
+    <p>If you already have a folder of runs, try the scan first. Open one failure and find the first step where you would have made a different decision. Then check if the agent had the information you used to make it.</p>
+  </div>
+
+  <div class="post-foot">
+    <div class="dl-row">
+      <a class="btn primary forward" href="../index.html#analytics">Try trace analytics</a>
+      <a class="btn" href="https://github.com/morganlinton/VulcanBench/blob/main/CHANGELOG.md">Full changelog</a>
+    </div>
+    <p style="margin-top:34px;"><a class="back" href="../blog.html">&larr; All posts</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  <div class="inner">
+    <span class="tag">Made with ❤️ in Lake Tahoe</span>
+    <nav class="fnav">
+      <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../support.html">Support</a>
+      <a href="https://github.com/morganlinton/VulcanBench">Repository</a>
+    </nav>
+    <span class="brandf"><img class="mark" src="../assets/mark.svg" alt=""><span><span class="v">Vulcan</span><span class="rest">Bench</span></span></span>
+  </div>
+</footer>
+
+<script src="../site.js?v=22" defer></script>
+</body>
+</html>

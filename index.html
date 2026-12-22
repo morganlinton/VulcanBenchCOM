@@ -15,13 +15,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="6F77AF64FA6EF59BA44CCE117545199C">
 <title>VulcanBench | build your own AI benchmarks and review traces</title>
-<meta name="description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
+<meta name="description" content="Build custom benchmarks, analyze VulcanBench and Harbor traces and check grading with the Hamel Test. Eval Studio is coming soon.">
 <link rel="canonical" href="https://vulcanbench.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="VulcanBench: build your own AI benchmarks and review traces">
-<meta property="og:description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
+<meta property="og:description" content="Build custom benchmarks, analyze VulcanBench and Harbor traces and check grading with the Hamel Test. Eval Studio is coming soon.">
 <meta property="og:url" content="https://vulcanbench.com/">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=7">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VulcanBench: build your own AI benchmarks and review traces">
-<meta name="twitter:description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
+<meta name="twitter:description" content="Build custom benchmarks, analyze VulcanBench and Harbor traces and check grading with the Hamel Test. Eval Studio is coming soon.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=7">
 <meta name="twitter:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <link rel="icon" href="assets/mark.png" type="image/png">
@@ -58,11 +58,16 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=54">
-<script src="summit.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=55">
+<script src="summit.js?v=5" defer></script>
 </head>
 <body class="at-home">
 
+<a class="release-banner forward" href="blog/04-trace-analytics-harbor-hamel-test.html">
+  <span class="release-tag">New</span>
+  <span>Trace analytics, Harbor support and the Hamel Test</span>
+  <span class="release-link">Read the post</span>
+</a>
 <header class="masthead">
   <div class="inner">
     <div class="brand"><a href="index.html" aria-label="VulcanBench home">
@@ -173,7 +178,7 @@
       <path d="M27 24h4l3-6 4 11 2-5h5" stroke="var(--orange)"/>
     </svg>
     <h2>Review your traces</h2>
-    <p>Open your local replay to see what the agent tried, which files it changed and why a test failed.</p>
+    <p>Replay one run or scan a folder of VulcanBench and Harbor traces for repeated failures and timeouts.</p>
     <a class="forward" href="#trace">Walk through a run</a>
   </div>
   <div>
@@ -199,6 +204,7 @@
         <li><b>Check the fix and run the suite</b><p>Validate each fix against the hidden tests. Add your tasks, then freeze the suite so every agent gets the same work.</p></li>
       </ol>
       <a class="forward" href="https://github.com/morganlinton/VulcanBench#build-your-own-benchmark">Read the custom suite guide</a>
+      <p class="note">Prefer a dashboard? <a href="https://github.com/morganlinton/VulcanBench/blob/main/docs/GUI.md">Launch frozen suites locally</a> and follow each run as it happens.</p>
     </div>
     <div class="example">
       <div class="terminal">
@@ -228,6 +234,7 @@ vulcanbench run --suite my-bench \
       <p>Open <code>replay.html</code> in your browser. Follow each <code>tool_call</code> and its result, then check <code>test_result</code> to see which hidden tests passed. Everything opens locally.</p>
       <p>Check <code>final.patch</code> for the actual edits and <code>summary.json</code> for scores, time, tokens and cost. The full event log is in <code>trace.jsonl</code>.</p>
       <p class="note">From the terminal, use <code>vulcanbench replay &lt;run-id&gt;</code> with the task folder name to find the replay path.</p>
+      <a class="forward" href="#analytics">Analyze a folder of runs</a>
     </div>
     <div class="trace-example run-files">
       <div class="section-top">
@@ -322,6 +329,43 @@ vulcanbench run --suite my-bench \
     </div>
     </div>
   </details>
+</section>
+
+<section class="walkthrough" id="analytics">
+  <div class="wrap-wide">
+    <div>
+      <div class="eyebrow">Trace analytics</div>
+      <h2>Why did the agent fail?</h2>
+      <p>Scan saved runs for loops, timeouts and edits to tests. Follow a flagged run back to the step where it went wrong. Then use the Hamel Test to check whether your benchmark gave the agent a fair shot.</p>
+      <p class="note">These commands are on <a href="https://github.com/morganlinton/VulcanBench#quick-start">the latest main branch</a>. All three examples run locally without an API key.</p>
+      <a class="forward" href="blog/04-trace-analytics-harbor-hamel-test.html">Read the announcement</a>
+    </div>
+    <div class="trace-example analysis-demo">
+      <div class="views" role="group" aria-label="Choose a command" hidden>
+        <button type="button" aria-controls="scan-runs" aria-pressed="true">Scan runs</button>
+        <button type="button" aria-controls="scan-harbor" aria-pressed="false">Harbor</button>
+        <button type="button" aria-controls="check-suite" aria-pressed="false">Hamel Test</button>
+      </div>
+      <div id="scan-runs">
+        <pre><code>vulcanbench traces scan runs/</code></pre>
+        <h3>Find a loop</h3>
+        <p>Look for the <code>loop</code> flag. The agent repeated a failing call at least three times. Use <code>vulcanbench traces show</code> followed by the run folder to read the steps.</p>
+        <a class="forward" href="blog/04-trace-analytics-harbor-hamel-test.html#questions">Ask a model about a trace</a>
+      </div>
+      <div id="scan-harbor">
+        <pre><code>vulcanbench traces scan runs/ jobs/</code></pre>
+        <h3>Read existing Harbor trials</h3>
+        <p>Use your Harbor jobs directory in place of <code>jobs/</code>. The scanner reads <code>result.json</code> and <code>agent/trajectory.json</code> alongside your VulcanBench runs.</p>
+        <a class="forward" href="blog/04-trace-analytics-harbor-hamel-test.html#harbor">Query both formats with SQL</a>
+      </div>
+      <div id="check-suite">
+        <pre><code>vulcanbench hamel-test my-bench --runs runs/</code></pre>
+        <h3>Check your grading</h3>
+        <p>Start with the suite from the quick start or a folder of Harbor tasks. Open the report in <code>hamel-reports/</code> to see which traces need a human review.</p>
+        <a class="forward" href="blog/04-trace-analytics-harbor-hamel-test.html#hamel">How the Hamel Test works</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="walkthrough" id="studio">
@@ -430,6 +474,6 @@ vulcanbench run --suite my-bench \
   </div>
 </footer>
 
-<script src="site.js?v=21" defer></script>
+<script src="site.js?v=22" defer></script>
 </body>
 </html>

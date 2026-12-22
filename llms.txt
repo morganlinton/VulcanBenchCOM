@@ -4,6 +4,8 @@
 > Frontier, which benchmarks AI models across effort levels on real tasks engineers would do, not weird puzzles
 > or exotic math problems (v4 results are published, v5 is coming soon). An AI safety suite is in development.
 
+[Trace analytics, Harbor support and the Hamel Test](https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html) covers the commands on main, including local scans of VulcanBench and Terminal-Bench runs, plus the v0.11.0 release.
+
 VulcanBench is run by Morgan Linton, Cofounder and CTO of Bold Metrics.
 The published results are for VulcanBench Frontier v4. Frontier v5 is coming soon and has no results on this site.
 The next suite, VulcanBench AI Safety, is in development and has no results yet; it will run beside

@@ -13,6 +13,7 @@ SECTIONS = {"benchmarks": "Report", "models": "Model", "blog": "Blog", "build-of
 SHORTCUTS = [
     ("index.html#start", "Build and run your first suite", "quick start CLI setup benchmark custom tasks run evals"),
     ("index.html#trace", "Review your own traces", "replay patch scores trace.jsonl"),
+    ("index.html#analytics", "Analyze traces and check your benchmark", "trace analytics Harbor Terminal-Bench Hamel Test scan failures"),
     ("leaderboard.html", "Frontier v4 leaderboard", "pareto chart scores cost time tokens"),
     ("eval-suite-builder.html#waitlist", "Join the Eval Studio waitlist", "eval suite builder coming soon"),
 ]

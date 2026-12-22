@@ -4,8 +4,15 @@
     <title>VulcanBench Reports</title>
     <link>https://vulcanbench.com/</link>
     <atom:link href="https://vulcanbench.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>VulcanBench technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
+    <description>VulcanBench product updates and technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
     <language>en</language>
+    <item>
+      <title>Trace analytics, Harbor support and the Hamel Test</title>
+      <link>https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html</link>
+      <guid>https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html</guid>
+      <pubDate>Tue, 22 Dec 2026 15:00:00 +0000</pubDate>
+      <description>Find failures in saved runs, read Harbor trials and check whether your benchmark graded the agent fairly. Plus custom suites, a local dashboard and the Mac app.</description>
+    </item>
     <item>
       <title>Muse Ember 1.1 across every effort level | VulcanBench Frontier v4</title>
       <link>https://vulcanbench.com/benchmarks/swe-v4-muse-ember11-v336.html</link>

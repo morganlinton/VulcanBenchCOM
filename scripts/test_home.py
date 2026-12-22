@@ -82,6 +82,15 @@ class HomeTests(unittest.TestCase):
             panel = guide.split(f'id="run-{tab}"', 1)[1].split("</div>", 1)[0]
             self.assertRegex(panel, r"runs/fix-slug-[a-f0-9]+/" + re.escape(filename))
 
+    def test_trace_analytics_examples(self):
+        guide = self.page.split('id="analytics">', 1)[1].split('</section>', 1)[0]
+        for target, cmd in (("scan-runs", "traces scan runs/"),
+                            ("scan-harbor", "traces scan runs/ jobs/"),
+                            ("check-suite", "hamel-test my-bench --runs runs/")):
+            self.assertEqual(guide.count(f'aria-controls="{target}"'), 1)
+            panel = guide.split(f'id="{target}"', 1)[1].split("</div>", 1)[0]
+            self.assertIn(f"vulcanbench {cmd}</code>", panel)
+
     def test_homepage_links_and_anchors(self):
         for href in re.findall(r'(?:src|href)="([^"]+)"', self.page):
             link = urlsplit(href)

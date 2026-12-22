@@ -114,44 +114,99 @@
     });
   }
 
-  // Flakes nearer the viewer fall faster and travel farther with each gust.
+  // NOAA reports no snow, light, moderate or heavy snow. Keep the flag
+  // independent so it still flies when the sky is clear or a report is late.
   const snowLayer = document.createElementNS(art.namespaceURI, "g");
   snowLayer.setAttribute("id", "snow");
   art.insertBefore(snowLayer, banner);
-  const flakes = Array.from({length: 108}, () => {
-    const dot = document.createElementNS(art.namespaceURI, "circle");
-    const depth = Math.random();
-    dot.setAttribute("r", 1.6 + 3.9*depth);
-    dot.setAttribute("opacity", 0.35 + depth*0.54);
-    snowLayer.append(dot);
-    return {dot, x: Math.random()*1340, y: Math.random()*920, speed: 33+depth*56};
-  });
-  function snow(t) {
+  const flakes = [];
+  const levels = ["No snow reported", "Light snow", "Moderate snow", "Heavy snow"];
+  const stations = {KTVL: "South Lake Tahoe", KTRK: "Truckee Tahoe"};
+  let report, level = 0, nextCheck = 0, timer, fetching = false;
+
+  function setWeather(current) {
+    report = current;
+    level = report?.level ?? 0;
+    const count = [0, 85, 220, 520][level];
+    while (flakes.length > count) flakes.pop().dot.remove();
+    while (flakes.length < count) {
+      const dot = document.createElementNS(art.namespaceURI, "circle");
+      const depth = Math.random();
+      dot.setAttribute("r", 1.6 + 3.9*depth);
+      dot.setAttribute("opacity", 0.35 + depth*0.54);
+      snowLayer.append(dot);
+      flakes.push({dot, x: Math.random()*1340, y: Math.random()*920, speed: 33+depth*56});
+    }
+    snow(time, 0);
+    describeMotion();
+  }
+
+  function describeMotion() {
+    const action = (paused ? "Play" : "Pause") + " flag and snow";
+    toggle.setAttribute("aria-label", action);
+    toggle.title = action;
+    if (report) {
+      const localTime = new Date(report.observed).toLocaleTimeString("en-US", {
+        timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+      });
+      toggle.title += "\n" + levels[level] + " · " + stations[report.station] + " · " + localTime + " (NOAA)";
+    }
+  }
+
+  async function checkWeather() {
+    clearTimeout(timer);
+    if (fetching || !visible || document.hidden) return;
+    if (report && report.expires <= Date.now()) setWeather(null);
+    if (Date.now() >= nextCheck) {
+      fetching = true;
+      try {
+        const response = await fetch("/api/tahoe-snow", {signal: AbortSignal.timeout(8000)});
+        const data = response.ok && await response.json();
+        if (data && stations[data.station] && Number.isInteger(data.level) && levels[data.level]
+            && Number.isFinite(data.observed) && data.expires > Date.now()) {
+          setWeather(data);
+        }
+      } catch {
+        // Retain the last observation only while it is fresh.
+      } finally {
+        fetching = false;
+        nextCheck = Date.now() + 5 * 60 * 1000;
+      }
+    }
+    if (visible && !document.hidden) {
+      const wake = Math.min(nextCheck, report?.expires ?? Infinity);
+      timer = setTimeout(checkWeather, Math.max(0, wake - Date.now()));
+    }
+  }
+
+  function snow(t, dt) {
+    const gust = 0.12 + level*0.20 + 0.19*Math.sin(t*1.7);
     for (const f of flakes) {
-      const drift = f.speed*(0.34*t + 0.10*Math.sin(t*1.7) + 0.17*Math.sin(t+f.x));
-      const x = 450 + (f.x + drift) % 1340;
-      const y = (f.y + f.speed*t) % 920 - 10;
-      const light = Math.min(1, Math.max(0, (y - 310)/240));
+      const fall = dt*f.speed*(0.64 + level*0.36);
+      f.x = (f.x + fall*(gust + 0.16*Math.sin(t+f.speed))) % 1340;
+      f.y = (f.y + fall) % 920;
+      const light = Math.min(1, Math.max(0, (f.y - 320)/240));
       f.dot.setAttribute("fill", "rgb(" + (168+87*light) + "," + (187+68*light) + "," + (203+52*light) + ")");
-      f.dot.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      f.dot.setAttribute("transform", "translate(" + (450+f.x).toFixed(1) + " " + (f.y-10).toFixed(1) + ")");
     }
   }
 
   let visible = true, paused = reduced.matches, frame, previous, time = 0;
   function draw(now) {
     if (now - previous >= 32) {
-      time += Math.min(now-previous, 75)/1000;
+      const dt = Math.min(now-previous, 75)/1000;
+      time += dt;
       previous = now;
       flag(time);
-      snow(time);
+      snow(time, dt);
     }
     frame = requestAnimationFrame(draw);
   }
   function update() {
     cancelAnimationFrame(frame);
     toggle.classList.toggle("paused", paused);
-    toggle.title = (paused ? "Play" : "Pause") + " flag and snow";
-    toggle.setAttribute("aria-label", toggle.title);
+    describeMotion();
+    checkWeather();
     if (!visible || paused || document.hidden) return;
     previous = performance.now();
     frame = requestAnimationFrame(draw);
@@ -172,7 +227,6 @@
     }).observe(art);
   }
   flag(0);
-  snow(0);
   update();
   toggle.hidden = false;
 })();
