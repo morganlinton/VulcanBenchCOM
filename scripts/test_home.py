@@ -18,6 +18,14 @@ class HomeTests(unittest.TestCase):
         self.assertNotIn("Frontier v4 leaderboard", self.page)
         self.assertIn('href="leaderboard.html"', self.page)
 
+    def test_summit_route_is_inline_and_ready_for_motion(self):
+        scene = self.page.split('<div class="landscape"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('viewBox="0 0 1774 887"', scene)
+        for target in ("banner", "emblem", "cloth", "route"):
+            self.assertEqual(scene.count(f'id="{target}"'), 1)
+        self.assertIn('class="motion-toggle"', self.page)
+        self.assertIn('class="light-toggle"', self.page)
+
     def test_trace_switch_matches_the_two_published_runs(self):
         with home.TRACES.open(newline="") as source:
             runs = [r for r in csv.DictReader(source) if r["model"] == "neon"

@@ -1,13 +1,15 @@
-"""Refresh the homepage trace example from the published report 02 run records."""
+"""Refresh the inline summit route and the homepage trace example from report 02."""
 
 import argparse
 import csv
 import sys
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "index.html"
 TRACES = ROOT / "assets/data/report-02/runs-traces.csv"
+ROUTE = ROOT / "assets/art/route.svg"
 TASK = "legacy-blendcore-binary-parity"
 
 
@@ -41,13 +43,19 @@ def trace(row):
       </div>"""
 
 
+def replace_block(page, name, block):
+    start, end = f"<!-- home-{name}:start -->", f"<!-- home-{name}:end -->"
+    return page[:page.index(start) + len(start)] + "\n" + block + "\n" + page[page.index(end):]
+
+
 def render(page):
+    route = textwrap.indent(ROUTE.read_text().strip(), "    ")
+    page = replace_block(page, "route", route)
     with TRACES.open(newline="") as source:
         runs = {r["effort"]: r for r in csv.DictReader(source)
                 if r["model"] == "neon" and r["task"] == TASK}
     block = "\n".join(trace(runs[effort]) for effort in ("low", "extra-high"))
-    start, end = "<!-- home-traces:start -->", "<!-- home-traces:end -->"
-    return page[:page.index(start) + len(start)] + "\n" + block + "\n" + page[page.index(end):]
+    return replace_block(page, "traces", block)
 
 
 def main():
@@ -59,7 +67,7 @@ def main():
     if args.check:
         if built != page:
             sys.exit("index.html is not current; run python3 scripts/build_home.py")
-        print("Home page trace summaries are current")
+        print("Home page route and trace summaries are current")
         return
     HOME.write_text(built)
 

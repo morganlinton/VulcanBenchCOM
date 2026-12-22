@@ -1,41 +1,74 @@
-// Daylight is the default. Dusk is local to the summit in this tab.
+// Approximate sunrise and sunset over Lake Tahoe using NOAA's solar equations.
+// https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+// Work in UTC at the lake's longitude, independent of the visitor's time zone.
 (function () {
+  const {PI, sin, cos, acos, tan} = Math;
+  const minute = 60000;
+  const day = 1440 * minute;
+  const degree = PI / 180;
+  const latitude = 39.1 * degree;
+  const longitude = -120.03;
+
+  function sunlight(midnight) {
+    const year = new Date(midnight).getUTCFullYear();
+    const start = Date.UTC(year, 0, 1);
+    const angle = 2 * PI * (midnight - start) / (Date.UTC(year + 1, 0, 1) - start);
+    const correction = 229.18 * (0.000075 + 0.001868*cos(angle) - 0.032077*sin(angle)
+      - 0.014615*cos(2*angle) - 0.040849*sin(2*angle));
+    const declination = 0.006918 - 0.399912*cos(angle) + 0.070257*sin(angle)
+      - 0.006758*cos(2*angle) + 0.000907*sin(2*angle)
+      - 0.002697*cos(3*angle) + 0.00148*sin(3*angle);
+    const noon = midnight + (720 - 4 * longitude - correction) * minute;
+    const halfDay = 4 * minute / degree * acos(cos(90.833 * degree) / (cos(latitude) * cos(declination))
+      - tan(latitude) * tan(declination));
+    return {rise: Math.round(noon - halfDay), set: Math.round(noon + halfDay)};
+  }
+
   const hero = document.querySelector(".hero");
   const light = hero.querySelector(".light-toggle");
-  function setDusk(enabled) {
-    hero.classList.toggle("dusk", enabled);
-    const label = enabled ? "Daylight" : "Dusk";
+  let overrideUntil = 0;
+  try { overrideUntil = Number(sessionStorage.getItem("vb-light-until")); } catch {}
+  let timer;
+  function update(switchLight = false) {
+    const now = Date.now();
+    // Use the date at the lake, including when sunset falls on the next UTC date.
+    const midnight = Math.floor((now + longitude * 4 * minute) / day) * day;
+    const {rise, set} = sunlight(midnight);
+    const dusk = now < rise || now >= set;
+    const next = now < rise ? rise : now < set ? set : sunlight(midnight + day).rise;
+    if (switchLight) {
+      overrideUntil = overrideUntil === next ? 0 : next;
+      try { sessionStorage.setItem("vb-light-until", String(overrideUntil)); } catch {}
+    }
+    const manual = overrideUntil === next;
+    const dark = manual ? !dusk : dusk;
+    hero.classList.toggle("dusk", dark);
+    const label = dark ? "Daylight" : "Dusk";
     light.querySelector("span").textContent = label;
-    light.title = "Switch to " + label.toLowerCase();
+    light.title = manual ? "Return to Lake Tahoe " + label.toLowerCase()
+      : "Switch to " + label.toLowerCase() + " until " + (dusk ? "sunrise" : "sunset") + " at Lake Tahoe";
+    clearTimeout(timer);
+    timer = setTimeout(update, next - now);
   }
-  light.addEventListener("click", () => {
-    const enabled = !hero.classList.contains("dusk");
-    setDusk(enabled);
-    try { sessionStorage.setItem("vb-dusk", String(enabled)); } catch {}
+  light.addEventListener("click", () => update(true));
+  window.addEventListener("pageshow", () => update());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) update();
   });
-  let dusk = false;
-  try { dusk = sessionStorage.getItem("vb-dusk") === "true"; } catch {}
-  setDusk(dusk);
+  update();
   light.hidden = false;
 })();
 
-// The static route artwork stays in place until the animated version is ready.
-(async function () {
+// The inline route doubles as the static fallback. Measure the visible artwork
+// directly so a separate SVG request or a hidden path cannot block playback.
+(function () {
   "use strict";
-  const scene = document.querySelector(".landscape");
+  const art = document.querySelector(".landscape svg");
   const toggle = document.querySelector(".motion-toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!scene || !toggle || !("IntersectionObserver" in window)) return;
-
-  const response = await fetch("assets/art/route.svg");
-  if (!response.ok) return;
-  const art = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
   const banner = art.querySelector("#banner");
   const emblem = art.querySelector("#emblem");
-  if (!banner || !emblem) return;
-  art.setAttribute("focusable", "false");
-  art.style.display = "none";
-  scene.append(art);
+  if (!banner.getTotalLength || !banner.getPointAtLength) return;
 
   // Sample the two original logo paths once. Use the same cloth coordinates
   // for the printed mark, both hems and the notched fly edge.
@@ -104,7 +137,7 @@
     }
   }
 
-  let visible = false, paused = false, frame, previous, time = 0;
+  let visible = true, paused = reduced.matches, frame, previous, time = 0;
   function draw(now) {
     if (now - previous >= 32) {
       time += Math.min(now-previous, 75)/1000;
@@ -116,29 +149,30 @@
   }
   function update() {
     cancelAnimationFrame(frame);
-    const enabled = !reduced.matches;
-    toggle.hidden = !enabled;
-    scene.classList.toggle("moving", enabled);
-    art.style.display = enabled ? "block" : "none";
-    if (!enabled || !visible || paused || document.hidden) return;
+    toggle.classList.toggle("paused", paused);
+    toggle.title = (paused ? "Play" : "Pause") + " flag and snow";
+    toggle.setAttribute("aria-label", toggle.title);
+    if (!visible || paused || document.hidden) return;
     previous = performance.now();
     frame = requestAnimationFrame(draw);
   }
   toggle.addEventListener("click", () => {
     paused = !paused;
-    toggle.classList.toggle("paused", paused);
-    toggle.setAttribute("aria-label", (paused ? "Play" : "Pause") + " flag and snow");
     update();
   });
+  reduced.addEventListener("change", () => {
+    paused = reduced.matches;
+    update();
+  });
+  document.addEventListener("visibilitychange", update);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(art);
+  }
   flag(0);
   snow(0);
-  reduced.addEventListener("change", update);
-  document.addEventListener("visibilitychange", update);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    update();
-  }).observe(scene);
-})().catch(() => {
-  // The original artwork is the fallback for browsers without SVG geometry support.
-  document.querySelector(".landscape")?.classList.remove("moving");
-});
+  update();
+  toggle.hidden = false;
+})();
