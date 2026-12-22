@@ -176,3 +176,37 @@
   update();
   toggle.hidden = false;
 })();
+
+// Keep a single summit visible for mouse, keyboard and touch users.
+(function () {
+  const map = document.querySelector(".peak-map");
+  const peaks = map.querySelectorAll(".peak");
+  function show(active) {
+    for (const peak of peaks) {
+      peak.setAttribute("aria-expanded", String(peak === active));
+    }
+  }
+  for (const peak of peaks) {
+    peak.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") show(peak);
+    });
+    peak.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") show(null);
+    });
+    peak.addEventListener("focus", () => {
+      if (peak.matches(":focus-visible")) show(peak);
+    });
+    peak.addEventListener("blur", () => show(null));
+    peak.addEventListener("click", () => {
+      show(peak.getAttribute("aria-expanded") === "true" ? null : peak);
+    });
+  }
+  document.addEventListener("pointerdown", event => {
+    if (!map.contains(event.target)) show(null);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") show(null);
+  });
+  show(null);
+  map.hidden = false;
+})();
