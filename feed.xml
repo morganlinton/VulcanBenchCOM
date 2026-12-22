@@ -7,6 +7,13 @@
     <description>VulcanBench product updates and technical reports: suite-specific scores, reasoning effort, Code quality, runtime, tokens and estimated API costs.</description>
     <language>en</language>
     <item>
+      <title>The little details behind VulcanBench</title>
+      <link>https://vulcanbench.com/blog/05-the-little-details-behind-vulcanbench.html</link>
+      <guid>https://vulcanbench.com/blog/05-the-little-details-behind-vulcanbench.html</guid>
+      <pubDate>Tue, 22 Dec 2026 19:30:00 +0000</pubDate>
+      <description>I wanted a little snow on the homepage. Then I wanted it to snow when it snowed in Tahoe. Here’s how the mountains, the sunset and a tiny flag came together.</description>
+    </item>
+    <item>
       <title>Trace analytics, Harbor support and the Hamel Test</title>
       <link>https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html</link>
       <guid>https://vulcanbench.com/blog/04-trace-analytics-harbor-hamel-test.html</guid>

@@ -1,0 +1,200 @@
+/* A small guide on the homepage, with the full weather controls on its own page. */
+.summit-info, .tahoe-panel button {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--ink); background: #ffffffed; border: 1px solid #16161533; cursor: pointer;
+}
+.summit-info:hover, .tahoe-panel button:hover { background: white; border-color: var(--ink); }
+body:has(.tahoe-panel[open]) { overflow: hidden; }
+.tahoe-panel {
+  margin: auto; width: min(414px, 100% - 28px); max-height: 92dvh; border: 0;
+  color: var(--ink); border-radius: 18px; box-shadow: 0 22px 80px #10182040;
+}
+.tahoe-panel::backdrop { background: #10182066; backdrop-filter: blur(4px); }
+.tahoe-panel button { position: absolute; right: 14px; top: 14px; z-index: 1; font: 400 24px var(--text); }
+.panel-sky, .mountain-story {
+  position: relative; overflow: hidden; isolation: isolate; color: white;
+  background: url("assets/art/stars.svg") top right / 580px auto,
+    radial-gradient(ellipse 77% 120% at 88% 108%, #ffcba0 6%, #ee936d 29%, #565589 58%, #131f39 91%);
+}
+.panel-sky::before, .mountain-story::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/art/summit.webp?v=2") right bottom / auto 100% no-repeat;
+  filter: sepia(.4) hue-rotate(180deg) brightness(1.2);
+}
+.panel-sky { padding: 31px 26px 52px; }
+.panel-sky::before { right: -52px; }
+.panel-sky .eyebrow, .mountain-story .eyebrow { color: #eef1ff; }
+.home .panel-sky h2 { margin-top: 12px; font-size: 32px; line-height: 1.04; }
+.panel-copy { padding: 22px 26px 26px; font-size: 15px; }
+.panel-copy p { margin: 0; }
+.panel-copy [role="status"] { border-top: 1px solid var(--hairline); margin: 18px 0; padding-top: 16px; }
+.panel-copy #observation { white-space: pre-line; margin-top: 5px; font-size: 13px; line-height: 1.8; color: var(--soft); }
+.panel-copy .btn { width: 100%; padding-inline: 10px; font-size: 14px; }
+
+/* Use the same coordinate system and light as the homepage. */
+.mountains .hero {
+  position: relative; isolation: isolate; padding: 0; overflow: hidden; border-bottom: 1px solid var(--hairline);
+  min-height: min(36vw, 540px);
+}
+.mountains .hero .wrap-wide { padding-block: clamp(50px, 5vw, 76px); }
+.tahoe-clock:not(:empty) { border-left: 1px solid currentColor; line-height: 1; padding-left: 12px; }
+.mountains .hero p { max-width: 420px; }
+.mountains .cta[hidden], .hero:not(.manual-light, .custom-weather) #restore { display: none; }
+#blizzard { min-width: 155px; }
+.weather-desk { padding-block: 26px 40px; }
+#blizzard[data-storm] svg { display: none; }
+.station-line { display: flex; align-items: center; gap: 5px 15px; flex-wrap: wrap; font-size: 14px; }
+#weather-mode { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; }
+#weather-mode::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--status, #929596);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--status, #929596) 13%, transparent); margin-left: 4px;
+}
+#weather-mode[data-state=live] { --status: #119766; }
+#weather-mode[data-state=custom] { --status: var(--orange); }
+.station-line #observation { color: var(--faint); font-size: 13px; }
+.weather-inputs { display: grid; grid-template-columns: 1.15fr 1fr 1.2fr; margin-top: 23px; }
+.weather-inputs > * { min-width: 0; }
+.weather-inputs > :not(:last-child) { padding-right: clamp(20px, 3vw, 48px); }
+.weather-inputs > div { border-left: 1px solid var(--hairline); padding-left: clamp(20px, 3vw, 48px); }
+.weather-inputs fieldset { border: none; }
+.weather-inputs legend, .weather-inputs div > label[for] {
+  display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 11px;
+  font-size: 16px; font-weight: 590; letter-spacing: -.025em;
+}
+.weather-inputs output { font: 500 13px var(--mono); letter-spacing: 0; color: var(--hue); }
+.snow-switch { display: flex; gap: 2px; background: var(--paper-2); padding: 4px; border-radius: 9px; border: 1px solid var(--hairline-soft); }
+.snow-switch label {
+  flex: auto; position: relative; display: grid; place-items: center; border-radius: 6px; color: var(--soft);
+  font-size: 14px; line-height: 34px; font-weight: 520; letter-spacing: -.01em; padding-inline: 5px;
+}
+.snow-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.snow-switch label:has(:checked) { color: white; background: var(--ink); box-shadow: 0 1px 3px #1112; }
+.snow-switch label:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 1px; }
+.snow-switch label:hover:not(:has(:checked)) { background: #e8e8e7; }
+.wind-direction { display: grid; grid-template-columns: minmax(0, 1fr) 80px; column-gap: 20px; align-items: center; }
+.wind-dial { grid-area: 1/2/3; font: 500 10px var(--mono); }
+.wind-dial svg { display: block; }
+#needle { transform-origin: center; }
+.weather-inputs input[type="range"] {
+  appearance: none; cursor: pointer; display: block; height: 44px; width: 100%; accent-color: var(--orange);
+  background: linear-gradient(to right, var(--orange) var(--fill), #dedfdf var(--fill)) center / 100% 4px no-repeat;
+}
+.weather-inputs input::-webkit-slider-thumb {
+  appearance: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;
+  background: var(--orange); box-shadow: 0 1px 4px #16161540;
+}
+.weather-inputs input::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid white;
+  background: var(--orange); box-shadow: 0 1px 4px #16161540;
+}
+
+.field-notes { padding-block: 54px 0; position: relative; }
+.field-notes::before { content: ""; position: absolute; inset: 0 32px auto; border-top: 1px solid var(--hairline); }
+.field-notes h2 { margin: 14px 0 32px; font-size: clamp(32px, 3.6vw, 48px); letter-spacing: -.05em; }
+.notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px 48px; }
+.notes-grid h3 { font-size: 24px; letter-spacing: -.037em; }
+.notes-grid p { font-size: 17px; color: var(--soft); margin-top: 10px; line-height: 1.65; }
+.notes-grid article:nth-child(n+3) { border-top: 1px solid var(--hairline); padding-top: 28px; }
+.ridge-plate, .day-plate { position: relative; overflow: hidden; aspect-ratio: 2.35; border-radius: 12px; margin-bottom: 24px; }
+.ridge-plate { background: linear-gradient(150deg, #f4f4f3, #e6e8eb); }
+.ridge-plate img, .ridge-plate svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.ridge-plate text { font: 500 43px var(--mono); }
+.day-plate {
+  background: url("assets/art/stars.svg") center / cover, radial-gradient(ellipse 105% 115% at 68% 116%, #ffb481 15%, #a56b72 38%, #3d4c78 70%, #14213b 98%);
+  color: white;
+}
+.day-plate svg { position: absolute; width: 100%; top: 9%; }
+.day-plate > div { display: flex; justify-content: space-between; position: absolute; inset: auto 0 0; padding: 5% 6% 3%; background: linear-gradient(transparent, #0a142e96); font: 500 clamp(11px, 1.17vw, 14px) var(--mono); }
+.mountain-story { display: block; border-radius: 12px; margin-top: 50px; padding: 40px; }
+.mountain-story:hover { text-decoration: none; }
+.mountain-story .forward { margin-top: 16px; }
+.mountain-story:hover .forward::after { transform: translateX(5px); }
+.story-heading { display: block; font-size: clamp(25px, 2.6vw, 34px); line-height: 1.1; font-weight: 620; letter-spacing: -.045em; margin-top: 16px; max-width: 60%; }
+
+@media (max-width: 1030px) {
+  .weather-inputs > :not(:last-child) { padding-right: 18px; }
+  .weather-inputs > div { padding-left: 18px; }
+  .wind-direction { grid-template-columns: minmax(0,1fr) 62px; column-gap: 9px; }
+  .wind-dial svg { width: 62px; }
+  .snow-switch label { font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .weather-inputs { grid-template-columns: 1fr 1fr; gap: 22px 0; }
+  .weather-inputs > fieldset:first-child { grid-column: 1/-1; padding: 0; }
+  .weather-inputs > div:nth-child(2) { padding-left: 0; border: none; }
+  .notes-grid { gap: 24px; }
+}
+@media (max-width: 700px) {
+  .mountains .hero { padding-bottom: 58vw; }
+  .mountains .hero .wrap-wide { padding-block: 32px 10px; }
+  .mountains .hero h1 { font-size: clamp(41px, 10.8vw, 58px); margin-top: 14px; }
+  .mountains .hero h1 br { display: none; }
+  .mountains .hero p { margin-top: 15px; font-size: 16px; }
+  .mountains .hero .cta { margin-top: 16px; }
+  .mountains .cta .btn { flex: none; gap: 7px; min-height: 42px; padding: 8px 12px; }
+  #blizzard { min-width: 137px; }
+  .weather-desk { padding-block: 20px 25px; }
+  .weather-inputs { gap: 13px 0; margin-top: 13px; }
+  .weather-inputs legend, .weather-inputs div > label[for] { margin-bottom: 4px; font-size: 15px; }
+  .weather-inputs output { font-size: 12px; }
+  .weather-inputs > div > label[for] { flex-wrap: wrap; gap: 0 8px; }
+  .weather-inputs > :not(:last-child) { padding-right: 12px; }
+  .weather-inputs > div { padding-left: 12px; }
+  .wind-direction { display: block; position: relative; }
+  .wind-dial { position: absolute; top: 0; right: 0; }
+  .wind-dial svg { width: 45px; height: 45px; }
+  .weather-inputs output { flex: 0 0 100%; }
+  .weather-inputs input[type="range"] { height: 36px; }
+  .station-line { gap: 4px; align-items: flex-start; flex-direction: column; }
+  .station-line #observation { min-height: 20px; font-size: 12px; }
+  .field-notes { padding-top: 36px; }
+  .field-notes::before { inset-inline: 20px; }
+  .notes-grid { display: block; }
+  .notes-grid article + article { margin-top: 32px; }
+  .notes-grid p { font-size: 16px; }
+  .notes-grid h3 { font-size: 22px; }
+  .day-plate > div { font-size: min(3.1vw,14px); }
+  .mountain-story { padding: 28px 22px 75px; }
+  .mountain-story::before { background-size: auto 62%; right: -65px; }
+  .story-heading { max-width: 100%; }
+}
+@media (max-width: 370px) {
+  .wind-dial { display: none; }
+  .mountains .cta .btn { font-size: 13px; }
+  .mountains .cta svg { display: none; }
+  #blizzard { min-width: 116px; }
+}
+
+/* One ridge, two skies. The native range works with touch and arrow keys. */
+.tahoe-compare { margin-top: 34px; }
+.split-view {
+  --day: 48%; position: relative; overflow: hidden; aspect-ratio: 2.45; border-radius: 12px;
+  background: url("assets/art/route.svg") center top / 100% auto,
+    url("assets/art/summit.webp?v=2") center top / 100% auto, #f7f7f6;
+}
+.split-day, .split-dusk, .split-dusk::before, .split-dusk::after, .split-view input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.split-dusk {
+  clip-path: inset(0 0 0 var(--day)); color: white; text-align: right;
+  background: url("assets/art/stars.svg") top right / 85% auto, radial-gradient(ellipse 74% 110% at 79% 104%, #ffd6a6 4%, #f59b73 34%, #926484 54%, #344674 73%, #111b31 100%);
+}
+.split-dusk::before {
+  content: ""; background: linear-gradient(transparent 52%, #00193a 120%), url("assets/art/summit.webp?v=2") center top / 100% auto no-repeat, linear-gradient(#fff9f4 40%, #fcb694 62%, #8786ae 78%, #486293);
+  background-blend-mode: screen, multiply, normal;
+  mask: url("assets/art/summit.webp?v=2") center top / 100% auto no-repeat;
+}
+.split-dusk::after { content: ""; background: url("assets/art/route.svg") center top / 100% auto no-repeat; }
+.split-view span { position: relative; z-index: 1; display: inline-block; margin: 3%; text-transform: uppercase; font: 500 clamp(10px, 1.4vw, 14px) var(--mono); letter-spacing: .075em; }
+.split-view input { opacity: 0; cursor: ew-resize; z-index: 2; }
+.split-handle { position: absolute; left: var(--day); width: 2px; background: white; height: 100%; box-shadow: 0 0 5px #0004; }
+.split-handle::after {
+  content: "‹  ›"; position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: pre;
+  display: grid; place-items: center; background: white; border-radius: 50%; width: 38px; height: 38px;
+  color: var(--ink); font: 500 21px/1 var(--text); box-shadow: 0 1px 10px #10182050;
+}
+.split-view:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 3px; }
+.tahoe-compare figcaption { color: var(--faint); font-size: 14px; margin-top: 10px; }
+@media (max-width: 600px) {
+  .split-view { aspect-ratio: 2; }
+  .split-handle::after { width: 29px; height: 29px; font-size: 16px; }
+}

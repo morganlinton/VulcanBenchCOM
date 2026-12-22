@@ -26,6 +26,19 @@ class HomeTests(unittest.TestCase):
         self.assertIn('class="motion-toggle"', self.page)
         self.assertIn('class="light-toggle"', self.page)
 
+    def test_mountain_guide_shares_the_homepage_scene(self):
+        guide = home.MOUNTAINS.read_text()
+        self.assertEqual(home.render_mountains(guide, self.page), guide)
+        self.assertIn('href="behind-the-mountains.html"', self.page)
+        self.assertIn('class="tahoe-panel"', self.page)
+        self.assertNotIn('class="weather-desk"', self.page)
+        for control in ("speed", "bearing", "blizzard", "restore"):
+            self.assertEqual(guide.count(f'id="{control}"'), 1)
+        post = "blog/05-the-little-details-behind-vulcanbench.html"
+        self.assertIn(f'href="{post}"', guide)
+        self.assertIn('href="../behind-the-mountains.html"', (home.ROOT / post).read_text())
+        self.assertIn(f"<link>https://vulcanbench.com/{post}</link>", (home.ROOT / "feed.xml").read_text())
+
     def test_peak_labels_match_visible_route_markers(self):
         route = home.ROUTE.read_text()
         peaks = re.findall(r'<button [^>]*class="peak".*?</button>', self.page, re.S)

@@ -5,6 +5,7 @@
 {"path": "leaderboard.html", "title": "Frontier v4 leaderboard", "kind": "Shortcut", "tags": "pareto chart scores cost time tokens"},
 {"path": "eval-suite-builder.html#waitlist", "title": "Join the Eval Studio waitlist", "kind": "Shortcut", "tags": "eval suite builder coming soon"},
 {"path": "ai-safety.html", "title": "VulcanBench AI Safety, the next suite", "kind": "Page", "tags": ""},
+{"path": "behind-the-mountains.html", "title": "Behind the mountains", "kind": "Page", "tags": "Lake Tahoe Mount Rose dusk snow weather wind"},
 {"path": "benchmark-your-model.html", "title": "Benchmark your model", "kind": "Page", "tags": ""},
 {"path": "benchmarks.html", "title": "Benchmarks", "kind": "Page", "tags": ""},
 {"path": "blog.html", "title": "Blog", "kind": "Page", "tags": ""},
@@ -106,6 +107,7 @@
 {"path": "blog/02-vulcanbench-safety-v1.html", "title": "Introducing VulcanBench Safety v1", "kind": "Blog", "tags": ""},
 {"path": "blog/03-one-to-three-eval-suites.html", "title": "VulcanBench is moving from one to three eval suites", "kind": "Blog", "tags": ""},
 {"path": "blog/04-trace-analytics-harbor-hamel-test.html", "title": "Trace analytics, Harbor support and the Hamel Test", "kind": "Blog", "tags": ""},
+{"path": "blog/05-the-little-details-behind-vulcanbench.html", "title": "The little details behind VulcanBench", "kind": "Blog", "tags": "Lake Tahoe homepage mountains"},
 {"path": "blog/report-01-how-claude-fable-5-2-thinks.html", "title": "How Claude Fable 5.2 thinks", "kind": "Blog", "tags": ""},
 {"path": "blog/report-02-how-gemini-4-neon-thinks.html", "title": "How Gemini 4 Neon thinks", "kind": "Blog", "tags": ""},
 {"path": "build-offs/01-ski-sim.html", "title": "Ski simulators: Chamonix Ski Sim and Tahoe Ski Adventures", "kind": "Build-off", "tags": ""}
