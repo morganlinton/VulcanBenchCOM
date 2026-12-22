@@ -44,7 +44,7 @@ Static marketing + results site for [VulcanBench](https://github.com/morganlinto
 ## Assets
 - `assets/art/summit.webp` and `assets/art/route.svg`: shared mountain and summit flag artwork. Keep their aspect ratios and registration in sync.
 - `assets/fonts/` and `assets/icons/`: local Inter and IBM Plex Mono fonts from Fontsource, and the GitHub icon from @lobehub/icons-static-svg. License files are alongside the assets.
-- `assets/mark.svg`: monochrome mark in the masthead and footer. `assets/logo.png` is the square icon.
+- `assets/mark.svg`: monochrome mark in the masthead and footer. `assets/mark.png` is its transparent square export for browser icons and structured data. `assets/logo.png` is retained for the historical PDF renderers.
 - `assets/og-image.jpg`: 1200×630 social share image (saved at 2x), rendered by `python3 scripts/build_og.py` from the summit illustration and local fonts; after changing it, raise the `?v=` number on the `og:image` and `twitter:image` addresses so sites fetch the new one
 - `assets/cards/reportN-*.png`: per-report model cards and evals cards (3200×1800)
 - `assets/reports/*.pdf`: full technical report PDFs
