@@ -58,7 +58,7 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 </head>
 <body class="at-home">
 
@@ -95,7 +95,16 @@
       <a class="btn" href="#trace">Review your traces</a>
     </div>
   </div>
-  <button class="motion-toggle" type="button" aria-label="Pause flag and snow" hidden></button>
+  <div class="summit-controls">
+    <button class="light-toggle" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path class="moon" d="M20.6 14.2A9 9 0 0 1 9.8 3.4a9 9 0 1 0 10.8 10.8Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      </svg>
+      <span>Dusk</span>
+    </button>
+    <button class="motion-toggle" type="button" aria-label="Pause flag and snow" hidden></button>
+  </div>
 </section>
 
 <section class="tools wrap-wide" aria-label="VulcanBench tools">
@@ -137,13 +146,16 @@
     <div>
       <div class="eyebrow">Quick start</div>
       <h2>Build and run your first suite</h2>
-      <p><a href="https://github.com/morganlinton/VulcanBench#quick-start">Set up VulcanBench</a>, start Docker and run <code>make sandbox-image</code>. The example creates a local suite with one Python bug to fix. It checks the reference fix against hidden tests before running a scripted agent.</p>
-      <p>For your own benchmark, replace the example in <code>~/vulcanbench-suites/my-bench/fix-slug/</code> with your code, issue, tests and reference fix before validation. Add more tasks, then freeze the suite to compare models on the same work.</p>
+      <ol class="setup-steps">
+        <li><b>Prepare the sandbox</b><p><a href="https://github.com/morganlinton/VulcanBench#quick-start">Set up VulcanBench</a>, start Docker and run <code>make sandbox-image</code>.</p></li>
+        <li><b>Start with a Python bug</b><p>Use the example as is, or replace the starter files in <code>~/vulcanbench-suites/my-bench/fix-slug/</code> with your code, issue, tests and reference fix before validation.</p></li>
+        <li><b>Check the fix and run the suite</b><p>Validate each fix against the hidden tests. Add your tasks, then freeze the suite so every agent gets the same work.</p></li>
+      </ol>
       <a class="forward" href="https://github.com/morganlinton/VulcanBench#build-your-own-benchmark">Read the custom suite guide</a>
     </div>
     <div class="example">
       <div class="terminal">
-        <div><span>Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></div>
+        <div><span><b aria-hidden="true">&gt;_</b> Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></div>
         <pre><code id="commands">vulcanbench suite init my-bench
 vulcanbench suite new-task my-bench --task fix-slug
 
@@ -155,7 +167,7 @@ vulcanbench suite freeze my-bench
 vulcanbench run --suite my-bench \
   --model mock:synthetic --no-judges</code></pre>
       </div>
-      <p class="note">This demo needs no API key and costs nothing to run. The scripted agent misses the bug. <a href="#trace">Review the trace</a> to see what it tried.</p>
+      <p class="note">Free to run with no API key. <a href="#trace">Review the trace</a> to see why the scripted agent missed the bug.</p>
     </div>
   </div>
 </section>
@@ -282,39 +294,40 @@ vulcanbench run --suite my-bench \
   </div>
 </section>
 
-<section><div class="wrap-wide">
+<section class="latest"><div class="wrap-wide">
+    <div class="eyebrow">Frontier v4</div>
     <div class="section-top"><h2>Latest reports</h2><a class="forward" href="benchmarks.html">All reports</a></div>
     <div class="report-list">
     <a class="report-row lab-meta" href="benchmarks/swe-v4-muse-ember11-v336.html">
-      <div class="no">Frontier<b>v4</b></div>
+      <div class="no">Meta</div>
       <div><div class="rtitle">Muse Ember 1.1 across every effort level</div>
       <div class="rsub">Best combined score 85.59, at High. 13 to 18 of 23 tasks passed, for $0.08 to $0.14 a task.</div>
       <div class="meta">December 15, 2026 &middot; 115 runs</div></div>
       <div class="arrow" aria-hidden="true">&rarr;</div>
     </a>
     <a class="report-row lab-amazon" href="benchmarks/swe-v4-amazon-ergo-v335.html">
-      <div class="no">Frontier<b>v4</b></div>
+      <div class="no">Amazon</div>
       <div><div class="rtitle">Amazon Ergo 1.0 on Frontier v4</div>
       <div class="rsub">14 of 23 tasks passed at Kiro&rsquo;s default effort. Combined score 85.11 on the 19 judged runs, or 70.31 counting the 4 unjudged as 0.</div>
       <div class="meta">December 9, 2026 &middot; 23 runs</div></div>
       <div class="arrow" aria-hidden="true">&rarr;</div>
     </a>
     <a class="report-row lab-openai" href="benchmarks/swe-v4-gpt62-astra-v333.html">
-      <div class="no">Frontier<b>v4</b></div>
+      <div class="no">OpenAI</div>
       <div><div class="rtitle">GPT-6.2 Astra across every effort level</div>
       <div class="rsub">Every hidden test passed at every level. Combined score 87.68 at Low to 89.42 at Max, and cheaper than GPT-6 Astra throughout.</div>
       <div class="meta">November 24, 2026 &middot; 115 runs</div></div>
       <div class="arrow" aria-hidden="true">&rarr;</div>
     </a>
     <a class="report-row lab-google" href="benchmarks/swe-v4-gemini4-neon-v332.html">
-      <div class="no">Frontier<b>v4</b></div>
+      <div class="no">Google</div>
       <div><div class="rtitle">Gemini 4 Neon across every effort level</div>
       <div class="rsub">17 of 23 tasks passed at Low, then all 23 from Medium up. Best combined score 87.87, at High.</div>
       <div class="meta">November 21, 2026 &middot; 92 runs</div></div>
       <div class="arrow" aria-hidden="true">&rarr;</div>
     </a>
     <a class="report-row lab-openai" href="benchmarks/swe-v4-gpt62-sol-v331.html">
-      <div class="no">Frontier<b>v4</b></div>
+      <div class="no">OpenAI</div>
       <div><div class="rtitle">GPT-6.2 Sol across every effort level</div>
       <div class="rsub">Every hidden test passed, and effort barely mattered: 88.44 to 89.01 across all five levels, for $0.23 to $0.55 a task.</div>
       <div class="meta">November 19, 2026 &middot; 115 runs</div></div>
@@ -328,16 +341,19 @@ vulcanbench run --suite my-bench \
     <h2>More from VulcanBench</h2>
     <div class="offers">
       <div>
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 3 27 7v8c0 6-5 11-11 14C10 26 5 21 5 15V7Z"/><path d="m11 15 4 4 7-8" stroke="var(--orange)"/></svg>
         <h3>AI safety</h3>
         <p>Can an agent finish the task and avoid harm? Our AI Safety suite is in development and has no results yet.</p>
         <a class="forward" href="ai-safety.html">Explore the suite</a>
       </div>
       <div>
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M2 27 12 9l5 9 4-6 9 15Z"/><path d="M12 9V2l7 2-7 2M10 14l2 1 2-1" stroke="var(--orange)"/></svg>
         <h3>Model build-off</h3>
         <p>Play two ski simulators built by Gemini and Claude Fable 5.2. The vote is a reader poll, not a benchmark.</p>
         <a class="forward" href="build-offs/01-ski-sim.html">Play and vote</a>
       </div>
       <div>
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3"/><path d="M10 13V9a6 6 0 1 1 12 0v4"/><path d="M16 20v3" stroke="var(--orange)" stroke-width="3"/></svg>
         <h3>Private evaluations</h3>
         <p>Get a private report on your model, fine-tune or agent using the same tests as our public benchmarks.</p>
         <a class="forward" href="benchmark-your-model.html">Benchmark your model</a>
@@ -367,7 +383,7 @@ vulcanbench run --suite my-bench \
   </div>
 </footer>
 
-<script src="site.js?v=20" defer></script>
-<script src="summit.js?v=1" defer></script>
+<script src="site.js?v=21" defer></script>
+<script src="summit.js?v=2" defer></script>
 </body>
 </html>

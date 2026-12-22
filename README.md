@@ -2,6 +2,10 @@
 
 Static marketing + results site for [VulcanBench](https://github.com/morganlinton/VulcanBench), the open-source coding benchmark.
 
+## Site search
+
+Run `python3 scripts/build_search.py` after adding, removing or retitling a page or updating the Frontier v4 board. The browser loads the static catalog on first search. Queries stay on the device.
+
 ## Pages
 - `index.html`: a CLI quick start, a local replay, patch and score walkthrough, the Eval Studio waitlist and recent reports. Run `python3 scripts/build_home.py` to refresh the Blendcore trace summaries from `assets/data/report-02/runs-traces.csv`.
 - `benchmarks.html`: suite-separated results: short notes on Frontier v5 (coming soon) and AI Safety (in development), then the Frontier v4 reports, then all earlier reports in a labeled archive

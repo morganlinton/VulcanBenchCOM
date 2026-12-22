@@ -1,3 +1,24 @@
+// Daylight is the default. Dusk is local to the summit in this tab.
+(function () {
+  const hero = document.querySelector(".hero");
+  const light = hero.querySelector(".light-toggle");
+  function setDusk(enabled) {
+    hero.classList.toggle("dusk", enabled);
+    const label = enabled ? "Daylight" : "Dusk";
+    light.querySelector("span").textContent = label;
+    light.title = "Switch to " + label.toLowerCase();
+  }
+  light.addEventListener("click", () => {
+    const enabled = !hero.classList.contains("dusk");
+    setDusk(enabled);
+    try { sessionStorage.setItem("vb-dusk", String(enabled)); } catch {}
+  });
+  let dusk = false;
+  try { dusk = sessionStorage.getItem("vb-dusk") === "true"; } catch {}
+  setDusk(dusk);
+  light.hidden = false;
+})();
+
 // The static route artwork stays in place until the animated version is ready.
 (async function () {
   "use strict";
