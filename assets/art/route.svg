@@ -12,8 +12,8 @@
   </defs>
   <path fill="url(#grid)" d="M0 0h1774v887H0z"/>
   <path d="M1205 313V64" stroke="#161615" stroke-width="6" stroke-linecap="round"/>
-  <path fill="url(#cloth)" d="M1205 71c80-34 125 34 211 2l-18 67 18 64c-86 32-131-36-211-2z"/>
-  <g transform="translate(1231 62) skewY(7) scale(1.45)" fill="white">
+  <path id="banner" fill="url(#cloth)" d="M1205 71c80-34 125 34 211 2l-18 67 18 64c-86 32-131-36-211-2z"/>
+  <g id="emblem" transform="translate(1231 62) skewY(7) scale(1.45)" fill="white">
     <path d="M21 24h17l20.45 35.5L50 74.2 26.1 32.8h6.8L50 62.5l1.74-3-17.24-29.7H24.4z"/>
     <path d="M41.38 24h6.79l12 20.8L72.12 24H79L60.23 56.52z"/>
   </g>

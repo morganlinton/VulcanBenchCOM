@@ -129,9 +129,18 @@ code { overflow-wrap: anywhere; }
 .home .hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; border-bottom: 1px solid var(--hairline); }
 .hero .wrap-wide { padding-block: clamp(58px, 5.3vw, 84px) clamp(64px, 5.8vw, 92px); }
 .landscape { position: absolute; bottom: 0; right: 0; z-index: -1; width: min(72%, 1080px); aspect-ratio: 2; }
-.landscape img, .landscape::after { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.landscape img, .landscape::after, .landscape svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
 .landscape img { mask-image: linear-gradient(to right, transparent 4%, black 33%); }
-.landscape::after { content: ""; background: url("assets/art/route.svg") center / contain no-repeat; mask-image: linear-gradient(to right, transparent 25%, #000 42%); }
+.landscape::after { content: ""; background: url("assets/art/route.svg") center / contain no-repeat; }
+.landscape.moving::after { content: none; }
+.landscape::after, .landscape svg { mask-image: linear-gradient(to right, transparent 25%, #000 42%); }
+.motion-toggle {
+  position: absolute; right: 18px; bottom: 16px; width: 36px; height: 36px;
+  border-radius: 50%; border: 1px solid #16161533; background: #ffffffde; cursor: pointer;
+}
+.motion-toggle::before { content: ""; display: block; margin: auto; width: 4px; height: 12px; border-inline: 3px solid var(--ink); }
+.motion-toggle.paused::before { width: 0; height: 0; border: 7px solid transparent; border-right: 0; border-left: 11px solid var(--ink); transform: translateX(1px); }
+.motion-toggle:hover { background: white; border-color: var(--ink); }
 .eyebrow, .article-head .rno {
   display: flex; align-items: center; gap: 11px;
   font: 500 12px/1.5 var(--mono); color: var(--soft); letter-spacing: .085em; text-transform: uppercase;
@@ -225,7 +234,7 @@ code { overflow-wrap: anywhere; }
   .terminal > div { padding-inline: 14px; }
 }
 @media (min-width: 1560px) {
-  .landscape img, .landscape::after { width: auto; aspect-ratio: 2; max-width: none; left: auto; }
+  .landscape img, .landscape::after, .landscape svg { width: auto; aspect-ratio: 2; max-width: none; left: auto; }
   .landscape { width: 50%; height: 94%; mask-image: linear-gradient(to right, transparent, #000 23%); }
 }
 @media (max-width: 1140px) {
@@ -235,7 +244,7 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .home section { padding-block: 44px; }
   .landscape { width: 87%; right: -13%; }
-  .landscape img, .landscape::after { mask-image: linear-gradient(to right, transparent 24%, black 48%); }
+  .landscape img, .landscape::after, .landscape svg { mask-image: linear-gradient(to right, transparent 24%, black 48%); }
   .hero p { width: 56%; }
   .cta { gap: 8px; }
   .cta .btn { padding-inline: 14px; font-size: 14px; }
@@ -244,7 +253,7 @@ code { overflow-wrap: anywhere; }
   .hero .wrap-wide { padding-block: 42px 0; }
   .home .hero { padding-bottom: calc(58vw + 18px); }
   .landscape { width: 116%; right: 0; }
-  .landscape img, .landscape::after { mask-image: none; }
+  .landscape img, .landscape::after, .landscape svg { mask-image: none; }
   .hero h1 { font-size: clamp(36px, 11.15vw, 64px); margin-top: 16px; }
   .hero p { width: 100%; margin-top: 18px; font-size: 16px; }
   .eyebrow { font-size: 11px; }
