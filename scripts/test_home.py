@@ -35,10 +35,22 @@ class HomeTests(unittest.TestCase):
             for field in ("min_to_inspect", "min_to_edit", "minutes"):
                 self.assertIn(f'{float(row[field]):.1f} min', panel)
 
-    def test_quick_start_uses_the_offline_demo(self):
-        self.assertIn("--task hello-world", self.page)
-        self.assertIn("--model mock:synthetic --sandbox local", self.page)
-        self.assertIn("docs/TASK_CONTRIBUTION.md", self.page)
+    def test_quick_start_runs_a_custom_suite(self):
+        tools = self.page.split('<section class="tools', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="#start"', tools)
+        self.assertNotIn("TASK_CONTRIBUTION.md", self.page)
+        self.assertIn("VulcanBench#build-your-own-benchmark", self.page)
+        commands = self.page.split('<code id="commands">', 1)[1].split("</code>", 1)[0]
+        lines = commands.replace("\\\n", "").splitlines()
+        steps = [" ".join(line.split()) for line in lines if line.strip()]
+        self.assertEqual(steps, [
+            "vulcanbench suite init my-bench",
+            "vulcanbench suite new-task my-bench --task fix-slug",
+            "vulcanbench suite validate my-bench --task fix-slug --sandbox docker",
+            "vulcanbench suite add-task my-bench --task fix-slug",
+            "vulcanbench suite freeze my-bench",
+            "vulcanbench run --suite my-bench --model mock:synthetic --no-judges",
+        ])
         self.assertIn("replay.html", self.page)
 
     def test_homepage_links_and_anchors(self):

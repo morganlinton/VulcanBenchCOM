@@ -15,13 +15,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="6F77AF64FA6EF59BA44CCE117545199C">
 <title>VulcanBench | build your own AI benchmarks and review traces</title>
-<meta name="description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
+<meta name="description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
 <link rel="canonical" href="https://vulcanbench.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="VulcanBench">
 <meta property="og:title" content="VulcanBench: build your own AI benchmarks and review traces">
-<meta property="og:description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
+<meta property="og:description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
 <meta property="og:url" content="https://vulcanbench.com/">
 <meta property="og:image" content="https://vulcanbench.com/assets/og-image.jpg?v=6">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VulcanBench: build your own AI benchmarks and review traces">
-<meta name="twitter:description" content="Build your own AI benchmarks with open-source tools, run coding agents against hidden tests and review their traces. Preview Eval Studio, our upcoming eval suite builder.">
+<meta name="twitter:description" content="Build benchmarks from your code, run your own eval suites and review agent traces with VulcanBench. Eval Studio, our visual suite builder, is coming soon.">
 <meta name="twitter:image" content="https://vulcanbench.com/assets/og-image.jpg?v=6">
 <meta name="twitter:image:alt" content="VulcanBench: build your own AI benchmarks and review traces">
 <link rel="icon" href="assets/mark.png" type="image/png">
@@ -52,7 +52,7 @@
       "name": "VulcanBench",
       "url": "https://vulcanbench.com/",
       "publisher": {"@id": "https://vulcanbench.com/#org"},
-      "description": "Open-source build your own AI benchmarks and review traces."
+      "description": "Open-source tools for building benchmarks, running eval suites and reviewing agent traces."
     }
   ]
 }
@@ -89,9 +89,9 @@
   <div class="wrap-wide">
     <div class="eyebrow">Open-source AI evaluation</div>
     <h1>Build your own<br>AI benchmarks<span>.</span></h1>
-    <p>Test coding agents on tasks from your codebase. Run the same hidden tests on each solution, then review the traces to see how each agent worked.</p>
+    <p>Turn bugs from your codebase into an eval suite. Run it against different coding agents, compare their scores and replay each run.</p>
     <div class="cta">
-      <a class="btn primary forward" href="#start">Get started</a>
+      <a class="btn primary forward" href="#start">Run your first suite</a>
       <a class="btn" href="#trace">View a sample trace</a>
     </div>
   </div>
@@ -104,9 +104,9 @@
       <path d="m4 14 20 11 20-11L24 4Z" fill="#fff2ec" stroke="var(--orange)"/>
       <path d="m18 14 4 2 8-4" stroke="var(--orange)"/>
     </svg>
-    <h2>Build a benchmark</h2>
-    <p>Give agents a bug your team fixed. Share the original code and issue. Keep the tests and reference fix hidden.</p>
-    <a class="forward" href="https://github.com/morganlinton/VulcanBench/blob/main/docs/TASK_CONTRIBUTION.md">Read the task guide</a>
+    <h2>Run your own evals</h2>
+    <p>Build a suite on your machine. Use the same hidden tests to grade every agent's fix.</p>
+    <a class="forward" href="#start">Try the CLI example</a>
   </div>
   <div>
     <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -126,7 +126,7 @@
       <circle cx="14" cy="22" r="3" stroke="var(--orange)"/><circle cx="14" cy="34" r="3"/><circle cx="34" cy="33" r="3" stroke="var(--orange)"/>
     </svg>
     <h2>Eval Studio <span class="soon">Coming soon</span></h2>
-    <p>Our eval suite builder will turn merged GitHub pull requests into benchmark tasks. You choose which ones to keep.</p>
+    <p>Our visual suite builder will turn merged GitHub pull requests into benchmark tasks. You choose which ones to keep.</p>
     <a class="forward" href="eval-suite-builder.html#waitlist">Join the waitlist</a>
   </div>
 </section>
@@ -135,23 +135,26 @@
   <div class="wrap-wide">
     <div>
       <div class="eyebrow">Quick start</div>
-      <h2>Run your first task</h2>
-      <p>Try the built-in <code>hello-world</code> task with a scripted agent. It runs offline after setup, with no API key or model fees. Open <code>replay.html</code> in the run folder to watch it back, or read the events in <code>trace.jsonl</code>.</p>
-      <p>For your own benchmark, start with a <a href="https://github.com/morganlinton/VulcanBench/tree/main/tasks/v1">sample task</a>. Replace the starting files, issue and tests, then validate your reference fix before comparing agents.</p>
-      <a class="forward" href="https://github.com/morganlinton/VulcanBench/blob/main/docs/QUICKSTART.md">Open the setup guide</a>
+      <h2>Build and run your first suite</h2>
+      <p><a href="https://github.com/morganlinton/VulcanBench#quick-start">Set up VulcanBench</a>, start Docker and run <code>make sandbox-image</code>. The example creates a local suite with one Python bug to fix. It checks the reference fix against hidden tests before running a scripted agent.</p>
+      <p>For your own benchmark, replace the example in <code>~/vulcanbench-suites/my-bench/fix-slug/</code> with your code, issue, tests and reference fix before validation. Add more tasks, then freeze the suite to compare models on the same work.</p>
+      <a class="forward" href="https://github.com/morganlinton/VulcanBench#build-your-own-benchmark">Read the custom suite guide</a>
     </div>
     <div class="example">
       <div class="terminal">
         <div><span>Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></div>
-        <pre><code id="commands">git clone https://github.com/morganlinton/VulcanBench.git
-cd VulcanBench
-make setup
-source .venv/bin/activate
+        <pre><code id="commands">vulcanbench suite init my-bench
+vulcanbench suite new-task my-bench --task fix-slug
 
-vulcanbench run --task hello-world \
-  --model mock:synthetic --sandbox local</code></pre>
+vulcanbench suite validate my-bench \
+  --task fix-slug --sandbox docker
+vulcanbench suite add-task my-bench --task fix-slug
+vulcanbench suite freeze my-bench
+
+vulcanbench run --suite my-bench \
+  --model mock:synthetic --no-judges</code></pre>
       </div>
-      <p class="note">Requires Python 3.12+, Git and Git LFS. Use the local sandbox only for the scripted demo. Run real agents in Docker.</p>
+      <p class="note">This demo needs no API key and costs nothing to run. The scripted agent misses the bug. Open <code>replay.html</code> in the run folder to see what it tried.</p>
     </div>
   </div>
 </section>
