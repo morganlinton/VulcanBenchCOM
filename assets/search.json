@@ -1,6 +1,7 @@
 [
 {"path": "index.html#start", "title": "Build and run your first suite", "kind": "Shortcut", "tags": "quick start CLI setup benchmark custom tasks run evals"},
 {"path": "index.html#trace", "title": "Review your own traces", "kind": "Shortcut", "tags": "replay patch scores trace.jsonl"},
+{"path": "index.html#analytics", "title": "Analyze traces and check your benchmark", "kind": "Shortcut", "tags": "trace analytics Harbor Terminal-Bench Hamel Test scan failures"},
 {"path": "leaderboard.html", "title": "Frontier v4 leaderboard", "kind": "Shortcut", "tags": "pareto chart scores cost time tokens"},
 {"path": "eval-suite-builder.html#waitlist", "title": "Join the Eval Studio waitlist", "kind": "Shortcut", "tags": "eval suite builder coming soon"},
 {"path": "ai-safety.html", "title": "VulcanBench AI Safety, the next suite", "kind": "Page", "tags": ""},
@@ -104,6 +105,7 @@
 {"path": "blog/01-why-i-started-vulcanbench.html", "title": "Why I started VulcanBench", "kind": "Blog", "tags": ""},
 {"path": "blog/02-vulcanbench-safety-v1.html", "title": "Introducing VulcanBench Safety v1", "kind": "Blog", "tags": ""},
 {"path": "blog/03-one-to-three-eval-suites.html", "title": "VulcanBench is moving from one to three eval suites", "kind": "Blog", "tags": ""},
+{"path": "blog/04-trace-analytics-harbor-hamel-test.html", "title": "Trace analytics, Harbor support and the Hamel Test", "kind": "Blog", "tags": ""},
 {"path": "blog/report-01-how-claude-fable-5-2-thinks.html", "title": "How Claude Fable 5.2 thinks", "kind": "Blog", "tags": ""},
 {"path": "blog/report-02-how-gemini-4-neon-thinks.html", "title": "How Gemini 4 Neon thinks", "kind": "Blog", "tags": ""},
 {"path": "build-offs/01-ski-sim.html", "title": "Ski simulators: Chamonix Ski Sim and Tahoe Ski Adventures", "kind": "Build-off", "tags": ""}

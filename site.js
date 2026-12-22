@@ -14,7 +14,7 @@
   });
 
   // Each trace viewer works independently. Without scripts all panels stay readable.
-  document.querySelectorAll("#trace .views").forEach(function (views) {
+  document.querySelectorAll("#trace .views, #analytics .views").forEach(function (views) {
     var buttons = views.querySelectorAll("button");
     function showView(active) {
       buttons.forEach(function (button) {
@@ -150,7 +150,7 @@
     if (!catalog) {
       status.textContent = "Loading pages...";
       try {
-        const response = await fetch(new URL("assets/search.json", root));
+        const response = await fetch(new URL("assets/search.json?v=2", root));
         if (!response.ok) throw new Error();
         catalog = (await response.json()).map(row => ({
           ...row, name: normalize(row.title), key: normalize([row.title, row.kind, row.tags, row.path].join(" "))
