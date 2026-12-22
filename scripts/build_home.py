@@ -71,7 +71,7 @@ def hero(board):
         '    <div class="cta"><a class="btn primary" href="https://github.com/morganlinton/VulcanBench">Get the tools on GitHub</a><a class="btn" href="eval-suite-builder.html">Join the Eval Studio waitlist</a></div>',
         "  </div>",
         '  <div class="suites">',
-        '    <a href="leaderboard.html"><small>The core suite we are known for</small><b>Frontier</b><span>Hard coding tasks, graded by hidden tests. The v4 results are up, and v5 is coming soon.</span></a>',
+        '    <a href="leaderboard.html"><small>The core suite we are known for</small><b>Frontier</b><span>AI models at every effort level, on real tasks engineers would do. No weird puzzles or exotic math problems. The v4 results are up, and v5 is coming soon.</span></a>',
         '    <a href="ai-safety.html"><small>The next suite, in development</small><b>AI Safety</b><span>Can you trust a model with your email, computer, code and money?</span></a>',
         "  </div>",
         "</section>",

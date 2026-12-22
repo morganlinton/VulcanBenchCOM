@@ -1,7 +1,8 @@
 # VulcanBench
 
-> Open-source tools for everyone to build evals and run benchmarks. Known for the
-> Frontier coding suite (v4 results are published, v5 is coming soon); an AI safety suite is in development.
+> Open-source tools for everyone to build evals and run benchmarks. Known for
+> Frontier, which benchmarks AI models across effort levels on real tasks engineers would do, not weird puzzles
+> or exotic math problems (v4 results are published, v5 is coming soon). An AI safety suite is in development.
 
 VulcanBench is run by Morgan Linton, Cofounder and CTO of Bold Metrics.
 The published results are for VulcanBench Frontier v4. Frontier v5 is coming soon and has no results on this site.
