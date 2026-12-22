@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+  <defs>
+    <pattern id="dust" patternUnits="userSpaceOnUse" width="263" height="149">
+      <path opacity=".6" d="M4 13h1v1H4zM51 56h1v1h-1zM68 7h1v1h-1zM206 58h1v1h-1zM247 86h1v1h-1zM145 118h1v1h-1zM127 86h1v1h-1zM163 126h1v1h-1zM93 93h1v1h-1zM73 138h1v1h-1zM223 128h1v1h-1z"/>
+      <circle cx="105" cy="48" r=".9" opacity=".65"/><circle cx="178" cy="77" r=".75"/>
+      <circle cx="32" cy="110" r="1" opacity=".4"/><circle cx="198" cy="30" r="1.2" opacity=".43"/>
+    </pattern>
+    <path id="glint" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+  </defs>
+  <path d="M0 0h800v360H0z" fill="url(#dust)"/>
+  <g opacity=".85">
+    <use href="#glint" x="112" y="105"/>
+    <use href="#glint" x="534" y="77"/>
+    <use href="#glint" x="722" y="238"/>
+    <circle cx="377" cy="112" r="1.7"/><circle cx="605" cy="27" r="1.4"/>
+    <circle cx="436" cy="31" r="1.15"/><circle cx="286" cy="269" r="1.5"/>
+    <circle cx="213" cy="168" r="1.2"/><circle cx="665" cy="131" r="1.4"/>
+    <circle cx="307" cy="206" r="1.65"/><circle cx="511" cy="180" r="1.1"/>
+  </g>
+</svg>

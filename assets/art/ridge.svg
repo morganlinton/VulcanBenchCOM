@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 887 443.5">
+  <defs>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset=".21" stop-color="white" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="white" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="white"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fade)" d="M0 410 150 363 199 340 224 325 243 328 286 307 313 310 357 283 390 278 434 257 463 262 498 254 521 229 544 217 556 196 574 188 587 178 602 157 610 160 618 165 631 182 645 187 672 206 690 209 711 227 730 228 751 238 765 245 784 232 797 234 829 213 849 218 867 228 887 230V444H0Z"/>
+</svg>
