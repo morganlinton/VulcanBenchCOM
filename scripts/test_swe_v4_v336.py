@@ -408,7 +408,7 @@ class EmberPageTests(unittest.TestCase):
         self.assertIn("<title>Muse Ember 1.1 across effort levels | VulcanBench</title>", self.page_html)
         self.assertIn("-heading\">Muse Ember 1.1 across every effort level</h1>", self.page_html)
         self.assertIn("intent/post?text=Muse%20Ember%201.1%20across%20every%20effort%20level%20on%20VulcanBench%20Frontier%20v4", self.page_html)
-        self.assertEqual(self.page_html.count('<script src="/share.js?v=2" defer></script>'), 1)
+        self.assertEqual(self.page_html.count('<script src="/share.js?v=4" defer></script>'), 1)
         self.assertIn("December 15, 2026", self.text)
         self.assertIn("Morgan Linton", self.text)
         self.assertNotIn(".pdf", self.page_html)

@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -85,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-gpt55-luna-v35.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-5.5 vs. GPT-5.6 Luna across every effort level</div>
         <div class="rsub">In Codex across four effort levels: combined score 49.80 to 78.46 from Low to Extra-high and Code quality 61.75 to 67.67. Ahead of Luna at Low and Medium, behind by less than one standard error at High and Extra-high; its API has no Max level. 1 to 11 of 23 tasks passed, at 8.2 to 20.8 minutes per task.</div>
@@ -94,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt55-luna-v35.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$1.79 to $4.56 per task at list API rates and 1.72M to 4.72M raw tokens per task across the four effort levels; 17 to 75 times Luna's cost at matched effort.</div>
@@ -134,6 +135,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -143,6 +145,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

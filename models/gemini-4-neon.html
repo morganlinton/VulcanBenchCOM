@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-google">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -85,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-gemini4-neon-v332.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Gemini 4 Neon across every effort level</div>
         <div class="rsub">In Antigravity across four effort levels (no Max): combined score 84.32 at Low, 87.48 at Medium, 87.87 at High and 87.70 at Extra-high. 17 of 23 tasks passed at Low and all 23 above; Code quality 66.15 to 69.07; 5.1 to 10.1 minutes per task. Low and Extra-high are judged on 22 runs: Grok 4.6&rsquo;s probe of codeccore returned malformed JSON twice.</div>
@@ -94,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gemini4-neon-v332.html#comparison">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Beside Claude Opus 5.5 and GPT-6.2 Sol</div>
         <div class="rsub">From Medium up Gemini 4 Neon sits 1.0 to 1.5 points behind GPT-6.2 Sol and about 3 behind Claude Opus 5.5, at $0.92 to $1.80 a task against $0.33 to $0.46 and $2.84 to $4.11. On the Frontier v4 board its High level ranks 43rd of 95 columns.</div>
@@ -103,7 +104,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gemini4-neon-v332.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$0.73 to $1.80 per task at list API rates and 0.91M to 2.45M raw tokens per task across the four effort levels; the whole sweep prices at $106.84 for 92 runs, $1.16 per task.</div>
@@ -152,6 +153,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -161,6 +163,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

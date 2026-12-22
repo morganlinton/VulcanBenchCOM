@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://vulcanbench.com/assets/cards/report10-opus5-effort.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -58,9 +58,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue">
 
 <header class="masthead">
   <div class="inner">
@@ -68,7 +68,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -104,14 +105,14 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>The cheapest setting wins; effort converts wrong answers into timeouts.</h2>
-    <table class="data"><caption class="sr-only">The cheapest setting wins; effort converts wrong answers into timeouts</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">The cheapest setting wins; effort converts wrong answers into timeouts</caption>
       <thead><tr><th>Effort</th><th>Score</th><th>pass@1</th><th>Wrong</th><th>Timed out</th><th>Cost</th><th>Tokens/task</th><th>Time/task</th><th>$/solved</th></tr></thead>
       <tbody>
         <tr><td class="model">low</td><td class="win">20/23</td><td class="win">87.0%</td><td>3</td><td class="win">0</td><td class="win">$14.07</td><td>53 K</td><td>5.2 min</td><td class="win">$0.70</td></tr>
         <tr><td class="model">medium</td><td>19/23</td><td>82.6%</td><td>3</td><td>1</td><td>$24.09</td><td>93 K</td><td>7.6 min</td><td>$1.27</td></tr>
         <tr><td class="model">high</td><td>18/23</td><td>78.3%</td><td class="win">1</td><td>4</td><td>$43.60</td><td>157 K</td><td>13.6 min</td><td>$2.42</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">Wrong = a finished run that failed the hidden tests; timed out = cut off at the 45-minute (large-repository) or 60-minute (xlarge) wall-clock budget, unchanged from Reports 07 and 08. Tokens are billed tokens; time is sandbox wall-clock.</p>
 
     <div class="findings-list">
@@ -125,7 +126,7 @@
   <section style="padding-top:8px;">
     <div class="section-label">Failure map</div>
     <h2>Seven tasks moved between settings; sixteen passed at all three.</h2>
-    <table class="data"><caption class="sr-only">Seven tasks moved between settings; sixteen passed at all three</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Seven tasks moved between settings; sixteen passed at all three</caption>
       <thead><tr><th>Task</th><th>low</th><th>medium</th><th>high</th></tr></thead>
       <tbody>
         <tr><td class="model">aiohttp-upgrade-deferred</td><td>&#10003;</td><td>&#10003;</td><td>&times; timed out, 45 min</td></tr>
@@ -136,7 +137,7 @@
         <tr><td class="model">sqlglot-canonicalize-internal-names</td><td>partial (0.50)</td><td>partial (0.50)</td><td>&times; timed out, 45 min</td></tr>
         <tr><td class="model">pennylane-trotter-fragmented</td><td>partial (0.40)</td><td>&times; timed out, 60 min</td><td>&times; timed out, 60 min</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">All five timeouts hit their wall-clock budget to the second; none was step-limited. A timeout scores 0.0 but is a different failure from a wrong answer. Partial scores below 1.0 count as unsolved.</p>
   </section>
 
@@ -178,6 +179,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -187,7 +189,7 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../site.js?v=16" defer></script>
+<script src="../share.js?v=4" defer></script>
 </body>
 </html>

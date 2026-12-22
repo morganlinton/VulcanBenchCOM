@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -85,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-gpt62-astra-v333.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-6.2 Astra across every effort level</div>
         <div class="rsub">In Codex across five effort levels: combined score 87.68 at Low, 88.89 at Medium, 89.26 at High, 89.05 at Extra-high and 89.42 at Max. Every task passed at every level, with every hidden test passed in all 115 runs; Code quality 67.27 to 74.53; 1.7 to 14.0 minutes per task. Every cell is judged on 23 runs by both judges.</div>
@@ -94,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt62-astra-v333.html#comparison">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Against GPT-6 Astra</div>
         <div class="rsub">GPT-6.2 Astra is cheaper than GPT-6 Astra at every level, $0.52 against $1.72 a task at Low and $2.42 against $2.57 at Max. It scores above GPT-6 Astra at Medium and High and level with it at Low, Extra-high and Max, with Code quality a little lower at every level. On the Frontier v4 board its Max level ranks 23rd of 100 columns.</div>
@@ -103,7 +104,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt62-astra-v333.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$0.52 to $2.42 per task at list API rates and 0.36M to 1.31M raw tokens per task across the five effort levels; the whole sweep prices at $135.69 for 115 runs, $1.18 per task.</div>
@@ -143,6 +144,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -152,6 +154,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

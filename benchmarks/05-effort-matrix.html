@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://vulcanbench.com/assets/cards/report5-effort-matrix.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -58,9 +58,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue">
 
 <header class="masthead">
   <div class="inner">
@@ -68,7 +68,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -107,7 +108,7 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>A tie on what they solve, a spread on everything else.</h2>
-    <table class="data"><caption class="sr-only">A tie on what they solve, a spread on everything else</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">A tie on what they solve, a spread on everything else</caption>
       <thead><tr><th>Model (effort)</th><th>Pass@1</th><th>Hard tier</th><th>Cost</th><th>Time</th><th>Refusals</th></tr></thead>
       <tbody>
         <tr><td class="model">Claude Fable 5 (low)</td><td>7/13</td><td>0.17</td><td>$22.35</td><td>104 min</td><td>2</td></tr>
@@ -115,7 +116,7 @@
         <tr><td class="model">Claude Opus 4.8 (low)</td><td>7/13</td><td>0.26</td><td class="win">$6.95</td><td class="win">37 min</td><td>0</td></tr>
         <tr><td class="model">Claude Opus 4.8 (high)</td><td>7/13</td><td class="win">0.42</td><td>$12.77</td><td>54 min</td><td>0</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">Aggregate on the 13-task common set (8 anchors + 5 hard-tier). <em>Hard tier</em> is the mean fraction of hidden tests passed across the five frontier-hard tasks. The two tasks Fable refused are excluded from all four configurations so the comparison is like-for-like.</p>
 
     <div class="findings-list">
@@ -165,6 +166,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -174,7 +176,7 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../site.js?v=16" defer></script>
+<script src="../share.js?v=4" defer></script>
 </body>
 </html>

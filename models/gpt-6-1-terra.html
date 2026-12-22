@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -84,8 +85,15 @@
   </div>
 
   <div class="report-list">
+    <a class="report-row" href="../leaderboard-v5.html">
+      <div class="no">Frontier<b>v5</b></div>
+      <div><div class="rtitle">GPT-6.1 Terra on the Frontier v5 leaderboard</div>
+      <div class="rsub">Score, cost and every run at Max effort on twelve real repositories, 30 minutes each, with no partial credit.</div>
+      <div class="meta">Current suite &middot; not comparable with Frontier v4 scores</div></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+    </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-terra-v329.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-6.1 Terra across every effort level</div>
         <div class="rsub">In Codex across five effort levels: combined score 74.95 at Low, 80.10 at Medium, 79.19 at High, 83.68 at Extra-high and 90.00 at Max. Tasks passed 13, 12, 15, 16 and 23 of 23, with every hidden test passed at Max; Code quality 66.55 to 76.59; 2.8 to 6.9 minutes per task. Every cell is judged on 23 runs.</div>
@@ -94,7 +102,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-terra-v329.html#comparison">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Beside Claude Opus 5.5, GPT-6.1 Sol and GPT-6 Astra</div>
         <div class="rsub">At Max GPT-6.1 Terra scores 90.00, between Claude Opus 5.5 (90.22) and GPT-6 Astra (89.30), and is the cheapest and fastest of the four at every level: $0.36 and 6.9 minutes a task at Max. On the Frontier v4 board its Max level ranks 16th of 80 columns.</div>
@@ -103,7 +111,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-terra-v329.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$0.11 to $0.36 per task at list API rates and 0.77M to 2.38M raw tokens per task across the five effort levels; the whole sweep prices at $22.49 for 115 runs, $0.20 per task.</div>
@@ -143,6 +151,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -152,6 +161,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

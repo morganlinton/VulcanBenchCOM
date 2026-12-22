@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -85,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-astra-fable51-v34.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-6 Astra vs. Fable 5.1 under a neutral Code quality panel</div>
         <div class="rsub">In Codex across five effort levels: combined score 87.43 to 89.30 from Low to Max and Code quality 70.31 to 76.26, second to Fable 5.1 at every effort on both. The faster model at every effort, at 3.8 to 10.3 minutes per task.</div>
@@ -94,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-astra-fable51-v34.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$1.48 to 2.57 per task at list API rates and 0.68M to 0.95M raw tokens per task across the five effort levels; the cheaper model at every effort, with a long-context upper bound that keeps it cheaper still.</div>
@@ -125,6 +126,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -134,6 +136,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

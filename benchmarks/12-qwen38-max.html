@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://vulcanbench.com/assets/cards/report12-qwen38-max.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -58,9 +58,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue">
 
 <header class="masthead">
   <div class="inner">
@@ -68,7 +68,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -105,14 +106,14 @@
   <section style="padding-top:20px;">
     <div class="section-label">Results</div>
     <h2>Accuracy falls at every step up the knob, and the default is the bottom.</h2>
-    <table class="data"><caption class="sr-only">Accuracy falls at every step up the knob, and the default is the bottom</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">Accuracy falls at every step up the knob, and the default is the bottom</caption>
       <thead><tr><th>Effort</th><th>pass@1</th><th>Solved</th><th>Wrong</th><th>Unfinished</th><th>Cost</th><th>Tokens/task</th><th>Time/task</th><th>$/solved</th></tr></thead>
       <tbody>
         <tr><td class="model">low</td><td class="win">81.2%</td><td class="win">56/69</td><td>3</td><td class="win">10</td><td>$42.09</td><td>188 K</td><td class="win">19.6 min</td><td class="win">$0.75</td></tr>
         <tr><td class="model">medium</td><td>71.0%</td><td>49/69</td><td class="win">0</td><td>20</td><td class="win">$38.81</td><td class="win">157 K</td><td>21.7 min</td><td>$0.79</td></tr>
         <tr><td class="model">xhigh (default)</td><td>55.1%</td><td>38/64</td><td class="win">0</td><td>26</td><td>$45.35</td><td>208 K</td><td>25.5 min</td><td>$1.19</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">pass@1 is the mean per-task success rate across attempts, so uneven attempt counts do not bias it. Wrong = a finished run that failed the hidden tests; unfinished = cut off at the wall-clock or step budget. The xhigh column has 64 runs rather than 69 because five died on 600-second provider-side API read timeouts and are excluded rather than scored zero. Qwen&rsquo;s documented effort enum is low/medium/xhigh, there is no <em>high</em>, and xhigh is what the API uses when the field is unset.</p>
 
     <div class="findings-list">
@@ -127,7 +128,7 @@
   <section style="padding-top:8px;">
     <div class="section-label">Breakdown</div>
     <h2>The nine tasks that moved; the other fourteen scored identically at every setting.</h2>
-    <table class="data"><caption class="sr-only">The nine tasks that moved; the other fourteen scored identically at every setting</caption>
+    <div class="table-scroll compact"><table class="data"><caption class="sr-only">The nine tasks that moved; the other fourteen scored identically at every setting</caption>
       <thead><tr><th>Task</th><th>low</th><th>medium</th><th>xhigh</th></tr></thead>
       <tbody>
         <tr><td class="model">jiff-strftime-negpad</td><td class="win">3/3</td><td class="win">3/3</td><td>0/3</td></tr>
@@ -140,7 +141,7 @@
         <tr><td class="model">flask-teardown-robust</td><td>1/3</td><td>0/3</td><td>0/3</td></tr>
         <tr><td class="model">networkx-leiden-communities</td><td>1/3</td><td>0/3</td><td>0/1</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="prose" style="margin-top:10px;font-size:15px;">Cells are solved/attempted. Never solved at any setting: <em>aiohttp-upgrade-deferred</em>, <em>pennylane-trotter-fragmented</em>, <em>sqlglot-canonicalize-internal-names</em>. Of the 56 unfinished runs across the sweep, 38 died at the 45-minute (large) or 60-minute (xlarge) wall-clock boundary and only three hit the step ceiling; none was cost-capped. The clock, not the step budget, is what binds.</p>
   </section>
 
@@ -173,6 +174,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -182,7 +184,7 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
-<script src="../share.js?v=2" defer></script>
+<script src="../site.js?v=16" defer></script>
+<script src="../share.js?v=4" defer></script>
 </body>
 </html>

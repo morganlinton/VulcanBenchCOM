@@ -357,7 +357,7 @@ class ErgoSiteTests(unittest.TestCase):
         self.assertLess(index.index("swe-v4-amazon-ergo-v335.html"), index.index("swe-v4-gpt62-astra-v333.html"))
         home = (ROOT / "index.html").read_text()
         self.assertLess(home.index("swe-v4-amazon-ergo-v335.html"), home.index("swe-v4-gpt62-astra-v333.html"))
-        self.assertIn("leaderboard-v4.js?v=11", leaderboard)
+        self.assertIn("leaderboard-v4.js?v=12", leaderboard)
 
 
 if __name__ == "__main__":

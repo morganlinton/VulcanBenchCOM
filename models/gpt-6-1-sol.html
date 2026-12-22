@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -54,9 +54,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="stylesheet" href="../style.css?v=44">
 </head>
-<body>
+<body data-hue="blue" class="lab-page lab-openai">
 
 <header class="masthead">
   <div class="inner">
@@ -64,7 +64,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -85,7 +86,7 @@
 
   <div class="report-list">
     <a class="report-row" href="../benchmarks/swe-v4-haiku55-vs-frontier.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna</div>
         <div class="rsub">Claude Haiku 5.5 beside GPT-6.1 Sol and two other models at every level. GPT-6.1 Sol solves more tasks at every level and costs 1.9 to 3.8 times less per task; Haiku 5.5 scores about 3 points higher at Extra-high and Max.</div>
@@ -94,7 +95,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-sonnet55-vs-frontier.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol</div>
         <div class="rsub">The three models side by side at every effort level on the same 23 tasks and judges: combined score with &plusmn;1 SE, Code quality, tasks solved, cost and minutes per task. GPT-6.1 Sol solves 20 to 23 tasks at $0.31 to $0.46 a task, the cheapest and fastest of the three.</div>
@@ -103,7 +104,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-sol-v318.html">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">GPT-6.1 Sol across every effort level</div>
         <div class="rsub">In Codex across five effort levels: combined score 86.22 at Low, 86.44 at Medium, 88.23 at High, 88.78 at Extra-high and 88.35 at Max. Tasks passed 20, 22, 23, 23 and 23 of 23, with every hidden test passed from High up; Code quality 70.25 to 74.99; 6.9 to 15.4 minutes per task. Every cell is judged on 23 runs.</div>
@@ -112,7 +113,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-sol-v318.html#cost">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Cost and tokens across effort levels</div>
         <div class="rsub">$0.31 to $0.46 per task at list API rates and 0.91M to 1.62M raw tokens per task across the five effort levels; the whole sweep prices at $44.33 for 115 runs, $0.39 per task.</div>
@@ -121,7 +122,7 @@
       <div class="arrow">&rarr;</div>
     </a>
     <a class="report-row" href="../benchmarks/swe-v4-gpt61-sol-v318.html#sol-family">
-      <div class="no">Suite<b>v4</b></div>
+      <div class="no">Frontier<b>v4</b></div>
       <div>
         <div class="rtitle">Three generations of Sol</div>
         <div class="rsub">GPT-6.1 Sol leads GPT-6 Sol and GPT-5.6 Sol at every effort level on combined score, tasks passed and cost per task, at 14% to 30% of GPT-6 Sol's cost per task. On the Frontier v4 board its best level ranks 21st of 75 columns as of October 27, 2026; when it was published it ranked 13th of 49, below Fable 5.1, Opus 5.5 and GPT-6 Astra, mainly on Code quality.</div>
@@ -152,6 +153,7 @@
     <span class="tag">Measured on the anvil, graded by hidden tests.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -161,6 +163,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
+<script src="../site.js?v=16" defer></script>
 </body>
 </html>

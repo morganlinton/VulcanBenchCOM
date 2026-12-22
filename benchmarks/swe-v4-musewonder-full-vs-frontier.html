@@ -46,7 +46,7 @@
 <meta name="twitter:data1" content="Morgan Linton">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <script type="application/ld+json">
@@ -65,10 +65,10 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="../style.css?v=35">
-<link rel="stylesheet" href="../analysis.css?v=1">
+<link rel="stylesheet" href="../style.css?v=44">
+<link rel="stylesheet" href="../analysis.css?v=3">
 </head>
-<body>
+<body data-hue="blue">
 
 <header class="masthead">
   <div class="inner">
@@ -76,7 +76,8 @@
       <img class="mark" src="../assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../benchmarks.html" class="active">Benchmarks</a>
       <a href="../leaderboard-v5.html">Leaderboard</a>
@@ -147,7 +148,7 @@
 
     <h2>Time and cost</h2>
     <ul>
-      <li><strong>Time.</strong> At Low, Muse Wonder Full takes 27.3 minutes per task: about 2x Opus 5.5, 4x GPT-6.1 Sol and 6.5x Astra. At Medium it takes 27.3 minutes: about 1.5x Opus 5.5 (18.6), 2.6x GPT-6.1 Sol (10.6) and 7x Astra (3.8). At High it takes 36.2 minutes on average (median 24.0), raised by depotcore (111 minutes) and the paddockcore timeout (180): about 1.7x Opus 5.5 (21.4), 3.5x GPT-6.1 Sol (10.2) and 7x Astra (4.9). At Extra-high it takes 30.3 minutes (median 24.1): about 1.5x Opus 5.5 (20.7), 2x GPT-6.1 Sol (15.4) and 3.7x Astra (8.1). At Max it takes 40.9 minutes (median 30.7) with no timeout: about 1.1x Opus 5.5 (37.5), 2.8x GPT-6.1 Sol (14.5) and 4x Astra (10.3). <a href="01-muse-wonder-full-vs-gpt-6-1-sol.html">Analysis No. 01</a> traces where that time goes: about 3x more model calls and 10x more output than GPT-6.1 Sol, not slower steps.</li>
+      <li><strong>Time.</strong> At Low, Muse Wonder Full takes 27.3 minutes per task: about 2x Opus 5.5, 4x GPT-6.1 Sol and 6.5x Astra. At Medium it takes 27.3 minutes: about 1.5x Opus 5.5 (18.6), 2.6x GPT-6.1 Sol (10.6) and 7x Astra (3.8). At High it takes 36.2 minutes on average (median 24.0), raised by depotcore (111 minutes) and the paddockcore timeout (180): about 1.7x Opus 5.5 (21.4), 3.5x GPT-6.1 Sol (10.2) and 7x Astra (4.9). At Extra-high it takes 30.3 minutes (median 24.1): about 1.5x Opus 5.5 (20.7), 2x GPT-6.1 Sol (15.4) and 3.7x Astra (8.1). At Max it takes 40.9 minutes (median 30.7) with no timeout: about 1.1x Opus 5.5 (37.5), 2.8x GPT-6.1 Sol (14.5) and 4x Astra (10.3). <a href="swe-v4-musewonder-full-vs-gpt61-sol-traces.html">Analysis No. 01</a> traces where that time goes: about 3x more model calls and 10x more output than GPT-6.1 Sol, not slower steps.</li>
       <li><strong>Cost.</strong> About $3.93 per task at Low, $4.09 at Medium, $4.72 at High, $4.86 at Extra-high and $5.91 at Max: about 2.3x Opus 5.5 and Astra at Low, 1.2x to 1.4x Opus 5.5 and 2.1x to 2.8x Astra from Medium to Extra-high, and about 10x to 14x GPT-6.1 Sol throughout. At Max it is cheaper than Opus 5.5 ($8.75, about two thirds of it) and 2.3x Astra. Meta lists no API price for Muse Wonder Full, so this is an estimate from its token use at the Muse Wonder 1.0 list price ($4.00 input, $0.20 cached, $20.00 output per million tokens).</li>
       <li><strong>Value.</strong> At Low, GPT-6.1 Sol reaches about the same combined score for about a twelfth of the cost and a quarter of the time. At Medium, Muse Wonder Full's extra 1.8 points over Sol cost about ten times as much per task. At High the two tie at 88.2, and Sol costs about a fourteenth as much. At Extra-high Sol scores 1.4 points more for about an eleventh of the cost. At Max the two tie again (88.4 and 88.3), and Sol costs about a thirteenth as much.</li>
     </ul>
@@ -183,6 +184,7 @@
     <span class="tag">Measured across tasks, effort, time and cost.</span>
     <nav class="fnav">
       <a href="../benchmarks.html">Benchmarks</a>
+      <a href="../leaderboard-v5.html">Leaderboard</a>
       <a href="../methodology.html">Methodology</a>
       <a href="../blog.html">Blog</a>
       <a href="../support.html">Support</a>
@@ -192,7 +194,7 @@
   </div>
 </footer>
 
-<script src="../site.js?v=15" defer></script>
-<script src="/share.js?v=2" defer></script>
+<script src="../site.js?v=16" defer></script>
+<script src="/share.js?v=4" defer></script>
 </body>
 </html>

@@ -2,16 +2,16 @@
 (function () {
   "use strict";
 
-  var PAPER   = "#f7f4ee";
-  var INK     = "#1c1a17";
-  var SOFT    = "#3a362f";
-  var FAINT   = "#6f6a62";
-  var EMBER   = "#b4490c";
-  var LINE    = "#1c1a17";
-  var EVEN_BG = "#f1eee8";
+  var PAPER   = "#ffffff";
+  var INK     = "#1a0a24";
+  var SOFT    = "#43364c";
+  var FAINT   = "#655a6d";
+  var EMBER   = "#1b5be0";
+  var LINE    = "#1a0a24";
+  var EVEN_BG = "#edf3ff";
 
   var DISPLAY = '"Chakra Petch", "Avenir Next", sans-serif';
-  var SERIF   = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+  var TEXT    = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
 
   var DPR    = 2;
   var PAD    = 48;
@@ -79,10 +79,10 @@
     var ctx    = canvas.getContext("2d");
 
     var fH   = "600 12px "        + DISPLAY;
-    var fC   = "17px "            + SERIF;
-    var fCI  = "italic 17px "     + SERIF;
-    var fCB  = "700 17px "        + SERIF;
-    var fCBI = "italic 700 17px " + SERIF;
+    var fC   = "17px "            + TEXT;
+    var fCI  = "italic 17px "     + TEXT;
+    var fCB  = "700 17px "        + TEXT;
+    var fCBI = "italic 700 17px " + TEXT;
     var fT   = "600 30px "  + DISPLAY;
     var fR   = "500 12px "  + DISPLAY;
     var fSH  = "600 20px "  + DISPLAY;
@@ -132,7 +132,7 @@
     ctx.fillStyle = EMBER;
     ctx.fillRect(0, 0, cardW, ACCENT);
 
-    ctx.strokeStyle = "rgba(28,26,23,0.12)";
+    ctx.strokeStyle = "rgba(11,11,11,0.12)";
     ctx.lineWidth = 1;
     ctx.strokeRect(0.5, ACCENT + 0.5, cardW - 1, cardH - ACCENT - 1);
 

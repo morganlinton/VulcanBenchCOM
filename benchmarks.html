@@ -32,14 +32,14 @@
 <meta name="twitter:image:alt" content="VulcanBench: benchmarking models on real engineering work">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=35">
-<link rel="stylesheet" href="benchmarks-suites.css?v=7">
+<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="benchmarks-suites.css?v=10">
 </head>
-<body>
+<body data-hue="blue">
 
 <header class="masthead">
   <div class="inner">
@@ -47,7 +47,8 @@
       <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="benchmarks.html" class="active">Benchmarks</a>
       <a href="leaderboard-v5.html">Leaderboard</a>
@@ -60,13 +61,13 @@
 </header>
 
 <main class="wrap-wide benchmark-index">
-  <div class="article-head" style="padding-bottom:8px;">
+  <div class="article-head">
     <div class="rno">The published record</div>
     <h1>Benchmarks</h1>
   </div>
 
 
-  <section class="suite-section" id="frontier-v5" aria-labelledby="frontier-v5-heading">
+  <section class="suite-section current-suite" id="frontier-v5" aria-labelledby="frontier-v5-heading">
     <header class="suite-heading">
       <div><p class="suite-label">Current suite</p><h2 id="frontier-v5-heading">VulcanBench Frontier v5</h2></div>
       <a href="leaderboard-v5.html">Leaderboard &rarr;</a>
@@ -81,7 +82,7 @@
     </header>
     <p class="suite-description">23 hard tasks that rebuild a retired program from its real behaviour, formerly published as VulcanBench-SWE v4. Combined score: 50% functional correctness, 8.5% lint and complexity, 8.5% security and 33% Code quality from a two-model panel that never includes the graded model&rsquo;s own lab.</p>
 
-    <article class="suite-feature suite-preview" aria-labelledby="muse-ember11-v336-heading">
+    <article class="suite-feature suite-preview lab-meta" aria-labelledby="muse-ember11-v336-heading">
       <div>
         <p class="suite-label">December 15, 2026 &middot; 115 runs &middot; Code quality protocol v3.36</p>
         <h3 id="muse-ember11-v336-heading"><a href="benchmarks/swe-v4-muse-ember11-v336.html">Muse Ember 1.1 across every effort level</a></h3>
@@ -92,7 +93,7 @@
       <a href="benchmarks/swe-v4-muse-ember11-v336.html" aria-label="Read the Muse Ember 1.1 report"><img src="assets/cards/swe-v4-muse-ember11-v336.png" width="1600" height="900" loading="lazy" alt="Preview of the Muse Ember 1.1 results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="amazon-ergo-v335-heading">
+    <article class="suite-feature suite-preview lab-amazon" aria-labelledby="amazon-ergo-v335-heading">
       <div>
         <p class="suite-label">December 9, 2026 &middot; 23 runs &middot; Code quality protocol v3.35</p>
         <h3 id="amazon-ergo-v335-heading"><a href="benchmarks/swe-v4-amazon-ergo-v335.html">Amazon Ergo 1.0 on Frontier v4</a></h3>
@@ -103,7 +104,7 @@
       <a href="benchmarks/swe-v4-amazon-ergo-v335.html" aria-label="Read the Amazon Ergo report"><img src="assets/cards/swe-v4-amazon-ergo-v335.png" width="1600" height="900" loading="lazy" alt="Preview of the Amazon Ergo results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt62-astra-v333-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt62-astra-v333-heading">
       <div>
         <p class="suite-label">November 24, 2026 &middot; 115 runs &middot; Code quality protocol v3.33</p>
         <h3 id="gpt62-astra-v333-heading"><a href="benchmarks/swe-v4-gpt62-astra-v333.html">GPT-6.2 Astra across every effort level</a></h3>
@@ -114,7 +115,7 @@
       <a href="benchmarks/swe-v4-gpt62-astra-v333.html" aria-label="Read the GPT-6.2 Astra effort report"><img src="assets/cards/swe-v4-gpt62-astra-v333.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.2 Astra results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gemini4-neon-v332-heading">
+    <article class="suite-feature suite-preview lab-google" aria-labelledby="gemini4-neon-v332-heading">
       <div>
         <p class="suite-label">November 21, 2026 &middot; 92 runs &middot; Code quality protocol v3.32</p>
         <h3 id="gemini4-neon-v332-heading"><a href="benchmarks/swe-v4-gemini4-neon-v332.html">Gemini 4 Neon across every effort level</a></h3>
@@ -125,7 +126,7 @@
       <a href="benchmarks/swe-v4-gemini4-neon-v332.html" aria-label="Read the Gemini 4 Neon effort report"><img src="assets/cards/swe-v4-gemini4-neon-v332.png?v=2" width="1600" height="900" loading="lazy" alt="Preview of the Gemini 4 Neon results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt62-sol-v331-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt62-sol-v331-heading">
       <div>
         <p class="suite-label">November 19, 2026 &middot; 115 runs &middot; Code quality protocol v3.31</p>
         <h3 id="gpt62-sol-v331-heading"><a href="benchmarks/swe-v4-gpt62-sol-v331.html">GPT-6.2 Sol across every effort level</a></h3>
@@ -136,7 +137,7 @@
       <a href="benchmarks/swe-v4-gpt62-sol-v331.html" aria-label="Read the GPT-6.2 Sol effort report"><img src="assets/cards/swe-v4-gpt62-sol-v331.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.2 Sol results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="fable52-v330-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="fable52-v330-heading">
       <div>
         <p class="suite-label">November 13, 2026 &middot; 115 runs &middot; Code quality protocol v3.30.2 and v3.30.3</p>
         <h3 id="fable52-v330-heading"><a href="benchmarks/swe-v4-fable52-v330.html">Claude Fable 5.2 across every effort level</a></h3>
@@ -147,7 +148,7 @@
       <a href="benchmarks/swe-v4-fable52-v330.html" aria-label="Read the Claude Fable 5.2 effort report"><img src="assets/cards/swe-v4-fable52-v330.png" width="1600" height="900" loading="lazy" alt="Preview of the Claude Fable 5.2 results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt61-terra-v329-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt61-terra-v329-heading">
       <div>
         <p class="suite-label">October 30, 2026 &middot; 115 runs &middot; Code quality protocol v3.29</p>
         <h3 id="gpt61-terra-v329-heading"><a href="benchmarks/swe-v4-gpt61-terra-v329.html">GPT-6.1 Terra across every effort level</a></h3>
@@ -157,7 +158,7 @@
       <a href="benchmarks/swe-v4-gpt61-terra-v329.html" aria-label="Read the GPT-6.1 Terra effort report"><img src="assets/cards/swe-v4-gpt61-terra-v329.png" width="1600" height="900" loading="lazy" alt="Preview of the GPT-6.1 Terra results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="beam-v328-heading">
+    <article class="suite-feature suite-preview lab-reflection" aria-labelledby="beam-v328-heading">
       <div>
         <p class="suite-label">October 27, 2026 &middot; 115 runs &middot; Code quality protocol v3.28</p>
         <h3 id="beam-v328-heading"><a href="benchmarks/swe-v4-beam-v328.html">Reflection Beam across every effort level</a></h3>
@@ -167,7 +168,7 @@
       <a href="benchmarks/swe-v4-beam-v328.html" aria-label="Read the Reflection Beam effort report"><img src="assets/cards/swe-v4-beam-v328.png" width="1600" height="900" loading="lazy" alt="Preview of the Reflection Beam results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="deepseek-flash-v327-heading">
+    <article class="suite-feature suite-preview lab-deepseek" aria-labelledby="deepseek-flash-v327-heading">
       <div>
         <p class="suite-label">October 23, 2026 &middot; 69 runs &middot; Code quality protocol v3.27</p>
         <h3 id="deepseek-flash-v327-heading"><a href="benchmarks/swe-v4-deepseek-flash-v327.html">DeepSeek V4.1 Flash across every effort level</a></h3>
@@ -177,7 +178,7 @@
       <a href="benchmarks/swe-v4-deepseek-flash-v327.html" aria-label="Read the DeepSeek V4.1 Flash effort report"><img src="assets/cards/swe-v4-deepseek-flash-v327.png" width="1600" height="900" loading="lazy" alt="Preview of the DeepSeek V4.1 Flash results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="musewonder-full-v326-heading">
+    <article class="suite-feature suite-preview lab-meta" aria-labelledby="musewonder-full-v326-heading">
       <div>
         <p class="suite-label">October 17, 2026, updated November 4 &middot; 115 runs &middot; Code quality protocol v3.26</p>
         <h3 id="musewonder-full-v326-heading"><a href="benchmarks/swe-v4-musewonder-full-v326.html">Muse Wonder Full across every effort level</a></h3>
@@ -187,7 +188,7 @@
       <a href="benchmarks/swe-v4-musewonder-full-v326.html" aria-label="Read the Muse Wonder Full effort report"><img src="assets/cards/swe-v4-musewonder-full-v326.png" width="3450" height="2370" loading="lazy" alt="Preview of the Muse Wonder Full results card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="haiku55-vs-frontier-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="haiku55-vs-frontier-heading">
       <div>
         <p class="suite-label">October 12, 2026 &middot; 460 runs &middot; four models, five effort levels</p>
         <h3 id="haiku55-vs-frontier-heading"><a href="benchmarks/swe-v4-haiku55-vs-frontier.html">Claude Haiku 5.5 vs Claude Sonnet 5.5, GPT-6.1 Sol and GPT-6 Luna</a></h3>
@@ -197,7 +198,7 @@
       <a href="benchmarks/swe-v4-haiku55-vs-frontier.html" aria-label="Read the four-model comparison"><img src="assets/cards/swe-v4-haiku55-vs-sonnet55.png" width="2400" height="2340" loading="lazy" alt="Preview of the Claude Haiku 5.5 and Claude Sonnet 5.5 comparison card. Open the page for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="haiku55-v324-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="haiku55-v324-heading">
       <div>
         <p class="suite-label">October 12, 2026 &middot; 115 runs &middot; Code quality protocol v3.24</p>
         <h3 id="haiku55-v324-heading"><a href="benchmarks/swe-v4-haiku55-v324.html">Claude Haiku 5.5 across every effort level</a></h3>
@@ -207,7 +208,7 @@
       <a href="benchmarks/swe-v4-haiku55-v324.html" aria-label="Read the Claude Haiku 5.5 effort report"><img src="assets/cards/swe-v4-haiku55-v324.png" width="2400" height="2235" loading="lazy" alt="Preview of the Claude Haiku 5.5 effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="sonnet55-vs-frontier-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="sonnet55-vs-frontier-heading">
       <div>
         <p class="suite-label">October 8, 2026 &middot; 345 runs &middot; three models, five effort levels</p>
         <h3 id="sonnet55-vs-frontier-heading"><a href="benchmarks/swe-v4-sonnet55-vs-frontier.html">Claude Sonnet 5.5 vs Claude Opus 5.5 vs GPT-6.1 Sol</a></h3>
@@ -217,7 +218,7 @@
       <a href="benchmarks/swe-v4-sonnet55-vs-frontier.html" aria-label="Read the three-model comparison"><img src="assets/cards/swe-v4-sonnet55-vs-frontier.png" width="2400" height="2445" loading="lazy" alt="Preview of the Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6.1 Sol comparison card. Open the page for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="sonnet55-v323-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="sonnet55-v323-heading">
       <div>
         <p class="suite-label">October 8, 2026 &middot; 115 runs &middot; Code quality protocol v3.23</p>
         <h3 id="sonnet55-v323-heading"><a href="benchmarks/swe-v4-sonnet55-v323.html">Claude Sonnet 5.5 across every effort level</a></h3>
@@ -227,7 +228,7 @@
       <a href="benchmarks/swe-v4-sonnet55-v323.html" aria-label="Read the Claude Sonnet 5.5 effort report"><img src="assets/cards/swe-v4-sonnet55-v323.png" width="2400" height="2130" loading="lazy" alt="Preview of the Claude Sonnet 5.5 effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="grok47-cursor-v320-heading">
+    <article class="suite-feature suite-preview lab-xai" aria-labelledby="grok47-cursor-v320-heading">
       <div>
         <p class="suite-label">October 4, 2026 &middot; 92 runs &middot; Code quality protocol v3.20</p>
         <h3 id="grok47-cursor-v320-heading"><a href="benchmarks/swe-v4-grok47-cursor-v320.html">Grok 4.7 across every effort level</a></h3>
@@ -237,7 +238,7 @@
       <a href="benchmarks/swe-v4-grok47-cursor-v320.html" aria-label="Read the Grok 4.7 effort report"><img src="assets/cards/swe-v4-grok47-cursor-v320.png" width="2400" height="1867" loading="lazy" alt="Preview of the Grok 4.7 effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt61-sol-v318-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt61-sol-v318-heading">
       <div>
         <p class="suite-label">October 1, 2026 &middot; 115 runs &middot; Code quality protocol v3.18</p>
         <h3 id="gpt61-sol-v318-heading"><a href="benchmarks/swe-v4-gpt61-sol-v318.html">GPT-6.1 Sol across every effort level</a></h3>
@@ -247,7 +248,7 @@
       <a href="benchmarks/swe-v4-gpt61-sol-v318.html" aria-label="Read the GPT-6.1 Sol effort report"><img src="assets/cards/swe-v4-gpt61-sol-v318.png" width="2400" height="1867" loading="lazy" alt="Preview of the GPT-6.1 Sol effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt6-sol-v317-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt6-sol-v317-heading">
       <div>
         <p class="suite-label">September 30, 2026 &middot; 115 runs &middot; Code quality protocol v3.17</p>
         <h3 id="gpt6-sol-v317-heading"><a href="benchmarks/swe-v4-gpt6-sol-v317.html">GPT-6 Sol across every effort level</a></h3>
@@ -257,7 +258,7 @@
       <a href="benchmarks/swe-v4-gpt6-sol-v317.html" aria-label="Read the GPT-6 Sol effort report"><img src="assets/cards/swe-v4-gpt6-sol-v317.png" width="2400" height="1867" loading="lazy" alt="Preview of the GPT-6 Sol effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt6-luna-v316-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt6-luna-v316-heading">
       <div>
         <p class="suite-label">September 28, 2026 &middot; 115 runs &middot; Code quality protocol v3.16</p>
         <h3 id="gpt6-luna-v316-heading"><a href="benchmarks/swe-v4-gpt6-luna-v316.html">GPT-6 Luna across every effort level</a></h3>
@@ -267,7 +268,7 @@
       <a href="benchmarks/swe-v4-gpt6-luna-v316.html" aria-label="Read the GPT-6 Luna effort report"><img src="assets/cards/swe-v4-gpt6-luna-v316.png" width="2400" height="2130" loading="lazy" alt="Preview of the GPT-6 Luna effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="opus55-v315-heading">
+    <article class="suite-feature suite-preview lab-anthropic" aria-labelledby="opus55-v315-heading">
       <div>
         <p class="suite-label">September 26, 2026 &middot; 115 runs &middot; Code quality protocol v3.15</p>
         <h3 id="opus55-v315-heading"><a href="benchmarks/swe-v4-opus55-v315.html">Claude Opus 5.5 across every effort level</a></h3>
@@ -277,7 +278,7 @@
       <a href="benchmarks/swe-v4-opus55-v315.html" aria-label="Read the Claude Opus 5.5 effort report"><img src="assets/cards/swe-v4-opus55-v315.png" width="2400" height="2130" loading="lazy" alt="Preview of the Claude Opus 5.5 effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="sol-v37-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="sol-v37-heading">
       <div>
         <p class="suite-label">September 19, 2026 &middot; 115 runs &middot; Code quality protocol v3.7</p>
         <h3 id="sol-v37-heading"><a href="benchmarks/swe-v4-sol-v37.html">GPT-5.6 Sol across every effort level</a></h3>
@@ -287,7 +288,7 @@
       <a href="benchmarks/swe-v4-sol-v37.html" aria-label="Read the GPT-5.6 Sol effort report"><img src="assets/cards/swe-v4-sol-v37.png" width="2400" height="1725" loading="lazy" alt="Preview of the GPT-5.6 Sol effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="terra-v36-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="terra-v36-heading">
       <div>
         <p class="suite-label">September 17, 2026 &middot; 115 runs &middot; Code quality protocol v3.6 and the v3.6.1 top-up</p>
         <h3 id="terra-v36-heading"><a href="benchmarks/swe-v4-terra-v36.html">GPT-5.6 Terra across every effort level</a></h3>
@@ -297,7 +298,7 @@
       <a href="benchmarks/swe-v4-terra-v36.html" aria-label="Read the GPT-5.6 Terra effort report"><img src="assets/cards/swe-v4-terra-v36.png" width="2400" height="1725" alt="Preview of the GPT-5.6 Terra effort card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="gpt55-luna-v35-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="gpt55-luna-v35-heading">
       <div>
         <p class="suite-label">September 15, 2026 &middot; 207 runs &middot; Code quality protocol v3.5</p>
         <h3 id="gpt55-luna-v35-heading"><a href="benchmarks/swe-v4-gpt55-luna-v35.html">GPT-5.5 vs. GPT-5.6 Luna across every effort level</a></h3>
@@ -307,7 +308,7 @@
       <a href="benchmarks/swe-v4-gpt55-luna-v35.html" aria-label="Read the GPT-5.5 and GPT-5.6 Luna effort comparison"><img src="assets/cards/swe-v4-gpt55-luna-v35.png" width="2400" height="1725" loading="lazy" alt="Preview of the GPT-5.5 and GPT-5.6 Luna comparison card. Open the study for readable charts and tables."></a>
     </article>
 
-    <article class="suite-feature suite-preview" aria-labelledby="astra-fable-v34-heading">
+    <article class="suite-feature suite-preview lab-openai" aria-labelledby="astra-fable-v34-heading">
       <div>
         <p class="suite-label">September 9, 2026 &middot; 230 runs rescored &middot; Code quality protocol v3.4</p>
         <h3 id="astra-fable-v34-heading"><a href="benchmarks/swe-v4-astra-fable51-v34.html">GPT-6 Astra vs. Fable 5.1 under a neutral Code quality panel</a></h3>
@@ -596,6 +597,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=15" defer></script>
+<script src="site.js?v=16" defer></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="VulcanBench Frontier v4 leaderboard: 23 models ranked by combined score, each at its best effort level, from Fable 5.2 at 93.8 to Reflection Beam at 64.7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <script type="application/ld+json">
@@ -53,9 +53,9 @@
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="VulcanBench Reports" href="https://vulcanbench.com/feed.xml">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
-<body>
+<body data-hue="plum">
 
 <header class="masthead">
   <div class="inner">
@@ -63,7 +63,8 @@
       <img class="mark" src="assets/logo.png" alt="VulcanBench" onerror="this.style.display='none'">
       <span class="wordmark"><span class="v">Vulcan</span><span class="rest">Bench</span></span>
     </a></div>
-    <nav class="nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="benchmarks.html">Benchmarks</a>
       <a href="leaderboard-v5.html" class="active">Leaderboard</a>
@@ -76,15 +77,16 @@
 </header>
 
 <div class="wrap">
-  <div class="lb-archived" id="archived" role="note">
-    <b>Archived board</b>
-    <p>Archived 2026-12-05 when the Frontier v5 board launched; Frontier v4 runs only on request. Every column below stays as it was published; Amazon Ergo and Muse Ember 1.1, run on request, were added on 2026-12-09 and 2026-12-15. <a href="leaderboard-v5.html">See the Frontier v5 leaderboard &rarr;</a></p>
-  </div>
-  <div class="article-head" style="padding-bottom:6px;">
+  <div class="article-head">
     <div class="rno">VulcanBench Frontier v4 &middot; archived suite</div>
     <h1>Frontier v4 leaderboard</h1>
     <p class="byline">Every model at every reasoning-effort level on 23 hard coding tasks. Higher scores are better.</p>
     <div class="runmeta">Updated 2026-12-15 &middot; 23 tasks &middot; 23 models &middot; 106 model&times;effort columns &middot; 2399 runs &middot; v4 suite</div>
+  </div>
+
+  <div class="lb-archived" id="archived" role="note">
+    <b>Archived board</b>
+    <p>Archived 2026-12-05 when the Frontier v5 board launched; Frontier v4 runs only on request. Every column below stays as it was published; Amazon Ergo and Muse Ember 1.1, run on request, were added on 2026-12-09 and 2026-12-15. <a href="leaderboard-v5.html">See the Frontier v5 leaderboard &rarr;</a></p>
   </div>
 
 
@@ -147,7 +149,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=15" defer></script>
-<script src="leaderboard-v4.js?v=11" defer></script>
+<script src="site.js?v=16" defer></script>
+<script src="leaderboard-v4.js?v=12" defer></script>
 </body>
 </html>
