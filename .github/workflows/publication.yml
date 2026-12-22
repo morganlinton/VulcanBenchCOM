@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pypdf==6.1.1
+      - run: node --test scripts/test_tahoe_snow.js
       - run: python scripts/check_benchmark_index.py
       - run: python scripts/build_sitemap.py --check
       - run: python scripts/build_home.py --check

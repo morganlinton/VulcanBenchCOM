@@ -22,6 +22,7 @@ process.env.BUILD_OFF_VOTES_FILE = process.env.BUILD_OFF_VOTES_FILE || path.join
 delete process.env.VERCEL_ENV;
 
 const FUNCTIONS = {
+  "/api/tahoe-snow": require(path.join(ROOT, "api", "tahoe-snow.js")),
   "/api/waitlist": require(path.join(ROOT, "api", "waitlist.js")),
   "/api/build-off-vote": require(path.join(ROOT, "api", "build-off-vote.js")),
 };

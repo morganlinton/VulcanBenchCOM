@@ -69,9 +69,12 @@ Each page carries a canonical URL, Open Graph + Twitter card tags, and the homep
 and `robots.txt` are at the root. **All absolute URLs are hardcoded to `https://vulcanbench.com`; update them if the
 domain changes.**
 
+## Tahoe snowfall
+
+The homepage checks `/api/tahoe-snow` every five minutes while the mountain is in view. The function fetches [NOAA airport observations](https://aviationweather.gov/data/api/) for Truckee Tahoe (KTRK) and South Lake Tahoe (KTVL) together. It uses the stronger snowfall intensity from each station's latest report, ignoring observations 90 minutes old or older. These are regional observations, not a sensor on the peaks. Hover over the motion button for the station and observation time. An outage never starts snow, and any previous report expires normally. Run `node --test scripts/test_tahoe_snow.js` to check the weather handling offline.
+
 ## Waitlist
-The eval suite builder page posts to `api/waitlist.js`, a Vercel serverless function (the site's only server-side code
-besides the build-off vote, see "Build-offs" below). It validates the address, ignores honeypot submissions and writes one private JSON record per signup to the
+The eval suite builder page posts to `api/waitlist.js`, a Vercel serverless function. It validates the address, ignores honeypot submissions and writes one private JSON record per signup to the
 project's Vercel Blob store at `waitlist/<sha256 of the lowercased email>.json`, so a repeat signup overwrites rather
 than duplicates. The store is connected once in the Vercel dashboard (Project > Storage > Blob); Vercel sets
 `BLOB_READ_WRITE_TOKEN` itself and no token is kept in this repository. Without a store the function answers 500 and
@@ -96,7 +99,7 @@ that VulcanBench hosts live under `build-offs/play/<entry>/`; entries hosted els
 
 The vote box is a `<div class="bo-vote" data-build-off="<slug>">` with one `button[data-choice]` and one
 `.bo-vote-row[data-choice]` per entry; `build-off-vote.js` wires it up and shows the tally only after the reader has
-voted. It talks to `api/build-off-vote.js`, the site's second serverless function, which must list the same slug and
+voted. It talks to `api/build-off-vote.js`, a serverless function which must list the same slug and
 choices in `BUILD_OFFS` (a test checks this). A choice is a stable id, not a display name: Tahoe Ski Adventures keeps
 the id `fall-line` from its first name so the votes already cast still count. A vote is one private blob at
 `build-off-votes/<slug>/<choice>/<voter>.json` in the same Vercel Blob store as the waitlist, where `<voter>` is an
@@ -127,8 +130,8 @@ tests, method section and the post "Building Frontier v5" were removed together.
     python3 -m http.server 8899
 Then open http://localhost:8899
 
-To exercise the waitlist form as well, run `node scripts/waitlist_dev.js` instead (same port). It serves the site and
-the function, and appends signups to `.waitlist-local.jsonl` (git ignored) in place of the Blob store.
+For live weather, votes and the waitlist, run `node scripts/waitlist_dev.js` instead (same port). It serves the site and
+all three functions, and appends signups to `.waitlist-local.jsonl` (git ignored) in place of the Blob store.
 
 The benchmark index uses `benchmarks-suites.css` for page-scoped styles.
 Keep new suite results in their own section, never in a pooled ranking with
